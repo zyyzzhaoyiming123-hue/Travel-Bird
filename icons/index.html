@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Bird · 图标与交互容器</title>
+<style>
+:root{
+  --paper:#f7f1e4;
+  --paper-2:#fffdf7;
+  --paper-3:#f2e9d7;
+  --ink:#26332e;
+  --ink-2:#5e6c63;
+  --ink-3:#93a096;
+  --coral:#cf6f52;
+  --coral-deep:#a94f34;
+  --apricot:#eaa56b;
+  --butter:#f1c96a;
+  --sage:#9db68f;
+  --sage-deep:#71886f;
+  --sky:#a8cfe0;
+  --sky-deep:#6d9fb8;
+  --lav:#b7a9c8;
+  --cream:#f5e5c4;
+  --line:rgba(38,51,46,.13);
+  --line-soft:rgba(38,51,46,.07);
+  --shadow-sm:0 6px 18px rgba(74,90,78,.07);
+  --shadow:0 18px 44px rgba(74,90,78,.10);
+  --shadow-lg:0 30px 70px rgba(74,90,78,.16);
+  --serif:"Noto Serif CJK SC","Noto Serif SC","Songti SC","STSong",Georgia,serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:
+    radial-gradient(85% 55% at 86% -8%,rgba(255,255,255,.96) 0%,rgba(255,255,255,0) 60%),
+    radial-gradient(45% 35% at 2% 6%,rgba(240,224,194,.62) 0%,rgba(240,224,194,0) 72%),
+    radial-gradient(55% 42% at 100% 46%,rgba(196,222,216,.46) 0%,rgba(196,222,216,0) 70%),
+    linear-gradient(180deg,#f8f3e8 0%,#f5f0e4 42%,#eef2e9 100%);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.035;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.5'/></svg>");
+}
+::selection{background:rgba(207,111,82,.18)}
+button{font-family:inherit}
+a{color:inherit}
+svg{display:block}
+
+/* ---------------- 演示工具条 ---------------- */
+.lab-bar{
+  position:sticky;top:0;z-index:200;
+  display:flex;align-items:center;gap:16px;
+  padding:10px clamp(14px,3vw,40px);
+  background:rgba(248,243,232,.82);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line-soft);
+}
+.lab-brand{display:flex;align-items:center;gap:9px;min-width:0}
+.lab-brand svg{width:26px;height:26px;color:var(--sky-deep);flex:none}
+.lab-brand b{font-size:11px;font-weight:800;letter-spacing:.18em;white-space:nowrap}
+.lab-brand span{
+  font-size:9.5px;letter-spacing:.16em;color:var(--ink-3);white-space:nowrap;
+  padding-left:10px;border-left:1px solid var(--line);
+}
+.lab-nav{margin-left:auto;display:flex;align-items:center;gap:2px}
+.lab-nav a{
+  font-size:10.5px;letter-spacing:.06em;color:var(--ink-3);text-decoration:none;
+  padding:6px 10px;border-radius:999px;transition:color .2s,background .2s;
+}
+.lab-nav a:hover{color:var(--ink);background:rgba(255,255,255,.55)}
+.lab-right{display:flex;align-items:center;gap:12px}
+.seg{
+  display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.5);
+  box-shadow:inset 0 0 0 1px rgba(38,51,46,.09);
+}
+.seg button{
+  appearance:none;border:0;background:none;padding:5px 13px;border-radius:999px;
+  font-size:10.5px;letter-spacing:.05em;color:var(--ink-3);cursor:pointer;
+  transition:background .2s,color .2s,box-shadow .2s;
+}
+.seg button:hover{color:var(--ink)}
+.seg button.is-on{background:var(--paper-2);color:var(--ink);box-shadow:0 2px 8px rgba(78,96,88,.10)}
+
+/* ---------------- 舞台与页面 ---------------- */
+.stage{min-height:calc(100vh - 47px)}
+.stage.is-phone{display:flex;justify-content:center;padding:26px 16px 52px;background:#efe9dc}
+.stage.is-phone .page{
+  width:390px;max-width:100%;height:min(844px,calc(100vh - 100px));min-height:0;
+  border-radius:36px;overflow-y:auto;overflow-x:hidden;
+  box-shadow:0 36px 90px rgba(75,95,85,.22),0 0 0 1px rgba(78,96,88,.06);
+  scrollbar-width:none;
+}
+.stage.is-phone .page::-webkit-scrollbar{display:none}
+
+.page{
+  position:relative;isolation:isolate;container-type:inline-size;
+  overflow-x:clip;
+  background:
+    radial-gradient(70% 40% at 92% 0%,rgba(255,255,255,.8) 0%,rgba(255,255,255,0) 62%),
+    radial-gradient(42% 30% at 6% 32%,rgba(240,224,194,.4) 0%,rgba(240,224,194,0) 74%),
+    radial-gradient(48% 34% at 98% 68%,rgba(196,222,216,.32) 0%,rgba(196,222,216,0) 72%);
+}
+.wrap{
+  width:100%;max-width:1240px;margin:0 auto;
+  padding-left:clamp(18px,5cqw,56px);
+  padding-right:clamp(18px,5cqw,56px);
+  padding-bottom:24px;
+}
+.bg-orb{position:absolute;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(70px);opacity:.5}
+.bg-orb.a{width:30cqw;height:30cqw;left:0;top:24%;background:#ead9b9}
+.bg-orb.b{width:34cqw;height:34cqw;right:0;top:58%;background:#c9ded8}
+
+/* ---------------- 页头 ---------------- */
+.masthead{position:relative;padding:clamp(36px,7vh,78px) 0 clamp(22px,3vh,36px)}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:9.5px;font-weight:700;letter-spacing:.26em;color:var(--ink-3);text-transform:uppercase;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--coral);opacity:.65}
+.masthead h1{
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(36px,5.6cqw,68px);
+  line-height:1.16;letter-spacing:.035em;
+  margin:18px 0 0;max-width:15em;
+}
+.masthead h1 em{font-style:normal;color:var(--coral);position:relative;white-space:nowrap}
+.masthead h1 em::after{
+  content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8'><path d='M1 5c8-4 16 3 24 0s16-4 24 0 16 4 24 0 16-4 24 0 10 2 22 0' fill='none' stroke='%23cf6f52' stroke-width='2' stroke-linecap='round' opacity='0.45'/></svg>") repeat-x;
+  background-size:120px 8px;
+}
+.mast-sub{max-width:640px;margin:26px 0 0;font-size:14px;line-height:1.95;color:var(--ink-2)}
+.mast-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:9.5px;letter-spacing:.1em;color:var(--ink-2);
+  background:rgba(255,253,247,.66);border:1px solid var(--line-soft);
+  padding:6px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(78,96,88,.04);
+}
+.chip i{width:5px;height:5px;border-radius:50%;background:var(--coral);opacity:.8}
+.palette{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px;align-items:center}
+.swatch{display:flex;align-items:center;gap:8px;font-size:9.5px;letter-spacing:.08em;color:var(--ink-3)}
+.swatch i{
+  width:24px;height:24px;border-radius:50%;
+  box-shadow:inset 0 0 0 1px rgba(38,51,46,.08),0 4px 10px rgba(74,90,78,.10);
+}
+.mast-doodle{
+  position:absolute;right:1%;top:14px;width:clamp(130px,17cqw,200px);
+  pointer-events:none;opacity:.9;
+}
+.squiggle{width:132px;height:10px;color:var(--coral);opacity:.5;margin-top:26px}
+
+/* ---------------- 区块头 ---------------- */
+.section{padding-top:clamp(40px,6.4vh,76px)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap;margin-bottom:26px}
+.sec-head h2{
+  font-family:var(--serif);font-weight:500;font-size:clamp(24px,3.2cqw,36px);
+  letter-spacing:.05em;margin:8px 0 0;
+}
+.sec-desc{max-width:430px;margin:0;font-size:11.5px;line-height:1.85;color:var(--ink-3)}
+.grid-note{display:flex;flex-wrap:wrap;gap:16px;margin:-10px 0 16px;font-size:9.5px;letter-spacing:.06em;color:var(--ink-3)}
+.grid-note span{display:inline-flex;align-items:center;gap:6px}
+.grid-note i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.grid-note i.a{background:var(--cream);box-shadow:inset 0 0 0 1px rgba(207,111,82,.3)}
+.grid-note i.b{background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--line)}
+.grid-note i.c{background:var(--butter);border-radius:50%}
+
+/* ---------------- 图标总览 ---------------- */
+.icon-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}
+.icon-card{
+  position:relative;display:flex;flex-direction:column;gap:9px;
+  background:rgba(255,253,247,.7);
+  border:1px solid var(--line-soft);border-radius:20px;
+  padding:15px 13px 13px;
+  transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s,background .28s,border-color .28s;
+}
+.icon-card:hover{transform:translateY(-3px);background:var(--paper-2);box-shadow:var(--shadow-sm);border-color:rgba(38,51,46,.12)}
+.icon-card.is-primary{
+  background:linear-gradient(158deg,#fdf6e6 0%,#f5e6c5 100%);
+  border-color:rgba(207,111,82,.22);
+}
+.icon-card.is-primary:hover{box-shadow:0 16px 30px rgba(170,120,80,.16)}
+.icon-card.is-primary::after{
+  content:"";position:absolute;inset:4px;border:1px dashed rgba(207,111,82,.16);
+  border-radius:15px;transform:rotate(-.35deg);pointer-events:none;
+}
+.primary-tag{
+  position:absolute;top:9px;right:9px;
+  font-size:8px;letter-spacing:.1em;color:var(--coral-deep);
+  background:rgba(255,253,247,.78);border:1px solid rgba(207,111,82,.24);
+  padding:2px 6px;border-radius:999px;
+}
+.icon-plate{width:64px;height:56px;display:flex;align-items:center;justify-content:center}
+.icon-card.is-primary .icon-plate{
+  width:64px;height:64px;border-radius:48% 52% 46% 54% / 54% 46% 56% 44%;
+  background:rgba(255,253,247,.72);
+  box-shadow:inset 0 0 0 1px rgba(207,111,82,.15),0 4px 10px rgba(160,115,70,.06);
+}
+.ico{width:44px;height:44px;flex:none;color:#33423b;overflow:visible}
+.icon-card.is-primary .ico{width:46px;height:46px}
+.icon-name{display:flex;align-items:baseline;gap:6px;min-width:0}
+.icon-name b{font-size:13px;letter-spacing:.04em;font-weight:700;white-space:nowrap}
+.icon-name small{font-size:8px;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-use{margin-top:auto;font-size:10px;line-height:1.55;color:var(--ink-3)}
+
+/* ---------------- 交互状态 ---------------- */
+.state-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.state-card{
+  background:rgba(255,253,247,.78);border:1px solid var(--line-soft);
+  border-radius:24px;padding:18px 16px 16px;text-align:center;
+}
+.state-stage{position:relative;height:116px;display:grid;place-items:center}
+.state-btn{
+  width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+  background:var(--paper-2);border:1px solid var(--line);
+  box-shadow:0 4px 12px rgba(78,96,88,.06);
+}
+.state-btn .ico{width:34px;height:34px}
+.state-btn.is-hover{
+  background:var(--cream);border-color:rgba(207,111,82,.28);
+  transform:translateY(-6px);box-shadow:0 18px 28px rgba(150,115,80,.2);
+}
+.state-btn.is-hover .ico{transform:rotate(-4deg) scale(1.05)}
+.state-btn.is-selected{background:var(--ink);border-color:var(--ink);position:relative;box-shadow:0 12px 24px rgba(38,51,46,.24)}
+.state-btn.is-selected .ico{width:44px;height:44px;background:var(--paper-2);border-radius:50%;padding:5px}
+.state-btn.is-selected::after{
+  content:"✓";position:absolute;right:-3px;bottom:-3px;width:19px;height:19px;border-radius:50%;
+  background:var(--coral);color:#fff;font-size:10px;line-height:1;display:grid;place-items:center;
+  border:2px solid var(--paper-2);box-shadow:0 3px 8px rgba(169,79,52,.3);
+}
+.tooltip{
+  position:absolute;top:6px;left:50%;transform:translateX(-50%);
+  background:var(--ink);color:var(--cream);font-size:9px;letter-spacing:.06em;
+  padding:4px 9px;border-radius:6px;white-space:nowrap;
+}
+.tooltip::after{content:"";position:absolute;left:50%;bottom:-3px;width:6px;height:6px;background:var(--ink);transform:translateX(-50%) rotate(45deg)}
+.mini-chips{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:14px}
+.mini-chip{
+  font-size:9px;letter-spacing:.04em;color:var(--ink-3);
+  padding:4px 9px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(255,253,247,.5);
+}
+.mini-chip.is-hover{background:var(--cream);color:var(--ink-2);border-color:rgba(207,111,82,.26)}
+.mini-chip.is-selected{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.state-label{display:flex;flex-direction:column;gap:4px;margin-top:2px}
+.state-label b{font-size:11.5px;letter-spacing:.1em}
+.state-label span{font-size:9.5px;line-height:1.6;color:var(--ink-3)}
+
+.playground{
+  margin-top:14px;padding:18px;border-radius:24px;
+  background:rgba(255,253,247,.62);
+  border:1px dashed rgba(38,51,46,.16);
+}
+.playground-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.playground-head b{font-size:11.5px;letter-spacing:.08em}
+.playground-head span{font-size:9.5px;color:var(--ink-3)}
+.play-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.play-btn{
+  appearance:none;cursor:pointer;min-width:86px;
+  border:1px solid var(--line-soft);background:rgba(255,253,247,.7);
+  border-radius:18px;padding:11px 10px 9px;
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  transition:transform .26s cubic-bezier(.2,.7,.2,1),background .26s,box-shadow .26s,border-color .26s;
+}
+.play-btn .ico-box{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:transform .3s,background .26s}
+.play-btn .ico{width:32px;height:32px}
+.play-btn span{font-size:9.5px;color:var(--ink-3);letter-spacing:.04em}
+.play-btn:hover{
+  transform:translateY(-4px);background:var(--cream);
+  border-color:rgba(207,111,82,.3);box-shadow:0 14px 24px rgba(150,115,80,.16);
+}
+.play-btn:hover .ico-box{transform:rotate(-4deg) scale(1.06)}
+.play-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);box-shadow:0 14px 26px rgba(38,51,46,.22)}
+.play-btn[aria-pressed="true"] .ico-box{background:var(--paper-2);border-radius:50%}
+.play-btn[aria-pressed="true"] span{color:var(--cream)}
+.play-btn[aria-pressed="true"] .ico{transform:scale(.94)}
+.play-btn:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+
+/* ---------------- 交互容器 ---------------- */
+.container-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.container-card{
+  background:rgba(255,253,247,.72);border:1px solid var(--line-soft);
+  border-radius:24px;padding:12px;display:flex;flex-direction:column;gap:11px;
+}
+.container-demo{
+  position:relative;min-height:158px;border-radius:17px;background:var(--paper-3);
+  display:grid;place-items:center;padding:20px;overflow:hidden;
+}
+.container-demo::after{
+  content:"";position:absolute;inset:6px;border:1px dashed rgba(38,51,46,.09);
+  border-radius:12px;pointer-events:none;
+}
+.container-meta{padding:0 4px 4px}
+.container-meta b{font-size:12px;letter-spacing:.05em}
+.container-meta span{display:block;font-size:8.5px;letter-spacing:.14em;color:var(--ink-3);margin-top:2px}
+.container-meta p{font-size:10px;color:var(--ink-3);line-height:1.6;margin:5px 0 0}
+.container-demo > *{position:relative;z-index:1}
+
+.mini-card-demo{
+  width:100%;background:var(--paper-2);border:1px solid var(--line);border-radius:15px;
+  padding:12px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 16px rgba(90,105,90,.08);
+}
+.mini-card-demo .ico{width:30px;height:30px}
+.mini-card-demo b{display:block;font-size:11px;letter-spacing:.04em}
+.mini-card-demo small{display:block;font-size:9px;color:var(--ink-3);margin-top:2px}
+
+.capsule-demo{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.capsule-demo span{
+  font-size:9.5px;padding:5px 11px;border-radius:999px;
+  border:1px solid var(--line);background:var(--paper-2);color:var(--ink-3);
+}
+.capsule-demo span.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+
+.note-demo{
+  position:relative;width:174px;padding:18px 14px 14px;
+  background:#fdf3d6;border:1px solid rgba(180,140,80,.18);
+  border-radius:3px 15px 15px 15px;
+  transform:rotate(-2.2deg);box-shadow:0 10px 20px rgba(120,95,60,.13);
+}
+.note-demo::before{
+  content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  width:58px;height:16px;background:rgba(255,253,247,.72);
+  border:1px solid rgba(38,51,46,.07);box-shadow:0 2px 5px rgba(110,90,60,.08);
+}
+.note-demo .note-head{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.note-demo .ico{width:22px;height:22px}
+.note-demo b{font-size:10px;letter-spacing:.04em}
+.note-demo p{margin:0;font-size:9.5px;line-height:1.65;color:#8b7350;font-family:var(--serif)}
+
+.ticket-demo{
+  position:relative;width:100%;padding:12px 14px;background:var(--paper-2);
+  border:1px solid var(--line);border-radius:12px;
+  display:flex;align-items:center;gap:9px;box-shadow:0 6px 14px rgba(90,105,90,.07);
+}
+.ticket-demo::before,.ticket-demo::after{
+  content:"";position:absolute;top:50%;width:14px;height:14px;border-radius:50%;
+  background:var(--paper-3);border:1px solid var(--line);transform:translateY(-50%);
+}
+.ticket-demo::before{left:-8px}
+.ticket-demo::after{right:-8px}
+.ticket-demo .ico{width:26px;height:26px}
+.ticket-demo b{display:block;font-size:10.5px;letter-spacing:.04em}
+.ticket-demo small{display:block;font-size:8.5px;color:var(--ink-3);margin-top:2px;letter-spacing:.06em}
+.ticket-demo .perf{position:absolute;right:34%;top:8px;bottom:8px;border-left:1px dashed rgba(38,51,46,.22)}
+
+.circle-demo{
+  width:78px;height:78px;border-radius:50%;background:var(--coral);
+  display:grid;place-items:center;position:relative;
+  box-shadow:0 14px 26px rgba(169,79,52,.26),0 0 0 7px rgba(207,111,82,.11);
+}
+.circle-demo .ico{width:44px;height:44px;background:var(--paper-2);border-radius:50%;padding:5px}
+.circle-demo::after{
+  content:"+";position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;border-radius:50%;
+  background:var(--paper-2);color:var(--coral-deep);font-size:14px;font-weight:700;line-height:22px;text-align:center;
+  box-shadow:0 4px 10px rgba(120,80,50,.18);border:1px solid rgba(207,111,82,.24);
+}
+.circle-demo-label{margin-top:10px;font-size:9px;letter-spacing:.12em;color:var(--ink-3);text-align:center}
+
+.stamp-demo{
+  width:118px;height:118px;border-radius:9px;background:#fdf6e4;
+  border:2px dashed rgba(38,51,46,.24);display:grid;place-items:center;
+  transform:rotate(2.6deg);box-shadow:0 10px 20px rgba(120,95,60,.12);
+}
+.stamp-demo::before{
+  content:"";position:absolute;inset:7px;border:1px solid rgba(38,51,46,.16);border-radius:5px;pointer-events:none;
+}
+.stamp-inner{display:flex;flex-direction:column;align-items:center;gap:1px}
+.stamp-inner .ico{width:42px;height:42px}
+.stamp-inner b{font-size:10px;letter-spacing:.12em}
+.stamp-inner small{font-size:7px;letter-spacing:.16em;color:var(--ink-3)}
+
+/* ---------------- 真实界面 ---------------- */
+.app-block{margin-top:18px}
+.app-label{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:9px;letter-spacing:.18em;color:var(--ink-3);text-transform:uppercase}
+.app-label i{width:22px;height:1px;background:var(--coral);opacity:.55}
+.app-label b{font-size:9.5px;letter-spacing:.1em;color:var(--ink-2);font-weight:700}
+
+.ui-shell{
+  background:linear-gradient(180deg,#fffdf8 0%,#faf4e8 100%);
+  border:1px solid var(--line-soft);border-radius:28px;
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.ui-nav{
+  display:flex;align-items:center;gap:16px;padding:15px 22px;
+  border-bottom:1px solid var(--line-soft);background:rgba(255,253,247,.72);
+}
+.ui-brand{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:800;letter-spacing:.16em;white-space:nowrap}
+.ui-brand .ico{width:23px;height:23px}
+.ui-links{display:flex;align-items:center;gap:2px;margin-left:auto;flex-wrap:wrap}
+.ui-link{
+  display:inline-flex;align-items:center;gap:5px;font-size:10px;letter-spacing:.04em;
+  color:var(--ink-3);padding:5px 9px;border-radius:999px;
+}
+.ui-link .ico{width:15px;height:15px}
+.ui-link.is-on{background:rgba(245,229,196,.65);color:var(--ink)}
+.record-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--coral);color:#fff;border-radius:999px;
+  padding:7px 13px;font-size:10px;letter-spacing:.08em;white-space:nowrap;
+  box-shadow:0 8px 18px rgba(207,111,82,.24);margin-left:8px;
+}
+.record-pill .ico{width:16px;height:16px;color:#fff}
+.ui-body{padding:clamp(16px,3.2cqw,28px)}
+.ui-topline{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.ui-hello small{display:block;font-size:8px;letter-spacing:.2em;color:var(--ink-3);margin-bottom:4px}
+.ui-hello h3{font-family:var(--serif);font-weight:500;font-size:clamp(20px,2.7cqw,29px);letter-spacing:.04em;margin:0}
+.search-pill{
+  display:flex;align-items:center;gap:8px;min-width:236px;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:999px;
+  padding:8px 14px;font-size:10px;color:var(--ink-3);
+}
+.search-pill .ico{width:16px;height:16px;opacity:.75}
+
+.entry-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:9px}
+.entry{
+  position:relative;display:flex;flex-direction:column;gap:7px;
+  padding:13px;min-height:104px;overflow:hidden;
+  background:var(--paper-2);border:1px solid var(--line-soft);border-radius:18px;
+  transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s;
+}
+.entry:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.entry .ico{width:31px;height:31px}
+.entry b{font-size:11.5px;letter-spacing:.04em}
+.entry small{font-size:9px;line-height:1.55;color:var(--ink-3)}
+.entry-explore{grid-column:span 5;background:linear-gradient(150deg,#fdf5e2,#f3e2c0);border-color:rgba(207,111,82,.2)}
+.entry-journey{grid-column:span 4;border-radius:9px}
+.entry-journey::before,.entry-journey::after{
+  content:"";position:absolute;top:50%;width:12px;height:12px;border-radius:50%;
+  background:#faf4e8;border:1px solid var(--line-soft);transform:translateY(-50%);
+}
+.entry-journey::before{left:-7px}
+.entry-journey::after{right:-7px}
+.entry-badge{grid-column:span 3;border-radius:50% 50% 15px 15px}
+.entry-record{grid-column:span 3;align-items:center;justify-content:center;text-align:center;background:var(--ink);border-color:var(--ink)}
+.entry-record .ico{width:38px;height:38px;background:var(--paper-2);border-radius:50%;padding:4px}
+.entry-record b{color:var(--cream)}
+.entry-record small{color:rgba(247,241,228,.62)}
+.entry-buddy{grid-column:span 5;flex-direction:row;align-items:center;gap:11px;border-radius:999px;background:#eef3e7;border-color:rgba(113,136,111,.18)}
+.entry-buddy small{margin-top:2px}
+.entry-nest{grid-column:span 4;background:#fdf3d6;border-radius:5px 17px 17px 17px;transform:rotate(-.7deg)}
+.entry-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+
+.city-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:13px;margin-top:14px}
+.city-card{
+  background:var(--paper-2);border:1px solid var(--line-soft);border-radius:22px;
+  overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .3s,box-shadow .3s;
+}
+.city-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.city-photo{position:relative;aspect-ratio:16/7.2;overflow:hidden;background:#dfeeea}
+.city-photo > svg{width:100%;height:100%;display:block}
+.city-chip{
+  position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:4px;
+  background:rgba(255,253,247,.86);border:1px solid rgba(38,51,46,.08);
+  border-radius:999px;padding:3px 8px;font-size:8px;letter-spacing:.08em;color:var(--ink-2);
+  backdrop-filter:blur(6px);
+}
+.city-chip .ico{width:12px;height:12px}
+.city-photo-cap{position:absolute;left:14px;bottom:10px;color:#fff;text-shadow:0 1px 10px rgba(20,35,30,.35)}
+.city-photo-cap b{font-family:var(--serif);font-size:21px;font-weight:500;letter-spacing:.08em;display:block;line-height:1.1}
+.city-photo-cap small{font-size:9px;letter-spacing:.1em;opacity:.86}
+.city-body{padding:11px 13px 13px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.city-meta{display:flex;flex-direction:column;gap:5px;min-width:0}
+.city-meta > span{display:inline-flex;align-items:center;gap:4px;font-size:8.5px;letter-spacing:.04em;color:var(--ink-3)}
+.city-meta .ico{width:12px;height:12px}
+.city-tags{display:flex;gap:4px;flex-wrap:wrap}
+.city-tags i{font-style:normal;font-size:8px;color:var(--ink-2);background:var(--paper-3);border-radius:999px;padding:2px 7px}
+.city-actions{display:flex;gap:5px}
+.icon-mini{
+  width:29px;height:29px;border-radius:50%;display:grid;place-items:center;
+  background:var(--paper-3);border:1px solid transparent;transition:background .2s,transform .2s;
+}
+.icon-mini .ico{width:17px;height:17px}
+.icon-mini:hover{transform:translateY(-1px)}
+.icon-mini.is-on{background:#fbe9e2;border-color:rgba(207,111,82,.28)}
+
+.buddy-card{
+  position:relative;display:flex;flex-direction:column;gap:10px;
+  padding:16px;border-radius:22px;
+  background:linear-gradient(158deg,#f2f6ec 0%,#e2ecdd 100%);
+  border:1px solid rgba(113,136,111,.18);
+}
+.plan-tag{
+  position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:4px;
+  font-size:8px;letter-spacing:.08em;color:var(--sage-deep);
+  background:rgba(255,253,247,.72);border:1px solid rgba(113,136,111,.2);
+  border-radius:999px;padding:3px 8px;
+}
+.plan-tag .ico{width:12px;height:12px}
+.buddy-top{display:flex;align-items:center;gap:10px;padding-right:58px}
+.buddy-icon{width:42px;height:42px;border-radius:15px;background:var(--paper-2);display:grid;place-items:center;box-shadow:0 6px 14px rgba(90,110,90,.08);flex:none}
+.buddy-icon .ico{width:27px;height:27px}
+.buddy-top b{display:block;font-size:12.5px;letter-spacing:.03em;line-height:1.4}
+.buddy-top small{display:block;font-size:8.5px;color:var(--ink-3);margin-top:2px;letter-spacing:.04em}
+.buddy-note{font-size:9.5px;line-height:1.7;color:var(--ink-2);margin:0}
+.buddy-foot{display:flex;align-items:center;gap:8px;margin-top:auto}
+.avatars{display:flex;align-items:center}
+.avatars i{
+  width:22px;height:22px;border-radius:50%;border:2px solid #eaf0e4;margin-left:-6px;
+  display:grid;place-items:center;font-style:normal;font-size:8px;color:#fff;
+}
+.avatars i:first-child{margin-left:0}
+.avatars i.more{background:var(--paper-2);color:var(--ink-3);font-size:7px}
+.btn-coral{
+  margin-left:auto;display:inline-flex;align-items:center;gap:5px;
+  background:var(--coral);color:#fff;border-radius:999px;
+  padding:7px 14px;font-size:9.5px;letter-spacing:.08em;
+  box-shadow:0 8px 16px rgba(207,111,82,.22);
+}
+.btn-coral .ico{width:14px;height:14px;color:#fff}
+
+.two-col{display:grid;grid-template-columns:1.12fr .88fr;gap:13px;margin-top:14px;align-items:stretch}
+.modal-mock{
+  background:var(--paper-2);border:1px solid var(--line-soft);border-radius:24px;
+  padding:18px;box-shadow:var(--shadow-sm);
+}
+.modal-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.modal-icon{width:40px;height:40px;border-radius:50%;background:var(--cream);display:grid;place-items:center;flex:none}
+.modal-icon .ico{width:26px;height:26px}
+.modal-head b{display:block;font-family:var(--serif);font-size:15px;letter-spacing:.04em}
+.modal-head small{display:block;font-size:7.5px;letter-spacing:.14em;color:var(--ink-3);margin-top:2px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.field{background:var(--paper-3);border-radius:11px;padding:7px 10px;border:1px solid transparent;transition:border-color .2s,background .2s}
+.field:hover{background:#f7efdf;border-color:rgba(38,51,46,.08)}
+.field span{display:flex;align-items:center;gap:4px;font-size:7.5px;letter-spacing:.08em;color:var(--ink-3)}
+.field .ico{width:12px;height:12px}
+.field b{display:block;font-size:10.5px;font-weight:600;margin-top:3px;letter-spacing:.02em}
+.field-wide{grid-column:span 2}
+.field-wide b{font-weight:400;font-family:var(--serif);line-height:1.6}
+.modal-foot{display:flex;justify-content:flex-end;gap:7px;margin-top:13px}
+.btn-line{background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:9.5px;color:var(--ink-2)}
+.btn-primary{
+  background:var(--coral);color:#fff;border-radius:999px;padding:7px 16px;
+  font-size:9.5px;letter-spacing:.06em;box-shadow:0 8px 18px rgba(207,111,82,.24);
+}
+.empty{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+  text-align:center;padding:22px 18px;border-radius:24px;
+  background:rgba(255,253,247,.66);border:1px dashed rgba(38,51,46,.17);
+}
+.empty-art{position:relative;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 38%,#fdf3d9 0%,#f5e5c4 55%,rgba(245,229,196,0) 72%)}
+.empty-art > .ico{width:48px;height:48px}
+.empty-art .spark{position:absolute}
+.empty-art .spark svg{width:100%;height:100%}
+.empty-art .s1{width:18px;height:18px;right:2px;top:8px}
+.empty-art .s2{width:12px;height:12px;left:4px;bottom:12px}
+.empty h3{font-family:var(--serif);font-weight:500;font-size:18px;letter-spacing:.06em;margin:0}
+.empty p{max-width:230px;margin:0;font-size:9.5px;line-height:1.75;color:var(--ink-3)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:5px;margin-top:2px;
+  border:1px solid var(--line);background:var(--paper-2);border-radius:999px;
+  padding:6px 13px;font-size:9.5px;color:var(--ink-2);
+}
+.btn-ghost .ico{width:14px;height:14px}
+
+/* ---------------- 页脚 ---------------- */
+.site-foot{
+  margin-top:clamp(42px,7vh,76px);padding:22px 0 34px;
+  border-top:1px solid var(--line-soft);
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  font-size:8.5px;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase;
+}
+.site-foot .foot-bird{width:24px;height:24px;color:var(--sky-deep)}
+.site-foot .foot-line{flex:1;height:1px;background:var(--line-soft);min-width:20px}
+.site-foot a{text-decoration:none;color:var(--ink-2)}
+.site-foot a:hover{color:var(--coral)}
+
+/* ---------------- 容器断点 ---------------- */
+@container (max-width: 980px){
+  .icon-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .container-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .city-grid,.two-col{grid-template-columns:1fr}
+}
+@container (max-width: 820px){
+  .state-grid{grid-template-columns:1fr}
+  .state-stage{height:96px}
+  .sec-desc{max-width:100%}
+}
+@container (max-width: 720px){
+  .icon-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mast-doodle{display:none}
+  .ui-links .ui-link:not(.is-on){display:none}
+  .entry-explore{grid-column:span 12}
+  .entry-journey{grid-column:span 6}
+  .entry-badge{grid-column:span 6}
+  .entry-record{grid-column:span 6;min-height:96px}
+  .entry-buddy{grid-column:span 6;flex-direction:column;align-items:flex-start;border-radius:18px}
+  .entry-nest{grid-column:span 12}
+  .search-pill{min-width:0;flex:1}
+}
+@container (max-width: 520px){
+  .icon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .container-grid{grid-template-columns:1fr}
+  .state-card{padding:14px}
+  .masthead h1{font-size:clamp(32px,10cqw,40px)}
+  .mast-sub{font-size:12.5px;line-height:1.9}
+  .palette{gap:11px}
+  .swatch{font-size:8.5px}
+  .swatch i{width:20px;height:20px}
+  .ui-nav{padding:11px 13px;gap:8px}
+  .ui-brand{font-size:9px;letter-spacing:.1em}
+  .ui-links{margin-left:auto}
+  .ui-link{padding:4px 7px;font-size:9px}
+  .ui-link .ico{width:13px;height:13px}
+  .record-pill{padding:6px 10px;font-size:9px;margin-left:4px}
+  .entry-journey,.entry-badge,.entry-record,.entry-buddy{grid-column:span 12}
+  .entry-record{min-height:88px}
+  .entry-buddy{flex-direction:row;align-items:center}
+  .entry{min-height:92px}
+  .form-grid{grid-template-columns:1fr}
+  .field-wide{grid-column:span 1}
+  .modal-mock,.empty{padding:16px}
+  .buddy-top{padding-right:0}
+  .plan-tag{position:static;align-self:flex-start;order:-1}
+  .city-body{gap:8px}
+  .foot-line{display:none}
+}
+@media (max-width: 760px){
+  .lab-nav{display:none}
+  .lab-brand span{display:none}
+}
+@media (max-width: 430px){
+  .lab-bar{gap:8px;padding:9px 12px}
+  .lab-brand b{font-size:10px;letter-spacing:.12em}
+  .lab-brand svg{width:22px;height:22px}
+  .seg button{padding:4px 9px;font-size:9.5px}
+  .stage.is-phone{padding:18px 8px 40px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= 内联 SVG 图标库 ================= -->
+<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <symbol id="i-compass" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="16.6" fill="#f7e9cc" stroke="currentColor" stroke-width="1.9"/>
+      <circle cx="24" cy="24" r="12.4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="1.4 4" opacity=".45"/>
+      <path d="M30.2 17.8 26.1 25.9 17.9 30.1 22 22Z" fill="#e88f6d" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M24 9.4v2.2M24 36.4v2.2M9.4 24h2.2M36.4 24h2.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>
+      <circle cx="24" cy="24" r="1.5" fill="#33423b"/>
+    </symbol>
+
+    <symbol id="i-map" viewBox="0 0 48 48">
+      <path d="M8.2 13.2 18 9.8l12 3.6 9.8-3.5v24.9L30 38.2l-12-3.7-9.8 3.6Z" fill="#f7e9cc" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+      <path d="M18 9.8v24.7M30 13.4v24.8" stroke="currentColor" stroke-width="1.3" opacity=".45"/>
+      <path d="M12 26.5c2.2 1.7 4.3 1.6 6.2.2" fill="none" stroke="#9db68f" stroke-width="2" stroke-linecap="round"/>
+      <path d="M25 30c3.1-1 5.1-3.8 5.4-7.1" fill="none" stroke="#e88f6d" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2.6 3.4"/>
+      <circle cx="22.2" cy="19" r="1.8" fill="#e88f6d" stroke="currentColor" stroke-width="1.2"/>
+    </symbol>
+
+    <symbol id="i-pin" viewBox="0 0 48 48">
+      <path d="M24 8.6c7.2 0 12.4 5.1 12.4 11.9 0 8.4-9.5 16.5-12.4 18.9-2.9-2.4-12.4-10.5-12.4-18.9C11.6 13.7 16.8 8.6 24 8.6Z" fill="#e88f6d" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+      <circle cx="24" cy="20.4" r="4.7" fill="#fbf6ea" stroke="currentColor" stroke-width="1.6"/>
+      <ellipse cx="24" cy="42.6" rx="6" ry="1.6" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".28"/>
+    </symbol>
+
+    <symbol id="i-camera" viewBox="0 0 48 48">
+      <path d="M8.8 17.6c0-2 1.6-3.6 3.6-3.6h4l2.4-4.1h10.4l2.4 4.1h4c2 0 3.6 1.6 3.6 3.6v17.1c0 2-1.6 3.6-3.6 3.6H12.4c-2 0-3.6-1.6-3.6-3.6Z" fill="#f5cfa6" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+      <circle cx="24" cy="26" r="7.4" fill="#bfdeea" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="24" cy="26" r="3.4" fill="#6d9fb8" stroke="currentColor" stroke-width="1.3"/>
+      <circle cx="35" cy="19.8" r="1.4" fill="#cf6f52"/>
+      <path d="M13.5 21.4h2.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+    </symbol>
+
+    <symbol id="i-footprint" viewBox="0 0 48 48">
+      <g transform="rotate(-18 16 30)">
+        <ellipse cx="16" cy="31" rx="4.4" ry="6" fill="#f5cfa6" stroke="currentColor" stroke-width="1.6"/>
+        <ellipse cx="12.4" cy="22.6" rx="1.4" ry="1.9" fill="#f5cfa6" stroke="currentColor" stroke-width="1.2"/>
+        <ellipse cx="15.4" cy="21.4" rx="1.4" ry="1.9" fill="#f5cfa6" stroke="currentColor" stroke-width="1.2"/>
+        <ellipse cx="18.4" cy="21" rx="1.4" ry="1.9" fill="#f5cfa6" stroke="currentColor" stroke-width="1.2"/>
+        <ellipse cx="21.2" cy="21.6" rx="1.3" ry="1.8" fill="#f5cfa6" stroke="currentColor" stroke-width="1.2"/>
+      </g>
+      <g transform="rotate(-18 31 20)">
+        <ellipse cx="31" cy="21" rx="4.8" ry="6.4" fill="#f5cfa6" stroke="currentColor" stroke-width="1.7"/>
+        <ellipse cx="27" cy="11.8" rx="1.5" ry="2" fill="#f5cfa6" stroke="currentColor" stroke-width="1.2"/>
+        <ellipse cx="30.2" cy="10.5" rx="1.5" ry="2" fill="#f5cfa6" stroke="currentColor" stroke-width="1.2"/>
+        <ellipse cx="33.4" cy="10.2" rx="1.5" ry="2" fill="#f5cfa6" stroke="currentColor" stroke-width="1.2"/>
+        <ellipse cx="36.4" cy="11" rx="1.4" ry="1.9" fill="#f5cfa6" stroke="currentColor" stroke-width="1.2"/>
+      </g>
+    </symbol>
+
+    <symbol id="i-binocs" viewBox="0 0 48 48">
+      <path d="M12.5 18.2c-2.8 0-4.7 2-4.7 4.8v8.3c0 4.2 2.5 6.9 6.4 6.9s6.4-2.7 6.4-6.9V23c0-2.8-1.9-4.8-4.7-4.8Z" fill="#b7a9c8" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M35.5 18.2c2.8 0 4.7 2 4.7 4.8v8.3c0 4.2-2.5 6.9-6.4 6.9s-6.4-2.7-6.4-6.9V23c0-2.8 1.9-4.8 4.7-4.8Z" fill="#b7a9c8" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M18 18.5 20.4 11c.5-1.6 1.9-2.6 3.6-2.6s3.1 1 3.6 2.6l2.4 7.5" fill="#cbbfd9" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="14.2" cy="28.9" r="4.6" fill="#bfdeea" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="33.8" cy="28.9" r="4.6" fill="#bfdeea" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M22.5 22h3M9.8 23.4 7 20.5M38.2 23.4 41 20.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+    </symbol>
+
+    <symbol id="i-flag" viewBox="0 0 48 48">
+      <path d="M14 40V9.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M14 11.4c4.9-3 8.4 2.1 13.3.3 2.7-1 4.8-.8 6.7.3v12.5c-2.1 1.2-4.4.9-6.9 1.8-4.5 1.6-8.2-1.9-13.1.3Z" fill="#f1c96a" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+      <circle cx="14" cy="8.6" r="2.1" fill="#cf6f52" stroke="currentColor" stroke-width="1.1"/>
+    </symbol>
+
+    <symbol id="i-suitcase" viewBox="0 0 48 48">
+      <rect x="9.4" y="17.2" width="29.2" height="21" rx="5.2" fill="#e88f6d" stroke="currentColor" stroke-width="1.9"/>
+      <path d="M18.8 17.2v-3.6c0-1.4 1.1-2.6 2.5-2.6h5.4c1.4 0 2.5 1.2 2.5 2.6v3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      <path d="M17.2 17.4v20.6M30.8 17.4v20.6" stroke="#b85b3f" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="21.4" y="25.4" width="5.2" height="4" rx="1.1" fill="#fbf6ea" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M9.6 24h28.8" stroke="#b85b3f" stroke-width="1.1" opacity=".4"/>
+    </symbol>
+
+    <symbol id="i-medal" viewBox="0 0 48 48">
+      <path d="M16.4 8.5h5.2l3.1 10.1h-5.6Z" fill="#cf6f52" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M31.6 8.5h-5.2l-3.1 10.1h5.6Z" fill="#dd8a6b" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <circle cx="24" cy="29" r="10.2" fill="#f1c96a" stroke="currentColor" stroke-width="1.9"/>
+      <circle cx="24" cy="29" r="7.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="1.6 3.2" opacity=".4"/>
+      <path d="m24 22.8 1.9 3.8 4.2.6-3 2.9.7 4.2-3.8-2-3.8 2 .7-4.2-3-2.9 4.2-.6Z" fill="#fbf6ea" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="i-nest" viewBox="0 0 48 48">
+      <ellipse cx="18.8" cy="24.4" rx="4.6" ry="5.4" fill="#fbf6ea" stroke="currentColor" stroke-width="1.7" transform="rotate(-10 18.8 24.4)"/>
+      <ellipse cx="27.8" cy="23.6" rx="4.6" ry="5.4" fill="#bfdeea" stroke="currentColor" stroke-width="1.7" transform="rotate(8 27.8 23.6)"/>
+      <path d="M9.6 27.4c1.2 7 6.9 11 14.4 11s13.2-4 14.4-11c-4.2 2.2-9 3.2-14.4 3.2s-10.2-1-14.4-3.2Z" fill="#d9a86f" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+      <path d="M12 30.2c3.4-1.3 7-1.7 10-1.5M36 30.2c-3.4-1.3-7-1.7-10-1.5M14.5 34c2.8 1 5.6 1.4 8.5 1.3M33.5 34c-2.8 1-5.6 1.4-8.5 1.3" fill="none" stroke="#8a6337" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>
+      <path d="M8.8 27.4c2-1.4 4.3-2.2 6.1-2.4M39.2 27.4c-2-1.4-4.3-2.2-6.1-2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-bird" viewBox="0 0 48 48">
+      <path d="M7.8 28.4c6.2-1.4 9.3-8.2 16.4-8.2 4.9 0 7.9 3.4 13.9 2-3 5.2-8.4 8.8-16.1 8.8-6 0-11.1-1-14.2-2.6Z" fill="#8fbfd1" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+      <path d="M22.6 20.5c1.5-4.1 6-6.9 10.7-6.9-1.6 4.1-5.2 6.8-10.7 6.9Z" fill="#8fbfd1" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <circle cx="30.6" cy="19.4" r="1.3" fill="#fbf6ea"/>
+      <path d="M18 26.6c1.6 2.1 4.4 3.2 7.6 3.1" fill="none" stroke="#6d9fb8" stroke-width="1.4" stroke-linecap="round" opacity=".65"/>
+    </symbol>
+
+    <symbol id="i-bottle" viewBox="0 0 48 48">
+      <path d="M19.6 7.6h8.8v4.8h-8.8Z" fill="#c99b6a" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M20.8 12.4h6.4v5.7c0 2.1 3.1 3.4 3.1 7.4v12.8c0 2.6-2.2 4.1-6.3 4.1s-6.3-1.5-6.3-4.1V25.5c0-4 3.1-5.3 3.1-7.4Z" fill="#d9eef2" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+      <rect x="18.7" y="24.4" width="10.6" height="12" rx="2" fill="#f7e9cc" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M21 28h6M21 31h6M21 34h4" stroke="#b8915f" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M17.1 21.4c-.2-1.7 2.3-2 2.5-.4" fill="none" stroke="#cf6f52" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-heart" viewBox="0 0 48 48">
+      <path d="M24 38.6c-1.2-.9-13-8.4-13-17 0-5.4 3.7-8.5 7.6-8.5 2.7 0 4.7 1.6 5.4 3.2.7-1.6 2.7-3.2 5.4-3.2 3.9 0 7.6 3.1 7.6 8.5 0 8.6-11.8 16.1-13 17Z" fill="#e88f6d" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+      <path d="M16.6 19.6c.8-1.6 2.5-2.2 4-1.6" fill="none" stroke="#fbf6ea" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+    </symbol>
+
+    <symbol id="i-star" viewBox="0 0 48 48">
+      <path d="M23.8 8.4c.4-1 1.9-1 2.3 0l3.7 8.6 9.3 1.1c1.1.1 1.6 1.5.8 2.3l-6.9 6.3 1.9 9.2c.2 1.1-.9 1.9-1.9 1.4L24 33l-8.9 4.3c-1 .5-2.1-.3-1.9-1.4l1.9-9.2-6.9-6.3c-.8-.8-.3-2.2.8-2.3l9.3-1.1Z" fill="#f1c96a" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M24 14.6 25.4 18l3.5.4-2.6 2.4.7 3.5-3-1.6-3 1.6.7-3.5-2.6-2.4 3.5-.4Z" fill="#fbf6ea" opacity=".5"/>
+    </symbol>
+
+    <symbol id="i-sparkle" viewBox="0 0 48 48">
+      <path d="M23.9 6.8c1.5 7.7 3.5 9.7 11.2 11.2-7.7 1.5-9.7 3.5-11.2 11.2-1.5-7.7-3.5-9.7-11.2-11.2C20.4 16.5 22.4 14.5 23.9 6.8Z" fill="#f3d178" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M36 30.5c.8 3.4 1.6 4.2 5 5-3.4.8-4.2 1.6-5 5-.8-3.4-1.6-4.2-5-5 3.4-.8 4.2-1.6 5-5Z" fill="#e88f6d" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+      <circle cx="10.5" cy="33.5" r="1.7" fill="#9db68f"/>
+      <circle cx="38.5" cy="12.5" r="1.4" fill="#b7a9c8"/>
+    </symbol>
+
+    <symbol id="i-flower" viewBox="0 0 48 48">
+      <g fill="#f0a58f" stroke="currentColor" stroke-width="1.5">
+        <ellipse cx="24" cy="12.6" rx="4.2" ry="5.2"/>
+        <ellipse cx="24" cy="12.6" rx="4.2" ry="5.2" transform="rotate(72 24 21.2)"/>
+        <ellipse cx="24" cy="12.6" rx="4.2" ry="5.2" transform="rotate(144 24 21.2)"/>
+        <ellipse cx="24" cy="12.6" rx="4.2" ry="5.2" transform="rotate(216 24 21.2)"/>
+        <ellipse cx="24" cy="12.6" rx="4.2" ry="5.2" transform="rotate(288 24 21.2)"/>
+      </g>
+      <circle cx="24" cy="21.2" r="3.3" fill="#f1c96a" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M24 25.5v9.2c0 3.1-2.2 4.6-5.5 5.4" fill="none" stroke="#7c9475" stroke-width="2" stroke-linecap="round"/>
+      <path d="M23.6 30.5c2.6-2.2 5.2-2.4 7.2-1.5-1 2.4-3.5 3.5-7.2 1.5Z" fill="#9db68f" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="i-calendar" viewBox="0 0 48 48">
+      <rect x="9.6" y="12.8" width="28.8" height="26.4" rx="5" fill="#fbf6ea" stroke="currentColor" stroke-width="1.9"/>
+      <path d="M9.6 20.8h28.8" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M16.8 8.8v6.2M31.2 8.8v6.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="24" cy="29.6" r="3.2" fill="#e88f6d" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M16.6 29.6h2.2M29.2 29.6h2.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".4"/>
+    </symbol>
+
+    <symbol id="i-lock" viewBox="0 0 48 48">
+      <rect x="12" y="22" width="24" height="18" rx="4" fill="#f5cfa6" stroke="currentColor" stroke-width="1.9"/>
+      <path d="M17.5 22v-4.5a6.5 6.5 0 0 1 13 0V22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      <circle cx="24" cy="30" r="2.2" fill="#33423b"/>
+      <path d="M24 32v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-search" viewBox="0 0 48 48">
+      <circle cx="21.6" cy="21.4" r="11.2" fill="#e6f1f4" stroke="currentColor" stroke-width="2"/>
+      <circle cx="21.6" cy="21.4" r="7.4" fill="#bfdeea" stroke="currentColor" stroke-width="1.2" opacity=".9"/>
+      <path d="M30 30.2 38.8 39" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <path d="M17 17.4c1-1.7 2.7-2.7 4.6-2.8" fill="none" stroke="#fbf6ea" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+    </symbol>
+
+    <symbol id="i-signpost" viewBox="0 0 48 48">
+      <path d="M24 8.4v31.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M24 12.6h13.2l3.8 4-3.8 4H24Z" fill="#f1c96a" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M24 23.4H10.8l-3.8 4 3.8 4H24Z" fill="#e8b98a" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="24" cy="7.2" r="2.2" fill="#cf6f52" stroke="currentColor" stroke-width="1.1"/>
+    </symbol>
+
+    <symbol id="i-balloon" viewBox="0 0 48 48">
+      <path d="M24 6.4c8.3 0 14 6.3 14 13.9 0 7.8-7.8 13.4-14 16.7-6.2-3.3-14-8.9-14-16.7 0-7.6 5.7-13.9 14-13.9Z" fill="#e88f6d" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+      <path d="M24 6.6c-3.8 3.9-5.4 8.5-4.3 13 1 4.2 2.9 7 4.3 8.2 1.4-1.2 3.3-4 4.3-8.2 1.1-4.5-.5-9.1-4.3-13Z" fill="#f1c96a" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M20.4 37h7.2l-1.1 4.4h-5Z" fill="#c99b6a" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M21 34.4 20 37.2M27 34.4 28 37.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-moon" viewBox="0 0 48 48">
+      <path d="M32 9a14 14 0 1 0 7 24 12 12 0 0 1-7-24Z" fill="#f3d178" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M36 30c.8 3.2 1.6 4 4.8 4.8-3.2.8-4 1.6-4.8 4.8-.8-3.2-1.6-4-4.8-4.8 3.2-.8 4-1.6 4.8-4.8Z" fill="#f1c96a" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="i-planet" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="10.6" fill="#efa96b" stroke="currentColor" stroke-width="1.9"/>
+      <path d="M15.6 18.6c2.2-1.6 4.9-2.3 7.6-1.9" fill="none" stroke="#f8d3ad" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="24" cy="24" rx="18.6" ry="6.2" fill="none" stroke="#b7a9c8" stroke-width="2.4" transform="rotate(-18 24 24)"/>
+    </symbol>
+
+    <symbol id="i-postcard" viewBox="0 0 48 48">
+      <rect x="7.6" y="13.2" width="32.8" height="21.6" rx="3.6" fill="#fbf6ea" stroke="currentColor" stroke-width="1.9"/>
+      <rect x="29.6" y="17.2" width="6.8" height="7.6" rx="1.2" fill="#f1c96a" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M11.2 32c2.4-4 5-4.8 7.4-1.8 1.5-2.6 4-3.1 6-.8 1.2-1.5 2.6-1.6 4-.4" fill="none" stroke="#9db68f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M11.4 17.4h9.4M11.4 20.6h7.2M11.4 23.8h5.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".4"/>
+      <circle cx="18.4" cy="37" r="1.4" fill="#cf6f52"/>
+    </symbol>
+
+    <symbol id="i-ticket" viewBox="0 0 48 48">
+      <path d="M8.6 15.8h30.8v5.1a3.1 3.1 0 0 0 0 6.2v5.1H8.6v-5.1a3.1 3.1 0 0 0 0-6.2Z" fill="#f5cfa6" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+      <path d="M29.6 15.8v16.4" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.4 3.2" opacity=".5"/>
+      <path d="m19.2 21.2 1.2 2.5 2.7.4-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.4Z" fill="#fbf6ea" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+      <path d="M32.8 21.4h3M32.8 26.6h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="lab-bar">
+  <div class="lab-brand">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bird"/></svg>
+    <b>TRAVEL BIRD</b>
+    <span>ICON SYSTEM · 图标与容器</span>
+  </div>
+  <nav class="lab-nav" aria-label="演示导航">
+    <a href="#overview">图标</a>
+    <a href="#states">状态</a>
+    <a href="#containers">容器</a>
+    <a href="#applications">界面</a>
+  </nav>
+  <div class="lab-right">
+    <div class="seg" role="group" aria-label="预览宽度">
+      <button type="button" data-device="desktop" class="is-on">桌面</button>
+      <button type="button" data-device="phone">手机 390</button>
+    </div>
+  </div>
+</header>
+
+<div class="stage" id="stage">
+<div class="page" id="page">
+  <div class="bg-orb a" aria-hidden="true"></div>
+  <div class="bg-orb b" aria-hidden="true"></div>
+
+  <div class="wrap">
+
+    <!-- ================= 页头 ================= -->
+    <header class="masthead">
+      <svg class="mast-doodle" viewBox="0 0 180 100" aria-hidden="true">
+        <path d="M12 78c12-24 28-38 50-45" fill="none" stroke="#cf6f52" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 5" opacity=".45"/>
+        <path d="M108 10c1.7 8.6 3.7 10.6 12.3 12.3-8.6 1.7-10.6 3.7-12.3 12.3-1.7-8.6-3.7-10.6-12.3-12.3 8.6-1.7 10.6-3.7 12.3-12.3Z" fill="#f1c96a" stroke="#cf6f52" stroke-width="1.2" stroke-linejoin="round" opacity=".85"/>
+        <path d="M142 48c1.1 5.6 2.4 6.9 8 8-5.6 1.1-6.9 2.4-8 8-1.1-5.6-2.4-6.9-8-8 5.6-1.1 6.9-2.4 8-8Z" fill="#9db68f" stroke="#71886f" stroke-width="1" stroke-linejoin="round" opacity=".7"/>
+        <path d="M42 16c2.2 5.6 4.4 7.8 10 10-5.6 2.2-7.8 4.4-10 10-2.2-5.6-4.4-7.8-10-10 5.6-2.2 7.8-4.4 10-10Z" fill="none" stroke="#6d9fb8" stroke-width="1.3" stroke-linejoin="round" opacity=".55"/>
+        <circle cx="74" cy="24" r="2.2" fill="#cf6f52" opacity=".4"/>
+        <circle cx="160" cy="26" r="1.7" fill="#9db68f" opacity=".55"/>
+        <path d="M120 78c8 1 15 0 21-4" fill="none" stroke="#cf6f52" stroke-width="1.4" stroke-linecap="round" opacity=".35"/>
+      </svg>
+      <span class="eyebrow">Icon &amp; Container Language</span>
+      <h1>把世界，装进<em>小小的图标</em>里。</h1>
+      <p class="mast-sub">
+        Travel Bird 的功能，几乎都长在“出发”这件事周围。这套 24 枚图标，用克制的手绘线条、
+        温暖清新的四组颜色，把入口、记录、收藏与相遇讲清楚；再用不同的容器形状，让主次一眼可辨。
+      </p>
+      <div class="mast-meta">
+        <span class="chip"><i></i>24 枚内联 SVG</span>
+        <span class="chip"><i></i>6 个主入口</span>
+        <span class="chip"><i></i>5 类交互容器</span>
+        <span class="chip"><i></i>桌面 / 390 双端</span>
+      </div>
+      <div class="palette" aria-label="配色规范">
+        <span class="swatch"><i style="background:#cf6f52"></i>珊瑚 · 主动作</span>
+        <span class="swatch"><i style="background:#eaa56b"></i>杏子 · 温度</span>
+        <span class="swatch"><i style="background:#f5e5c4"></i>奶油 · 底色</span>
+        <span class="swatch"><i style="background:#9db68f"></i>鼠尾草 · 自然</span>
+        <span class="swatch"><i style="background:#a8cfe0"></i>雾蓝 · 远行</span>
+        <span class="swatch"><i style="background:#26332e"></i>墨绿 · 文字</span>
+      </div>
+      <svg class="squiggle" viewBox="0 0 132 10" aria-hidden="true"><path d="M1 6c10-5 20 4 30 0s20-5 30 0 20 5 30 0 20-5 40 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </header>
+
+    <!-- ================= 01 图标总览 ================= -->
+    <section class="section" id="overview">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">01 · Icon Set</span>
+          <h2>图标总览</h2>
+        </div>
+        <p class="sec-desc">
+          统一 48 × 48 视框、约 1.9px 手绘描边。主入口用暖色块托底并放大，功能入口保持纸白留白，
+          状态符号只用线条与星点收敛表达。
+        </p>
+      </div>
+
+      <div class="grid-note">
+        <span><i class="a"></i>主入口 · 暖色块 + 更大<br></span>
+        <span><i class="b"></i>功能入口 · 纸白留白</span>
+        <span><i class="c"></i>状态符号 · 星点 / 光</span>
+      </div>
+
+      <div class="icon-grid">
+        <!-- 主入口 -->
+        <article class="icon-card is-primary">
+          <span class="primary-tag">主入口</span>
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-compass"/></svg></div>
+          <div class="icon-name"><b>探索</b><small>Explore</small></div>
+          <p class="icon-use">地图主入口 · 下一站去哪里</p>
+        </article>
+        <article class="icon-card is-primary">
+          <span class="primary-tag">主入口</span>
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-ticket"/></svg></div>
+          <div class="icon-name"><b>我的旅程</b><small>My Trips</small></div>
+          <p class="icon-use">想去、计划、打卡与搭子</p>
+        </article>
+        <article class="icon-card is-primary">
+          <span class="primary-tag">主入口</span>
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-medal"/></svg></div>
+          <div class="icon-name"><b>勋章柜</b><small>Cabinet</small></div>
+          <p class="icon-use">探索 / 到访 / 赠予勋章</p>
+        </article>
+        <article class="icon-card is-primary">
+          <span class="primary-tag">主入口</span>
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-camera"/></svg></div>
+          <div class="icon-name"><b>记录旅行</b><small>Record</small></div>
+          <p class="icon-use">唯一的强动作 · 记录到达</p>
+        </article>
+        <article class="icon-card is-primary">
+          <span class="primary-tag">主入口</span>
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-binocs"/></svg></div>
+          <div class="icon-name"><b>找搭子</b><small>Buddies</small></div>
+          <p class="icon-use">看看谁，也想一起出发</p>
+        </article>
+        <article class="icon-card is-primary">
+          <span class="primary-tag">主入口</span>
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-nest"/></svg></div>
+          <div class="icon-name"><b>我的鸟巢</b><small>My Nest</small></div>
+          <p class="icon-use">飞鸟、收藏与心事的归处</p>
+        </article>
+
+        <!-- 功能入口 -->
+        <article class="icon-card">
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-map"/></svg></div>
+          <div class="icon-name"><b>地图</b><small>Map</small></div>
+          <p class="icon-use">探索地图 · 城市分布</p>
+        </article>
+        <article class="icon-card">
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-pin"/></svg></div>
+          <div class="icon-name"><b>定位</b><small>Place</small></div>
+          <p class="icon-use">城市与具体地点</p>
+        </article>
+        <article class="icon-card">
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-footprint"/></svg></div>
+          <div class="icon-name"><b>足迹</b><small>Footprint</small></div>
+          <p class="icon-use">名人足迹 · 真实到访</p>
+        </article>
+        <article class="icon-card">
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-flag"/></svg></div>
+          <div class="icon-name"><b>同行计划</b><small>Plan</small></div>
+          <p class="icon-use">发起计划 · 欢迎同行</p>
+        </article>
+        <article class="icon-card">
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-postcard"/></svg></div>
+          <div class="icon-name"><b>旅行圈</b><small>Circle</small></div>
+          <p class="icon-use">好友动态与明信片</p>
+        </article>
+        <article class="icon-card">
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-heart"/></svg></div>
+          <div class="icon-name"><b>收藏</b><small>Favorite</small></div>
+          <p class="icon-use">收藏城市与朋友记录</p>
+        </article>
+        <article class="icon-card">
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-star"/></svg></div>
+          <div class="icon-name"><b>想去</b><small>Wishlist</small></div>
+          <p class="icon-use">愿望清单 · 还没有出发</p>
+        </article>
+        <article class="icon-card">
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-sparkle"/></svg></div>
+          <div class="icon-name"><b>已点亮</b><small>Lit</small></div>
+          <p class="icon-use">城市点亮 · 虚拟探索</p>
+        </article>
+        <article class="icon-card">
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bottle"/></svg></div>
+          <div class="icon-name"><b>漂流瓶</b><small>Bottle</small></div>
+          <p class="icon-use">朋友的赠予与祝福</p>
+        </article>
+        <article class="icon-card">
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-flower"/></svg></div>
+          <div class="icon-name"><b>市花</b><small>Flower</small></div>
+          <p class="icon-use">每座城的城市气息</p>
+        </article>
+        <article class="icon-card">
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-calendar"/></svg></div>
+          <div class="icon-name"><b>计划日期</b><small>Date</small></div>
+          <p class="icon-use">出发日期与停留天数</p>
+        </article>
+        <article class="icon-card">
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-search"/></svg></div>
+          <div class="icon-name"><b>搜索</b><small>Search</small></div>
+          <p class="icon-use">城市、市花与名人</p>
+        </article>
+        <article class="icon-card">
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-signpost"/></svg></div>
+          <div class="icon-name"><b>下一站</b><small>Next</small></div>
+          <p class="icon-use">随机落点 · 继续漫游</p>
+        </article>
+        <article class="icon-card">
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-balloon"/></svg></div>
+          <div class="icon-name"><b>随机旅行</b><small>Roam</small></div>
+          <p class="icon-use">交给风，落向一座城</p>
+        </article>
+        <article class="icon-card">
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-moon"/></svg></div>
+          <div class="icon-name"><b>夜游</b><small>Night</small></div>
+          <p class="icon-use">夜间漫游与安静时刻</p>
+        </article>
+        <article class="icon-card">
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-planet"/></svg></div>
+          <div class="icon-name"><b>世界</b><small>World</small></div>
+          <p class="icon-use">三维地球与全球漫游</p>
+        </article>
+        <article class="icon-card">
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-suitcase"/></svg></div>
+          <div class="icon-name"><b>行李</b><small>Luggage</small></div>
+          <p class="icon-use">打包清单 · 准备出发</p>
+        </article>
+        <article class="icon-card">
+          <div class="icon-plate"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bird"/></svg></div>
+          <div class="icon-name"><b>飞鸟</b><small>Bird</small></div>
+          <p class="icon-use">品牌符号 · 漫游主体</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= 02 交互状态 ================= -->
+    <section class="section" id="states">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">02 · Interaction States</span>
+          <h2>三种状态</h2>
+        </div>
+        <p class="sec-desc">
+          默认像一张安静的纸，悬停时轻轻浮起，选中后收进墨绿色的底。
+          状态不靠颜色硬喊，而是用高度、描边与形状一起说话。
+        </p>
+      </div>
+
+      <div class="state-grid">
+        <div class="state-card">
+          <div class="state-stage">
+            <span class="state-btn"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-compass"/></svg></span>
+          </div>
+          <div class="mini-chips"><span class="mini-chip">全部</span><span class="mini-chip">有好友</span></div>
+          <div class="state-label"><b>默认 · DEFAULT</b><span>纸白底 + 1px 描边，安静待命</span></div>
+        </div>
+
+        <div class="state-card">
+          <div class="state-stage">
+            <span class="tooltip">探索地图</span>
+            <span class="state-btn is-hover"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-compass"/></svg></span>
+          </div>
+          <div class="mini-chips"><span class="mini-chip is-hover">全部</span><span class="mini-chip">有好友</span></div>
+          <div class="state-label"><b>悬停 · HOVER</b><span>暖奶油浮起，图标轻转 4°</span></div>
+        </div>
+
+        <div class="state-card">
+          <div class="state-stage">
+            <span class="state-btn is-selected"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-compass"/></svg></span>
+          </div>
+          <div class="mini-chips"><span class="mini-chip is-selected">已选 · 探索</span><span class="mini-chip">有好友</span></div>
+          <div class="state-label"><b>选中 · SELECTED</b><span>墨绿底 + 奶油内盘，珊瑚点确认</span></div>
+        </div>
+      </div>
+
+      <div class="playground">
+        <div class="playground-head">
+          <b>试一试 · 入口按钮</b>
+          <span>悬停会浮起，点击切换选中态</span>
+        </div>
+        <div class="play-row">
+          <button class="play-btn" type="button" aria-pressed="false" aria-label="探索">
+            <span class="ico-box"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-compass"/></svg></span>
+            <span>探索</span>
+          </button>
+          <button class="play-btn" type="button" aria-pressed="true" aria-label="我的旅程">
+            <span class="ico-box"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-ticket"/></svg></span>
+            <span>我的旅程</span>
+          </button>
+          <button class="play-btn" type="button" aria-pressed="false" aria-label="勋章柜">
+            <span class="ico-box"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-medal"/></svg></span>
+            <span>勋章柜</span>
+          </button>
+          <button class="play-btn" type="button" aria-pressed="false" aria-label="记录旅行">
+            <span class="ico-box"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-camera"/></svg></span>
+            <span>记录旅行</span>
+          </button>
+          <button class="play-btn" type="button" aria-pressed="false" aria-label="找搭子">
+            <span class="ico-box"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-binocs"/></svg></span>
+            <span>找搭子</span>
+          </button>
+          <button class="play-btn" type="button" aria-pressed="false" aria-label="我的鸟巢">
+            <span class="ico-box"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-nest"/></svg></span>
+            <span>我的鸟巢</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03 交互容器 ================= -->
+    <section class="section" id="containers">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">03 · Containers</span>
+          <h2>交互容器</h2>
+        </div>
+        <p class="sec-desc">
+          形状本身就是层级：圆角卡片收纳内容，胶囊承接筛选，便签留着随手记，
+          票根属于一段旅程，圆形按钮留给最重要的“记录”，印章则是被收藏的荣誉。
+        </p>
+      </div>
+
+      <div class="container-grid">
+        <article class="container-card">
+          <div class="container-demo">
+            <div class="mini-card-demo">
+              <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-postcard"/></svg>
+              <div class="entry-text"><b>沈禾在西湖边</b><small>10 月 18 日 · 半城桂香</small></div>
+            </div>
+          </div>
+          <div class="container-meta">
+            <b>圆角卡片</b><span>ROUNDED CARD</span>
+            <p>城市、动态与内容块，最稳妥的收纳单位。</p>
+          </div>
+        </article>
+
+        <article class="container-card">
+          <div class="container-demo">
+            <div class="capsule-demo">
+              <span>全部</span><span class="on">有好友</span><span>名人足迹</span>
+            </div>
+          </div>
+          <div class="container-meta">
+            <b>胶囊</b><span>CAPSULE</span>
+            <p>筛选、标签与轻量操作，圆润、可并排。</p>
+          </div>
+        </article>
+
+        <article class="container-card">
+          <div class="container-demo">
+            <div class="note-demo">
+              <div class="note-head">
+                <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-star"/></svg>
+                <b>想去 · 大理</b>
+              </div>
+              <p>等一个桂花落完的早晨，去洱海边发呆。</p>
+            </div>
+          </div>
+          <div class="container-meta">
+            <b>便签</b><span>STICKY NOTE</span>
+            <p>心愿、备注与碎片灵感，带一点随手感。</p>
+          </div>
+        </article>
+
+        <article class="container-card">
+          <div class="container-demo">
+            <div class="ticket-demo">
+              <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-ticket"/></svg>
+              <div class="entry-text"><b>杭州 → 昆明</b><small>2026.10.18 · 3 天</small></div>
+              <span class="perf" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="container-meta">
+            <b>票根</b><span>TICKET</span>
+            <p>旅程、计划与到达凭证，天然带“出发”感。</p>
+          </div>
+        </article>
+
+        <article class="container-card">
+          <div class="container-demo">
+            <div>
+              <span class="circle-demo"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-camera"/></svg></span>
+              <div class="circle-demo-label">RECORD · 记录</div>
+            </div>
+          </div>
+          <div class="container-meta">
+            <b>圆形按钮</b><span>CIRCLE BUTTON</span>
+            <p>全站唯一的强动作：把今天留下来。</p>
+          </div>
+        </article>
+
+        <article class="container-card">
+          <div class="container-demo">
+            <div class="stamp-demo">
+              <div class="stamp-inner">
+                <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-medal"/></svg>
+                <b>杭州</b><small>HANGZHOU</small>
+              </div>
+            </div>
+          </div>
+          <div class="container-meta">
+            <b>印章</b><span>STAMP</span>
+            <p>勋章、城市限定与收藏感，像盖在护照上。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= 04 真实界面 ================= -->
+    <section class="section" id="applications">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">04 · In The Interface</span>
+          <h2>放进界面里</h2>
+        </div>
+        <p class="sec-desc">
+          把图标放回真实界面：入口、卡片、弹窗与空状态，都用同一套形状与层级说话。
+        </p>
+      </div>
+
+      <!-- A. 首页入口 -->
+      <div class="app-block">
+        <div class="app-label"><i></i><b>A · 首页入口</b>HOME ENTRIES</div>
+        <div class="ui-shell">
+          <div class="ui-nav">
+            <span class="ui-brand">
+              <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bird"/></svg>
+              TRAVEL BIRD
+            </span>
+            <div class="ui-links">
+              <span class="ui-link is-on"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-compass"/></svg>探索</span>
+              <span class="ui-link"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-postcard"/></svg>旅行圈</span>
+              <span class="ui-link"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-ticket"/></svg>我的旅程</span>
+              <span class="ui-link"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-nest"/></svg>我的鸟巢</span>
+              <span class="ui-link"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-medal"/></svg>勋章柜</span>
+            </div>
+            <span class="record-pill"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-camera"/></svg>记录旅行</span>
+          </div>
+
+          <div class="ui-body">
+            <div class="ui-topline">
+              <div class="ui-hello">
+                <small>EXPLORE · 探索地图</small>
+                <h3>下一站，去哪里？</h3>
+              </div>
+              <div class="search-pill">
+                <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-search"/></svg>
+                搜索城市、市花或名人足迹
+              </div>
+            </div>
+
+            <div class="entry-grid">
+              <div class="entry entry-explore">
+                <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-compass"/></svg>
+                <div class="entry-text"><b>探索地图</b><small>罗盘一转，落向下一座城</small></div>
+              </div>
+              <div class="entry entry-journey">
+                <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-ticket"/></svg>
+                <div class="entry-text"><b>我的旅程</b><small>3 段计划 · 12 次到达</small></div>
+              </div>
+              <div class="entry entry-badge">
+                <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-medal"/></svg>
+                <div class="entry-text"><b>勋章柜</b><small>8 / 24</small></div>
+              </div>
+              <div class="entry entry-record">
+                <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-camera"/></svg>
+                <div class="entry-text"><b>记录旅行</b><small>把今天留住</small></div>
+              </div>
+              <div class="entry entry-buddy">
+                <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-binocs"/></svg>
+                <div class="entry-text"><b>找搭子</b><small>本周 6 位朋友想出发</small></div>
+              </div>
+              <div class="entry entry-nest">
+                <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-nest"/></svg>
+                <div class="entry-text"><b>我的鸟巢</b><small>小旅正在打盹</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B. 卡片 -->
+      <div class="app-block">
+        <div class="app-label"><i></i><b>B · 城市与同行卡片</b>CARDS</div>
+        <div class="city-grid">
+          <article class="city-card">
+            <div class="city-photo">
+              <svg viewBox="0 0 420 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="420" height="170" fill="#e4f0ee"/>
+                <circle cx="330" cy="44" r="26" fill="#f6e7c8"/>
+                <path d="M0 112c42-26 84-30 126-8s86 18 128-6 88-20 166 2v70H0Z" fill="#b9cca9"/>
+                <path d="M0 128c62-14 108-8 156 4s108 8 150-4 74-6 114 2v40H0Z" fill="#a8cfe0"/>
+                <path d="M18 139c34-5 63-3 92 3M232 141c36-5 70-3 104 2" fill="none" stroke="#f7fbfa" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+                <path d="M66 132c8-10 18-10 26 0M74 128v-8M84 128v-8" fill="none" stroke="#6d8f86" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M266 48c7-2 10-7 17-7 5 0 8 3 14 2-3 5-8 8-15 8-6 0-11-1-16-3z" fill="#7fa9ba"/>
+                <circle cx="292" cy="43" r="1.4" fill="#fffdf7"/>
+                <path d="M330 86c-8 4-14 4-21 0" fill="none" stroke="#fffdf7" stroke-width="1.6" stroke-linecap="round" opacity=".5" stroke-dasharray="3 5"/>
+              </svg>
+              <span class="city-chip"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-sparkle"/></svg>已点亮</span>
+              <div class="city-photo-cap"><b>杭州</b><small>半城桂香 · 西湖</small></div>
+            </div>
+            <div class="city-body">
+              <div class="city-meta">
+                <span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-footprint"/></svg>沈禾 · 3 天前到达</span>
+                <div class="city-tags"><i>西湖</i><i>桂花</i><i>清晨</i></div>
+              </div>
+              <div class="city-actions">
+                <span class="icon-mini is-on" aria-label="已收藏"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-heart"/></svg></span>
+                <span class="icon-mini" aria-label="漂流瓶"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bottle"/></svg></span>
+                <span class="icon-mini" aria-label="定位"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-pin"/></svg></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="buddy-card">
+            <span class="plan-tag"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-flag"/></svg>同行计划</span>
+            <div class="buddy-top">
+              <span class="buddy-icon"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-binocs"/></svg></span>
+              <div><b>去大理，找一位同行者</b><small>10.18 – 10.21 · 3 天 · 欢迎同行</small></div>
+            </div>
+            <p class="buddy-note">想找人一起骑车环洱海，早上看日出，晚上吃一碗热饵丝。</p>
+            <div class="buddy-foot">
+              <div class="avatars" aria-label="3 位朋友感兴趣">
+                <i style="background:#cf6f52">禾</i><i style="background:#71886f">宋</i><i style="background:#6d9fb8">一</i><i class="more">+2</i>
+              </div>
+              <span class="btn-coral">申请同行</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- C. 弹窗与空状态 -->
+      <div class="app-block">
+        <div class="app-label"><i></i><b>C · 记录弹窗 &amp; 空状态</b>MODAL &amp; EMPTY</div>
+        <div class="two-col">
+          <div class="modal-mock">
+            <div class="modal-head">
+              <span class="modal-icon"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-camera"/></svg></span>
+              <div>
+                <b>记录一次真正的到达</b>
+                <small>RECORD TRIP · 默认仅本人可见</small>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-pin"/></svg>城市</span>
+                <b>杭州</b>
+              </div>
+              <div class="field">
+                <span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-calendar"/></svg>到访日期</span>
+                <b>2026.10.18</b>
+              </div>
+              <div class="field">
+                <span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-signpost"/></svg>具体地点</span>
+                <b>苏堤</b>
+              </div>
+              <div class="field">
+                <span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-lock"/></svg>可见范围</span>
+                <b>仅本人可见</b>
+              </div>
+              <div class="field field-wide">
+                <span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-postcard"/></svg>这一站的一句话</span>
+                <b>清晨六点的苏堤，只有扫落叶的人。</b>
+              </div>
+            </div>
+            <div class="modal-foot">
+              <span class="btn-line">取消</span>
+              <span class="btn-primary">保存旅行记录</span>
+            </div>
+          </div>
+
+          <div class="empty">
+            <div class="empty-art">
+              <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bottle"/></svg>
+              <span class="spark s1"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+              <span class="spark s2"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+            </div>
+            <h3>收藏夹还是空的</h3>
+            <p>把想去的城市，先放进来。下一次出发，就从这里开始。</p>
+            <span class="btn-ghost"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-compass"/></svg>去地图逛逛</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <svg class="foot-bird" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bird"/></svg>
+      <span>Travel Bird · 图标与交互容器研究</span>
+      <span class="foot-line" aria-hidden="true"></span>
+      <span>24 ICONS · 5 CONTAINERS · INLINE SVG</span>
+      <a href="#top" id="to-top">回到顶部 ↑</a>
+    </footer>
+
+  </div>
+</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var stage = document.getElementById('stage');
+  var page = document.getElementById('page');
+  var deviceBtns = Array.prototype.slice.call(document.querySelectorAll('[data-device]'));
+
+  function setDevice(phone) {
+    stage.classList.toggle('is-phone', phone);
+    deviceBtns.forEach(function (b) {
+      b.classList.toggle('is-on', (b.getAttribute('data-device') === 'phone') === phone);
+    });
+    if (page) { page.scrollTop = 0; }
+  }
+  deviceBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      setDevice(b.getAttribute('data-device') === 'phone');
+    });
+  });
+  if (location.hash === '#phone') { setDevice(true); }
+
+  var playBtns = Array.prototype.slice.call(document.querySelectorAll('.play-btn'));
+  playBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var isOn = btn.getAttribute('aria-pressed') === 'true';
+      playBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', isOn ? 'false' : 'true');
+    });
+  });
+
+  var toTop = document.getElementById('to-top');
+  if (toTop) {
+    toTop.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (stage.classList.contains('is-phone')) { page.scrollTo({ top: 0, behavior: 'smooth' }); }
+    });
+  }
+})();
+</script>
+</body>
+</html>

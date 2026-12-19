@@ -1,0 +1,374 @@
+/* =========================================================
+   Travel Bird · 账号与 Supabase 接入
+   仅新增账号入口与账号弹窗，不改动既有场景样式
+   ========================================================= */
+
+.tb-account {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 10px;
+  padding: 7px 13px 7px 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper-3, #fffdf8);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 2px 3px 0 rgba(38, 48, 59, 0.12);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.tb-account:hover { transform: translateY(-1px); box-shadow: 4px 5px 0 rgba(38, 48, 59, 0.13); }
+.tb-account:focus-visible { outline: 2px solid var(--blue-600); outline-offset: 2px; }
+.tb-account-face {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--blue-100, #e3f3ff);
+  color: var(--blue-700, #2b7fc4);
+  font-size: 11px;
+  font-weight: 900;
+}
+.tb-account-face img { width: 100%; height: 100%; object-fit: cover; }
+.tb-account-label { max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.account-card { width: min(520px, 94vw); }
+.account-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 2px 0 16px;
+  padding: 4px;
+  border: 1.5px solid var(--line, #d9e3ec);
+  border-radius: 12px;
+  background: var(--blue-050, #f4faff);
+}
+.account-tabs button {
+  flex: 1;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-soft, #4a657c);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.account-tabs button.is-active {
+  background: #fff;
+  color: var(--ink, #0c2233);
+  box-shadow: 0 2px 6px rgba(28, 92, 145, 0.14);
+}
+.account-form { display: grid; gap: 11px; }
+.account-form label { display: grid; gap: 5px; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: var(--ink-soft, #4a657c); }
+.account-form input,
+.account-form select {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1.5px solid var(--line, #d9e3ec);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ink, #0c2233);
+  font: inherit;
+  font-size: 13px;
+}
+.account-form input:focus,
+.account-form select:focus { outline: 2px solid rgba(61, 147, 214, 0.3); border-color: var(--blue-600, #3d93d6); }
+.account-form .btn { margin-top: 4px; }
+.account-status {
+  min-height: 16px;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--ink-soft, #4a657c);
+}
+.account-status.is-error { color: #b5442f; }
+.account-status.is-ok { color: #1f7a4d; }
+.account-note {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border: 1.5px dashed rgba(43, 127, 196, 0.38);
+  border-radius: 12px;
+  background: rgba(227, 243, 255, 0.6);
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--ink-soft, #4a657c);
+}
+.account-profile-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.account-avatar {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border: 2px solid var(--ink, #0c2233);
+  border-radius: 50%;
+  background: var(--blue-100, #e3f3ff);
+  color: var(--blue-700, #2b7fc4);
+  font-size: 18px;
+  font-weight: 900;
+}
+.account-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.account-profile-head b { display: block; font-size: 15px; }
+.account-profile-head small { display: block; margin-top: 2px; font-size: 11px; color: var(--ink-mute, #7b93a8); }
+.account-badges { margin-top: 18px; }
+.account-badges h3 { margin: 0 0 8px; font-size: 12px; font-weight: 900; letter-spacing: 0.1em; color: var(--ink-soft, #4a657c); }
+.account-badge-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.account-badge {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border: 1.5px solid var(--line, #d9e3ec);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 11px;
+}
+.account-badge.is-locked { opacity: 0.55; }
+.account-badge i {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--blue-050, #f4faff);
+  font-style: normal;
+  font-size: 12px;
+}
+.account-badge b { display: block; font-size: 11.5px; }
+.account-badge small { display: block; margin-top: 1px; color: var(--ink-mute, #7b93a8); }
+.account-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; }
+.account-signout {
+  padding: 8px 14px;
+  border: 1.5px solid var(--ink, #0c2233);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink, #0c2233);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.account-signout:hover { background: rgba(12, 34, 51, 0.06); }
+.account-mode-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: var(--ink-mute, #7b93a8);
+}
+.account-mode-chip i { width: 6px; height: 6px; border-radius: 50%; background: #2fae6b; }
+.account-mode-chip.is-local i { background: #c9a227; }
+.account-mode-chip.is-connecting i { background: #7b93a8; }
+.account-retry {
+  padding: 7px 13px;
+  border: 1.5px solid var(--ink, #0c2233);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink, #0c2233);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.account-retry:hover { background: rgba(12, 34, 51, 0.06); }
+
+@media (max-width: 720px) {
+  .tb-account { margin-left: 6px; padding: 6px 10px 6px 6px; }
+  .tb-account-label { display: none; }
+  .account-badge-list { grid-template-columns: 1fr; }
+}
+
+/* 好朋鸟邀请落地页之上：登录弹窗与提示必须可见可点 */
+#account-modal.modal-shell { z-index: 3800; }
+body.share-landing-open .toast { z-index: 3900; }
+
+/* ---------- 徽章卡片：可点击与未获得置灰 ---------- */
+.account-badge {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.account-badge:hover { transform: translateY(-1px); border-color: var(--blue-300, #9fd0f2); }
+.account-badge:focus-visible { outline: 2px solid var(--blue-500, #3d93d6); outline-offset: 2px; }
+.account-badge i img { width: 82%; height: 82%; object-fit: contain; display: block; }
+.account-badge.is-locked {
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+
+/* ---------- 徽章放大详情（高于邀请页 3600、账号 3800、toast 3900） ---------- */
+.badge-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 4200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(8, 24, 36, 0.5);
+  backdrop-filter: blur(4px);
+}
+.badge-modal[hidden] { display: none; }
+.badge-detail {
+  position: relative;
+  width: min(420px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  padding: 26px 24px 22px;
+  border: 2px solid var(--ink, #0c2233);
+  border-radius: 24px;
+  background: linear-gradient(180deg, #fffdf8 0%, #ffffff 100%);
+  box-shadow: 0 24px 60px rgba(8, 24, 36, 0.28);
+  text-align: center;
+}
+.badge-detail-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(12, 34, 51, 0.06);
+  color: var(--ink, #0c2233);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.badge-detail-art {
+  width: 132px;
+  height: 132px;
+  margin: 4px auto 12px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid var(--blue-200, #cfe9fb);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #ffffff 0%, #eef8ff 55%, #dceffb 100%);
+}
+.badge-detail-art img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.badge-detail-art span { font-size: 54px; font-weight: 900; color: var(--blue-600, #3d93d6); }
+.badge-detail.is-locked .badge-detail-art,
+.badge-modal.is-locked .badge-detail-art {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+.badge-detail-category {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  color: var(--ink-mute, #7b93a8);
+  text-transform: uppercase;
+}
+.badge-detail h2 { margin: 6px 0 8px; font-size: 22px; color: var(--ink, #0c2233); }
+.badge-detail-desc { margin: 0; font-size: 13px; line-height: 1.75; color: var(--ink-soft, #4a657c); }
+.badge-detail-state {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f4faff;
+}
+.badge-detail-state b { display: block; font-size: 14px; color: var(--blue-700, #2b7fc4); }
+.badge-detail-state span { display: block; margin-top: 3px; font-size: 12px; color: var(--ink-mute, #7b93a8); }
+.badge-modal.is-locked .badge-detail-state b { color: var(--ink-soft, #4a657c); }
+@media (max-width: 720px) {
+  .badge-detail { padding: 22px 18px 18px; border-radius: 20px; }
+  .badge-detail-art { width: 112px; height: 112px; }
+}
+
+/* ---------- 城市勋章放大（图为主，文字克制） ---------- */
+.medal-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 4300;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(6, 20, 32, 0.66);
+  backdrop-filter: blur(6px);
+}
+.medal-modal[hidden] { display: none; }
+.medal-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(92vw, 420px);
+  text-align: center;
+}
+.medal-detail-figure {
+  width: min(86vw, 320px);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+.medal-detail-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  image-rendering: auto;
+}
+.medal-detail-figure .cabinet-medal {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+.medal-detail.is-locked .medal-detail-figure {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+.medal-detail-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+.medal-detail-close:hover { background: rgba(255, 255, 255, 0.22); }
+.medal-detail-meta h2 {
+  margin: 0 0 3px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+.medal-detail-meta span {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.72);
+}
+.medal-detail-meta small {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
+@media (max-width: 720px) {
+  .medal-modal { padding: 12px; }
+  .medal-detail-close { top: 10px; right: 10px; width: 36px; height: 36px; }
+}

@@ -1,0 +1,424 @@
+/* =========================================================
+   邀请好友 · 城市徽章 / 旅行明信片
+   浅白蓝 · 细线 · 无黑框
+   ========================================================= */
+
+/* ---------- 旅行圈标题旁的「邀请你的朋友」入口框 ---------- */
+.invite-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 13px 8px 10px;
+  border: 1px solid rgba(4, 83, 175, 0.18);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(236, 247, 255, 0.72));
+  color: var(--tb-ocean, #0453af);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.invite-entry:hover {
+  border-color: rgba(4, 83, 175, 0.4);
+  box-shadow: 0 8px 20px rgba(4, 83, 175, 0.1);
+  transform: translateY(-1px);
+}
+.invite-entry-ico {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: rgba(4, 83, 175, 0.08);
+  border: 1px solid rgba(4, 83, 175, 0.12);
+  font-size: 14px;
+  flex: none;
+}
+.invite-entry-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.invite-entry-copy b { font-size: 12px; font-weight: 800; line-height: 1.3; white-space: nowrap; }
+.invite-entry-copy small { font-size: 9.5px; color: var(--ink-mute, #6d8299); white-space: nowrap; }
+.invite-entry em { font-style: normal; font-size: 12px; opacity: 0.55; margin-left: 2px; }
+
+/* ---------- 好朋鸟圈子 · 收到的邀请 ---------- */
+.invite-circle {
+  margin: 0 auto 18px;
+  padding: 14px 16px 16px;
+  border: 1px solid rgba(4, 83, 175, 0.12);
+  border-radius: 16px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.86), rgba(234, 245, 255, 0.6));
+}
+.invite-circle-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.invite-circle-head h2 { margin: 2px 0 0; font-size: 16px; font-weight: 900; color: var(--tb-ink, #14263c); }
+.invite-circle-head .eyebrow { font-size: 9px; letter-spacing: 0.2em; color: var(--tb-ocean, #0453af); opacity: 0.72; }
+.invite-circle-count { font-size: 10.5px; color: var(--ink-mute, #6d8299); }
+.invite-circle-track {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(258px, 1fr));
+  gap: 10px;
+}
+.invite-circle-card {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px 10px;
+  padding: 10px;
+  border: 1px solid rgba(4, 83, 175, 0.12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.82);
+}
+.invite-circle-thumb {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 11px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: rgba(4, 83, 175, 0.06);
+  border: 1px solid rgba(4, 83, 175, 0.1);
+}
+.invite-circle-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.invite-circle-thumb span { font-size: 18px; }
+.invite-circle-copy { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.invite-circle-copy b { font-size: 12px; font-weight: 800; color: var(--tb-ink, #14263c); }
+.invite-circle-copy small { font-size: 10px; color: var(--ink-mute, #6d8299); line-height: 1.45; }
+.invite-circle-state {
+  align-self: start;
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-style: normal;
+  border: 1px solid rgba(4, 83, 175, 0.16);
+  color: var(--tb-ocean, #0453af);
+  background: rgba(4, 83, 175, 0.06);
+}
+.invite-circle-state.is-new { color: #b4653c; border-color: rgba(226, 96, 63, 0.24); background: rgba(255, 200, 174, 0.2); }
+.invite-circle-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.invite-circle-actions button {
+  padding: 5px 10px;
+  border: 1px solid rgba(4, 83, 175, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--tb-ocean, #0453af);
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s;
+}
+.invite-circle-actions button:hover { background: rgba(4, 83, 175, 0.08); border-color: rgba(4, 83, 175, 0.34); }
+.invite-circle-actions button.is-primary { background: var(--tb-ocean, #0453af); border-color: var(--tb-ocean, #0453af); color: #fff; }
+
+/* ---------- 邀请弹窗 ---------- */
+.modal-card.invite-modal {
+  width: min(620px, 94vw);
+  border: 1px solid rgba(4, 83, 175, 0.16) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(238, 248, 255, 0.9)) !important;
+  box-shadow: 0 24px 60px rgba(4, 43, 92, 0.18) !important;
+}
+.invite-modal .modal-sub { margin-bottom: 12px; }
+
+.invite-tabs { display: flex; gap: 6px; margin: 4px 0 14px; padding: 4px; border-radius: 999px; background: rgba(4, 83, 175, 0.06); }
+.invite-tabs button {
+  flex: 1;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft, #3d5a7a);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+.invite-tabs button.is-active { background: #fff; color: var(--tb-ocean, #0453af); box-shadow: 0 3px 10px rgba(4, 83, 175, 0.1); }
+
+.invite-section-label { display: block; margin: 0 0 7px; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; color: var(--ink-soft, #3d5a7a); }
+
+.invite-badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+  max-height: 232px;
+  overflow-y: auto;
+  padding: 2px;
+}
+.invite-badge {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 6px 7px;
+  border: 1px solid rgba(4, 83, 175, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.86);
+  cursor: pointer;
+  transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
+}
+.invite-badge:hover { transform: translateY(-1px); border-color: rgba(4, 83, 175, 0.34); }
+.invite-badge.is-active {
+  border-color: var(--tb-ocean, #0453af);
+  box-shadow: 0 0 0 2px rgba(4, 83, 175, 0.12), 0 8px 18px rgba(4, 83, 175, 0.14);
+}
+.invite-badge img { width: 46px; height: 46px; object-fit: contain; }
+.invite-badge i { font-style: normal; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: rgba(4, 83, 175, 0.08); font-size: 16px; font-weight: 900; color: var(--tb-ocean, #0453af); }
+.invite-badge b { font-size: 10.5px; font-weight: 800; color: var(--tb-ink, #14263c); }
+.invite-badge small { font-size: 8.5px; color: var(--ink-mute, #6d8299); }
+.invite-badge em { position: absolute; top: 5px; right: 6px; font-style: normal; font-size: 9px; color: var(--tb-ocean, #0453af); }
+
+.invite-empty {
+  padding: 22px 16px;
+  text-align: center;
+  border: 1px dashed rgba(4, 83, 175, 0.22);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.6);
+}
+.invite-empty b { display: block; font-size: 13px; color: var(--tb-ink, #14263c); margin-bottom: 4px; }
+.invite-empty p { margin: 0 0 12px; font-size: 11px; line-height: 1.7; color: var(--ink-mute, #6d8299); }
+
+.invite-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.invite-form .is-wide { grid-column: 1 / -1; }
+.invite-form label { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.invite-form label > span { font-size: 9.5px; font-weight: 800; letter-spacing: 0.1em; color: var(--ink-soft, #3d5a7a); }
+.invite-form input,
+.invite-form select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid rgba(4, 83, 175, 0.18);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--tb-ink, #14263c);
+  font: inherit;
+  font-size: 12px;
+}
+.invite-form input:focus,
+.invite-form select:focus { outline: 2px solid rgba(4, 83, 175, 0.16); border-color: rgba(4, 83, 175, 0.5); }
+
+.invite-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.invite-actions .btn { padding: 10px 18px; font-size: 12px; }
+.invite-actions .link-btn { font-size: 11px; }
+.invite-actions .invite-tip { margin-left: auto; font-size: 9.5px; color: var(--ink-mute, #6d8299); }
+
+.invite-result { margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(4, 83, 175, 0.16); }
+.invite-result .invite-section-label { margin-bottom: 6px; }
+.invite-link-row { display: flex; gap: 6px; }
+.invite-link-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid rgba(4, 83, 175, 0.18);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink-soft, #3d5a7a);
+  font-size: 10.5px;
+}
+.invite-link-row button { flex: none; }
+
+.invite-mini-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 10px;
+  padding: 11px 12px;
+  border: 1px solid rgba(4, 83, 175, 0.12);
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(232, 245, 255, 0.68));
+}
+.invite-mini-card img.invite-mini-badge { width: 44px; height: 44px; object-fit: contain; flex: none; }
+.invite-mini-card .invite-mini-bird { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%; overflow: hidden; background: rgba(4, 83, 175, 0.06); }
+.invite-mini-card .invite-mini-bird img { width: 100%; height: 100%; object-fit: contain; }
+.invite-mini-copy { min-width: 0; }
+.invite-mini-copy b { display: block; font-size: 12px; color: var(--tb-ink, #14263c); }
+.invite-mini-copy small { display: block; margin-top: 2px; font-size: 10px; color: var(--ink-mute, #6d8299); }
+
+/* ---------- 分享落地页 ---------- */
+.share-landing {
+  position: fixed;
+  inset: 0;
+  z-index: 3600;
+  background:
+    radial-gradient(circle at 50% 8%, rgba(255, 236, 200, 0.6), rgba(255, 236, 200, 0) 46%),
+    linear-gradient(180deg, #0a2f63 0%, #0d56a8 38%, #8fc7eb 74%, #f4fbff 100%);
+  color: #fff;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+body.share-landing-open { overflow: hidden; }
+.share-landing-scroll {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 18px 34px;
+}
+.share-landing-card {
+  width: min(430px, 100%);
+  padding: 22px 20px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 22px;
+  background: linear-gradient(165deg, rgba(255, 253, 248, 0.98), rgba(240, 249, 255, 0.95));
+  color: var(--tb-ink, #14263c);
+  box-shadow: 0 28px 70px rgba(3, 28, 62, 0.34);
+  text-align: center;
+  animation: share-landing-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes share-landing-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.share-landing-kicker {
+  display: inline-block;
+  font-size: 9px;
+  letter-spacing: 0.26em;
+  font-weight: 800;
+  color: var(--tb-ocean, #0453af);
+  opacity: 0.72;
+}
+.share-badge-halo {
+  width: 132px;
+  height: 132px;
+  margin: 16px auto 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96), rgba(214, 238, 255, 0.55) 68%, rgba(214, 238, 255, 0) 72%);
+  position: relative;
+}
+.share-badge-halo::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(4, 83, 175, 0.16);
+  border-radius: 50%;
+}
+.share-badge-halo img { width: 96px; height: 96px; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(4, 43, 92, 0.2)); }
+.share-badge-halo span { font-size: 38px; font-weight: 900; color: var(--tb-ocean, #0453af); }
+
+.share-landing-card h1 {
+  margin: 6px 0 4px;
+  font-size: 21px;
+  line-height: 1.45;
+  font-weight: 900;
+  color: var(--tb-ink, #14263c);
+}
+.share-landing-card h1 b { color: var(--tb-ocean, #0453af); }
+.share-landing-from { margin: 0; font-size: 11px; color: var(--ink-mute, #6d8299); }
+.share-landing-note {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px dashed rgba(4, 83, 175, 0.18);
+  border-radius: 12px;
+  background: rgba(233, 246, 255, 0.62);
+  font-size: 10.5px;
+  line-height: 1.7;
+  color: var(--ink-soft, #3d5a7a);
+  text-align: left;
+}
+.share-landing-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.share-landing-actions .btn { width: 100%; padding: 12px 18px; font-size: 13px; }
+.share-landing-actions .link-btn { font-size: 11px; color: var(--ink-mute, #6d8299); }
+
+/* 明信片落地页 */
+.postcard-visual {
+  position: relative;
+  margin: 14px 0 12px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(4, 83, 175, 0.14);
+  background: #d6ecfb;
+}
+.postcard-visual img { display: block; width: 100%; height: 172px; object-fit: cover; }
+.postcard-visual figcaption {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--tb-ocean, #0453af);
+  font-size: 10.5px;
+  font-weight: 800;
+  backdrop-filter: blur(6px);
+}
+.postcard-visual .postcard-stamp {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 42px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px dashed rgba(4, 83, 175, 0.4);
+  color: var(--tb-ocean, #0453af);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-align: center;
+  line-height: 1.25;
+  transform: rotate(4deg);
+}
+.postcard-intro {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--ink-soft, #3d5a7a);
+  text-align: left;
+}
+.postcard-sign {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(4, 83, 175, 0.16);
+  text-align: left;
+}
+.postcard-bird {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  background: rgba(4, 83, 175, 0.07);
+  border: 1px solid rgba(4, 83, 175, 0.12);
+}
+.postcard-bird img { width: 100%; height: 100%; object-fit: contain; }
+.postcard-sign b { display: block; font-size: 12.5px; color: var(--tb-ink, #14263c); }
+.postcard-sign small { display: block; margin-top: 2px; font-size: 10px; color: var(--ink-mute, #6d8299); }
+
+/* ---------- 移动端 ---------- */
+@media (max-width: 980px) {
+  .invite-entry { padding: 7px 11px 7px 8px; gap: 7px; }
+  .invite-entry-ico { width: 26px; height: 26px; font-size: 12px; }
+  .invite-entry-copy b { font-size: 11px; }
+  .invite-entry-copy small { font-size: 8.5px; }
+
+  .invite-circle { padding: 12px 12px 13px; margin: 0 auto 14px; }
+  .invite-circle-track { grid-template-columns: 1fr; }
+
+  .modal-card.invite-modal { width: calc(100vw - 20px); max-height: 92vh; padding: 20px 16px 16px; border-radius: 16px !important; }
+  .invite-badge-grid { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); max-height: 210px; }
+  .invite-form { grid-template-columns: 1fr; }
+
+  .share-landing-scroll { padding: 16px 12px 24px; align-items: flex-start; }
+  .share-landing-card { width: 100%; padding: 20px 16px 18px; border-radius: 18px; }
+  .share-badge-halo { width: 118px; height: 118px; margin: 12px auto 8px; }
+  .share-badge-halo img { width: 86px; height: 86px; }
+  .share-landing-card h1 { font-size: 19px; }
+  .postcard-visual img { height: 154px; }
+}

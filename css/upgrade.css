@@ -1,0 +1,746 @@
+/* =========================================================
+   Travel Bird · V9 视觉升级
+   配色取自用户参考图（日落海面）：
+   奶油米 #FFE4C4 → 珊瑚粉橙 #FFC8AE → 深海宝蓝 #0453af
+   所有颜色/阴影/圆角均走 :root token
+   ========================================================= */
+
+:root {
+  /* --- Ocean Sunset 调色板 --- */
+  --tb-ocean: #0453af;
+  --tb-ocean-deep: #03468f;
+  --tb-ocean-abyss: #022c5e;
+  --tb-ocean-soft: #2e7fc9;
+  --tb-coral: #FFC8AE;
+  --tb-coral-deep: #e2724b;
+  --tb-coral-pressed: #d3643e;
+  --tb-cream: #FFE4C4;
+  --tb-paper: #fffdf8;
+  --tb-ink: #14263c;
+  --tb-ink-soft: #3d5a7a;
+
+  /* --- 形状与阴影 --- */
+  --tb-radius-lg: 22px;
+  --tb-radius-md: 14px;
+  --tb-shadow-float: 0 16px 38px rgba(2, 34, 76, 0.45);
+  --tb-shadow-card: 0 10px 26px rgba(4, 43, 92, 0.10);
+  --tb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* --- Glassmorphism 毛玻璃 token --- */
+  --tb-glass-bg: rgba(255, 255, 255, 0.52);
+  --tb-glass-bg-strong: rgba(255, 255, 255, 0.68);
+  --tb-glass-bg-soft: rgba(255, 255, 255, 0.38);
+  --tb-glass-dark: rgba(30, 54, 92, 0.45);
+  --tb-glass-blur: blur(16px) saturate(1.35);
+  --tb-glass-blur-lite: blur(10px) saturate(1.25);
+  --tb-glass-shadow: 0 14px 38px rgba(4, 43, 92, 0.13);
+  --tb-glass-shadow-soft: 0 8px 24px rgba(4, 43, 92, 0.10);
+}
+
+/* ---------- 全局守卫 ---------- */
+html { overflow-x: clip; }
+h1, h2, h3, h4, p, small { overflow-wrap: break-word; }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid rgba(4, 83, 175, 0.5);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   一、首屏 Full-Screen Hero：日落海面动态渐变 + 居中 Slogan
+   ========================================================= */
+
+/* 动态日落渐变背景：顶部深海蓝 → 中部珊瑚粉 → 底部奶油米 */
+.scene-hero {
+  background: linear-gradient(180deg,
+    var(--tb-ocean-abyss) 0%,
+    var(--tb-ocean) 24%,
+    var(--tb-ocean-soft) 46%,
+    var(--tb-coral) 70%,
+    var(--tb-cream) 100%);
+}
+
+/* 太阳光晕：缓慢呼吸（只用 transform/opacity） */
+.hero-sky {
+  background: none;
+}
+.hero-sky::before {
+  content: "";
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  width: min(54vw, 640px);
+  height: min(54vw, 640px);
+  transform: translateX(-50%);
+  background: radial-gradient(circle,
+    rgba(255, 236, 200, 0.5) 0%,
+    rgba(255, 200, 174, 0.26) 34%,
+    rgba(255, 200, 174, 0) 68%);
+  pointer-events: none;
+  animation: tb-sun-breathe 9s ease-in-out infinite;
+}
+/* 海平线光带：轻微明暗流动 */
+.hero-sky::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44%;
+  height: 26%;
+  background: linear-gradient(180deg,
+    rgba(255, 228, 196, 0) 0%,
+    rgba(255, 228, 196, 0.28) 50%,
+    rgba(255, 228, 196, 0) 100%);
+  pointer-events: none;
+  animation: tb-horizon-shimmer 12s ease-in-out infinite;
+}
+
+@keyframes tb-sun-breathe {
+  0%, 100% { opacity: 0.85; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.06); }
+}
+@keyframes tb-horizon-shimmer {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+/* 海浪改染成日落海面：泡沫白 → 浅蓝 → 深海蓝 */
+.scene-hero .waves .w-back svg path { fill: rgba(255, 248, 240, 0.30); }
+.scene-hero .waves .w-mid svg path { fill: rgba(151, 203, 240, 0.62); }
+.scene-hero .waves .w-front svg path { fill: var(--tb-ocean); }
+
+/* 天空飞鸟剪影改浅色，落在深海蓝天区 */
+.scene-hero .sky-birds { color: rgba(255, 248, 236, 0.9); }
+.scene-hero .sky-bird { opacity: 0.35; }
+
+/* 居中 Hero 文案层（悬浮在地球视觉层上方） */
+.scene-hero .hero-title {
+  left: 50%;
+  top: clamp(86px, 13vh, 160px);
+  transform: translateX(-50%);
+  text-align: center;
+  max-width: min(92vw, 860px);
+  z-index: 6;
+  white-space: normal;
+}
+.scene-hero .hero-eyebrow {
+  color: rgba(255, 228, 196, 0.95);
+  font-weight: 700;
+  letter-spacing: 0.34em;
+}
+.scene-hero .hero-title h1 {
+  color: var(--tb-paper);
+  font-size: clamp(46px, 6.4vw, 96px);
+  letter-spacing: 0.1em;
+  padding-left: 0.1em;
+  text-shadow: 0 12px 40px rgba(2, 34, 76, 0.5);
+}
+.scene-hero .hero-sub {
+  color: rgba(255, 243, 226, 0.96);
+  text-shadow: 0 6px 22px rgba(2, 34, 76, 0.45);
+}
+
+/* 核心 CTA：悬浮在视觉层上方的深蓝主按钮 */
+.scene-hero .hero-cta {
+  align-items: center;
+  margin-top: clamp(16px, 2.8vh, 28px);
+}
+.scene-hero .hero-cta .btn-primary {
+  background: linear-gradient(135deg, var(--tb-ocean) 0%, var(--tb-ocean-deep) 100%);
+  color: var(--tb-paper);
+  border-color: rgba(255, 253, 248, 0.6);
+  padding: 15px 30px;
+  font-size: 14.5px;
+  box-shadow: var(--tb-shadow-float), 4px 6px 0 rgba(2, 34, 76, 0.22);
+}
+.scene-hero .hero-cta .btn-primary:hover {
+  background: linear-gradient(135deg, #0a61c4 0%, var(--tb-ocean-deep) 100%);
+}
+.scene-hero .hero-link {
+  color: rgba(255, 243, 226, 0.92);
+  text-decoration-color: rgba(255, 243, 226, 0.4);
+}
+.scene-hero .hero-link:hover {
+  color: var(--tb-paper);
+  text-decoration-color: var(--tb-cream);
+}
+.scene-hero .hero-cta-note { color: rgba(255, 240, 220, 0.92); }
+
+/* 地球作为视觉层：居中、略下移，为 slogan 让位 */
+.scene-hero .globe-mount canvas {
+  transform: translateY(9vh) scale(0.92);
+  transform-origin: 50% 58%;
+}
+.scene-hero .globe-hint {
+  left: 50%;
+  right: auto;
+  bottom: clamp(46px, 7vh, 84px);
+  transform: translateX(-50%);
+  animation: none;
+  background: rgba(255, 253, 248, 0.9);
+  border-color: rgba(255, 255, 255, 0.85);
+  color: var(--tb-ink-soft);
+}
+.scene-hero .globe-tip {
+  background: rgba(2, 44, 94, 0.88);
+  color: var(--tb-paper);
+  border: none;
+}
+
+/* 多分辨率适配 */
+@media (max-width: 900px) {
+  .scene-hero .globe-mount canvas { transform: translateY(12vh) scale(0.74); }
+}
+@media (max-width: 620px) {
+  .scene-hero .globe-mount canvas { transform: translateY(16vh) scale(0.62); }
+  .scene-hero .hero-cta .btn-primary {
+    white-space: nowrap;
+    font-size: 13px;
+    padding: 13px 22px;
+  }
+}
+
+/* =========================================================
+   二、顶栏在首屏深蓝背景上的对比度
+   ========================================================= */
+body[data-scene="hero"] .brand {
+  background: rgba(2, 44, 94, 0.52);
+  border-color: rgba(255, 253, 248, 0.5);
+  box-shadow: none;
+  backdrop-filter: blur(6px);
+}
+body[data-scene="hero"] .brand,
+body[data-scene="hero"] .brand-name { color: var(--tb-paper); }
+body[data-scene="hero"] .brand-bird { color: var(--tb-cream); }
+body[data-scene="hero"] .site-nav {
+  background: rgba(2, 44, 94, 0.42);
+  backdrop-filter: blur(6px);
+}
+body[data-scene="hero"] .nav-link {
+  color: rgba(255, 243, 226, 0.9);
+}
+body[data-scene="hero"] .nav-link::after { background: var(--tb-cream); }
+body[data-scene="hero"] .nav-link:hover {
+  color: var(--tb-paper);
+  background: rgba(255, 253, 248, 0.14);
+  transform: translateY(-1px);
+}
+body[data-scene="hero"] .nav-link.is-active {
+  background: rgba(255, 253, 248, 0.92);
+  color: var(--tb-ocean-deep);
+}
+body[data-scene="hero"] .tb-wallet {
+  background: rgba(255, 253, 248, 0.16);
+  border-color: rgba(255, 253, 248, 0.45);
+  color: var(--tb-cream);
+  box-shadow: none;
+}
+body[data-scene="hero"] .tb-wallet small { color: rgba(255, 236, 214, 0.78); }
+body[data-scene="hero"] .tb-wallet-icon {
+  background: rgba(255, 209, 102, 0.92);
+  color: #5c4313;
+}
+
+/* =========================================================
+   三、选择飞鸟页：日落天空 + 去掉小鸟下方空白
+   ========================================================= */
+.scene-bird {
+  background: linear-gradient(180deg,
+    var(--tb-ocean-abyss) 0%,
+    var(--tb-ocean) 22%,
+    var(--tb-ocean-soft) 44%,
+    var(--tb-coral) 68%,
+    var(--tb-cream) 92%);
+}
+.scene-bird .stage-sky {
+  background: radial-gradient(52% 38% at 50% 42%,
+    rgba(255, 236, 200, 0.5) 0%,
+    rgba(255, 236, 200, 0) 70%);
+}
+.scene-bird .stage-waves .w-back svg path { fill: rgba(255, 248, 240, 0.32); }
+.scene-bird .stage-waves .w-mid svg path { fill: rgba(151, 203, 240, 0.6); }
+
+/* 3D 查看器画布：小鸟居中取景，无台座无空白 */
+#home-bird-3d { height: 280px; }
+
+/* =========================================================
+   四、按钮体系统一（品牌色 token）
+   ========================================================= */
+.btn-primary, .btn-warm { background: var(--tb-coral-deep); }
+.btn-primary:hover, .btn-warm:hover { background: var(--tb-coral-pressed); }
+
+/* =========================================================
+   五、面板与卡片微调（更干净的奶油纸面）
+   ========================================================= */
+.bird-chooser { background: rgba(255, 253, 248, 0.96); }
+.picker-entry {
+  border-color: var(--tb-coral-deep);
+  background: linear-gradient(135deg, #fff2e4 0%, var(--tb-paper) 100%);
+  box-shadow: 4px 5px 0 rgba(226, 114, 75, 0.16);
+}
+.location-plate {
+  background: rgba(255, 253, 248, 0.92);
+  border-color: rgba(4, 83, 175, 0.32);
+}
+
+/* =========================================================
+   六、动效回退：系统减少动效时保持内容可见
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .wave-layer,
+  .sky-bird,
+  .hint-dot,
+  .globe-hint,
+  .explore-petals,
+  .stage-sun,
+  .hero-sky::before,
+  .hero-sky::after,
+  .bottle-flower,
+  .flower-turn,
+  .location-plate {
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   七、小鸟肖像图片（透明 PNG 直接显示，不加底色）
+   ========================================================= */
+.bird-portrait-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.fb-portrait svg,
+.fb-portrait img,
+.option-swatch svg,
+.option-swatch img,
+.feed-bird-avatar svg,
+.feed-bird-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bird-option .option-swatch {
+  overflow: hidden;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* 地球贴图升级 */
+.globe-stage canvas { display: block; filter: none; }
+.globe-stage { transition: transform 0.4s ease; }
+
+/* 城市场景卡片 */
+.city-scene-image {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 12px 36px rgba(38, 48, 59, 0.15);
+}
+
+/* 勋章图片 */
+.badge-medal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+}
+.badge-card .badge-medal {
+  width: 78px;
+  height: 78px;
+  overflow: visible;
+  background: transparent;
+}
+
+/* 勋章柜：24 城实体勋章图 */
+.cabinet-art {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+}
+.cabinet-art > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(38, 48, 59, 0.18));
+  transition: transform 0.22s var(--tb-ease), filter 0.22s ease;
+}
+.cabinet-badge.is-earned:hover .cabinet-art > img { transform: translateY(-2px) scale(1.04); }
+.cabinet-badge.is-locked { opacity: 0.72; }
+.cabinet-badge.is-locked .cabinet-art > img { filter: grayscale(1) opacity(0.62); }
+.cabinet-art-kind {
+  position: absolute;
+  right: -2px;
+  bottom: 6px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  border: 1px solid var(--tb-hair);
+  background: rgba(255, 253, 247, 0.94);
+  color: var(--ink-soft);
+}
+.kind-explore .cabinet-art-kind { color: #3f7797; border-color: #c7e3f2; background: #eef8fe; }
+.kind-visit .cabinet-art-kind { color: #b3462a; border-color: #f3c3ae; background: #fff2e9; }
+.kind-gift .cabinet-art-kind { color: #6d5a9c; border-color: #d9d0f0; background: #f4f0fc; }
+.cabinet-badge.is-locked .cabinet-art-kind { opacity: 0.45; filter: grayscale(1); }
+
+/* 城市抽屉 / 鸟巢里的勋章小图 */
+.badge-chip.is-earned i { width: 22px; height: 22px; background: transparent; overflow: visible; }
+.badge-chip.is-earned i img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.bottle-note-seal {
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.bottle-note-seal img { width: 100%; height: 100%; display: block; object-fit: contain; }
+
+/* 漂流瓶图片 */
+.bottle-svg-img { width: 120px; height: auto; }
+
+/* 加载状态 */
+.loader { background: linear-gradient(180deg, #e8f4fc 0%, #d4e9f8 100%); }
+.loader-brand {
+  font-family: "Segoe Print", "Bradley Hand", cursive;
+  letter-spacing: 0.15em;
+}
+
+/* 小鸟选择器：真实 PNG，无圆形裁切 / 无底色 / 无阴影 */
+.bird-option-anim {
+  animation: none;
+}
+.bird-option-anim.is-swapping {
+  animation: birdOptionPop .34s ease;
+}
+@keyframes birdOptionPop {
+  0% { transform: scale(.9) rotate(-4deg); }
+  60% { transform: scale(1.06) rotate(2deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+.bird-option .option-swatch {
+  box-sizing: border-box;
+  box-shadow: none !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 3px;
+  width: 72px;
+  height: 72px;
+  overflow: visible;
+}
+.bird-option .option-swatch svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.bird-option img.bird-portrait-img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 72px;
+  max-height: 72px;
+  object-fit: contain !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* 好友小鸟头像 */
+.fb-portrait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+}
+.fb-portrait img.bird-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 飞行动画状态的小鸟 */
+.globe-bird-hit {
+  width: var(--hit-size, 66px);
+  height: var(--hit-size, 66px);
+}
+.globe-bird-hit .gbh-bird {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--bird-size, 62px);
+  height: var(--bird-size, 62px);
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  filter: drop-shadow(0 3px 5px rgba(15, 35, 65, 0.38));
+}
+/* 地图地名 / 圆点 / 头像整体压低，小鸟始终位于所有标注之上 */
+.globe-stage .globe-city { z-index: 4; }
+.globe-bird-hit { z-index: 9999 !important; }
+.globe-bird-hit .gbh-halo { inset: 14px; }
+.globe-bird-hit .gbh-ring { inset: 7px; }
+
+/* 首页小鸟 3D 查看器容器 */
+.home-bird {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg,
+    var(--tb-ocean-abyss) 0%,
+    var(--tb-ocean) 34%,
+    var(--tb-ocean-soft) 58%,
+    var(--tb-coral) 82%,
+    var(--tb-cream) 100%);
+}
+
+/* ==========================================================
+   城市抽屉主图：真实 PNG 美术资产
+   ========================================================== */
+.drawer-hero-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px 14px 0 0;
+  background: #f0e6d8;
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+.drawer-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+.drawer-hero:hover .drawer-hero-img { transform: scale(1.02); }
+.drawer-hero-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(20, 24, 36, 0.45) 0%,
+    rgba(20, 24, 36, 0.15) 30%,
+    rgba(20, 24, 36, 0) 60%
+  );
+  pointer-events: none;
+}
+
+/* ==========================================================
+   朋友圈城市卡片：真实 PNG 替代 SVG
+   ========================================================== */
+.hub-feed-media .postcard-svg,
+.feed-media-art .postcard-svg { display: block; }
+img.postcard-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hub-feed-media img.postcard-img,
+.feed-media-art img.postcard-img { border-radius: 10px; }
+
+/* =========================================================
+   V12 · Glassmorphism 全站改造
+   1) 去掉所有边框边缘线（保留 border 宽度，布局不变）
+   2) 面板 / 卡片 / 芯片 / 按钮全部换成毛玻璃
+   3) 修复旅行圈·好朋鸟 与 我的旅程·个人地图 左偏
+   ========================================================= */
+
+/* ---------- 布局修复：恢复水平居中 ---------- */
+.friend-birds-week,
+.v12-replay,
+.page-toolbar {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- 全局去边框线 ---------- */
+body * { border-color: transparent !important; }
+
+/* ---------- 主要面板：强毛玻璃 ---------- */
+.bird-chooser,
+.v12-replay,
+.picker-entry,
+.side-block,
+.hub-map-panel,
+.hub-side,
+.home-card,
+.city-drawer,
+.travel-card,
+.picker-card,
+.bottle-card,
+.friend-bird-card,
+.feed-card,
+.wish-card,
+.checkin-row,
+.cabinet-badge,
+.landmark-card,
+.nest-card,
+.dest-marker,
+.city-album,
+.trips-empty,
+.v12-culture-card,
+.v12-person,
+.hunt-guide-card,
+.nest-task,
+.hunt-loot-item,
+.hub-feed-media,
+.feed-media-art {
+  background: var(--tb-glass-bg) !important;
+  -webkit-backdrop-filter: var(--tb-glass-blur);
+  backdrop-filter: var(--tb-glass-blur);
+  box-shadow: var(--tb-glass-shadow) !important;
+}
+
+/* ---------- 芯片 / 小控件：轻毛玻璃 ---------- */
+.seg,
+.tb-wallet,
+.seg-btn.is-active,
+.location-plate,
+.globe-hint,
+.globe-tip,
+.china-caption,
+.bird-name-chip,
+.fb-total,
+.v12-record-btn,
+.v12-mini-btn,
+.v12-demo-chip,
+.modal-close,
+.bird-option,
+.hub-search,
+.hub-filter,
+.kw-chip,
+.city-chip,
+.v12-sec-badge,
+.picker-tip,
+.side-link,
+.toolbar-note,
+.hub-panel-toggle,
+.name-field input,
+.field input,
+.field select,
+.field textarea,
+.v12-replay-tools select,
+.fare-controls select,
+.fare-controls input,
+.toast {
+  background: var(--tb-glass-bg-soft) !important;
+  -webkit-backdrop-filter: var(--tb-glass-blur-lite);
+  backdrop-filter: var(--tb-glass-blur-lite);
+  box-shadow: var(--tb-glass-shadow-soft) !important;
+}
+
+/* 输入类控件用更实的玻璃底保证可读性 */
+.name-field input,
+.field input,
+.field select,
+.field textarea,
+.v12-replay-tools select,
+.hub-search {
+  background: var(--tb-glass-bg-strong) !important;
+}
+
+/* ---------- 按钮：玻璃胶囊 ---------- */
+.btn {
+  background: var(--tb-glass-bg-strong) !important;
+  -webkit-backdrop-filter: var(--tb-glass-blur-lite);
+  backdrop-filter: var(--tb-glass-blur-lite);
+  box-shadow: var(--tb-glass-shadow-soft) !important;
+  transition: transform 0.18s var(--tb-ease), box-shadow 0.18s var(--tb-ease);
+}
+.btn:hover { transform: translateY(-1px); box-shadow: var(--tb-glass-shadow) !important; }
+.btn:active { transform: translateY(0); }
+.btn-ghost {
+  background: var(--tb-glass-bg) !important;
+}
+.btn-primary, .btn-warm {
+  background: linear-gradient(135deg, rgba(226, 114, 75, 0.92) 0%, rgba(211, 100, 62, 0.92) 100%) !important;
+  color: #fffdf8;
+  box-shadow: 0 10px 26px rgba(226, 114, 75, 0.35) !important;
+}
+.btn-primary:hover, .btn-warm:hover {
+  background: linear-gradient(135deg, rgba(233, 126, 88, 0.95) 0%, rgba(211, 100, 62, 0.95) 100%) !important;
+}
+.btn:focus-visible {
+  outline: 3px solid rgba(4, 83, 175, 0.5);
+  outline-offset: 2px;
+}
+
+/* ---------- 选中态指示（原 border 高亮已移除，改用玻璃色块） ---------- */
+.bird-option.is-active {
+  background: rgba(4, 83, 175, 0.12) !important;
+  box-shadow: 0 10px 26px rgba(4, 83, 175, 0.20) !important;
+}
+.bird-option:hover { transform: translateY(-1px); }
+
+/* ---------- 首屏 / 鸟巢夜色：深色玻璃保持文字可读 ---------- */
+body[data-scene="hero"] .brand,
+body[data-scene="hero"] .site-nav,
+body[data-scene="hero"] .tb-wallet {
+  background: var(--tb-glass-dark) !important;
+  -webkit-backdrop-filter: var(--tb-glass-blur-lite);
+  backdrop-filter: var(--tb-glass-blur-lite);
+}
+body[data-scene="hero"] .globe-hint {
+  background: var(--tb-glass-bg-strong) !important;
+  color: var(--tb-ink-soft);
+}
+body[data-scene="nest"] .brand,
+body[data-scene="nest"] .site-nav {
+  background: rgba(34, 26, 44, 0.5) !important;
+  -webkit-backdrop-filter: var(--tb-glass-blur-lite);
+  backdrop-filter: var(--tb-glass-blur-lite);
+}
+
+/* ---------- 玻璃下的柔和细节 ---------- */
+.page-head { border-bottom-color: transparent !important; }
+.bird-chooser::-webkit-scrollbar-thumb { background: rgba(4, 43, 92, 0.16); }
+.city-drawer-inner::-webkit-scrollbar-thumb { background: rgba(4, 43, 92, 0.16); }
+
+/* =========================================================
+   V14 · 主视觉清晰化
+   地图大面板不能带背景模糊，否则会把身后的 3D 地球一起糊掉。
+   毛玻璃只保留在侧栏、卡片和小控件上。
+   ========================================================= */
+.scene-china .hub-map-panel {
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+/* 地图本体及底部操作条也不额外盖玻璃层 */
+.scene-china .china-map-wrap,
+.scene-china .hub-map-meta,
+.scene-china .hub-map-foot {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}

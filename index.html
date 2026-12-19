@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Bird · 去往更多地方</title>
+<meta name="description" content="Travel Bird——用一只飞鸟，载你去往世界更多地方。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/upgrade.css?v=7">
+<link rel="stylesheet" href="css/refine.css?v=5">
+<link rel="stylesheet" href="css/invite.css?v=1">
+<link rel="stylesheet" href="css/friend-hub.css?v=2">
+<link rel="stylesheet" href="css/account.css?v=5">
+</head>
+<body data-scene="hero" data-hub-ui="c">
+
+<!-- ============ 顶部品牌栏 ============ -->
+<header class="site-header">
+  <a class="brand" href="#" id="brand-home" aria-label="回到首页">
+    <svg class="brand-bird" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M3 20c5-1 7-6 12-6 4 0 6 3 10 2-2 4-6 7-11 7-5 0-8-1-11-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M15 14c1-3 4-5 7-5-1 3-3 5-7 5z" fill="currentColor"/>
+    </svg>
+    <span class="brand-name">Travel Bird</span>
+  </a>
+  <nav class="site-nav" aria-label="主要导航">
+    <button class="nav-link" id="nav-explore" data-tab="china" type="button"><svg class="nav-ico" viewBox="0 0 48 48" aria-hidden="true"><use href="assets/icons.svg#i-compass"/></svg><span>探索</span></button>
+    <button class="nav-link" id="nav-travel" data-tab="travel" type="button"><svg class="nav-ico" viewBox="0 0 48 48" aria-hidden="true"><use href="assets/icons.svg#i-postcard"/></svg><span>旅行圈</span></button>
+    <button class="nav-link" id="nav-trips" data-tab="trips" type="button"><svg class="nav-ico" viewBox="0 0 48 48" aria-hidden="true"><use href="assets/icons.svg#i-ticket"/></svg><span>我的旅程</span></button>
+    <button class="nav-link" id="nav-bird" data-tab="home" type="button"><svg class="nav-ico" viewBox="0 0 48 48" aria-hidden="true"><use href="assets/icons.svg#i-nest"/></svg><span>我的鸟巢</span></button>
+    <button class="nav-link" id="nav-cabinet" data-tab="cabinet" type="button"><svg class="nav-ico" viewBox="0 0 48 48" aria-hidden="true"><use href="assets/icons.svg#i-medal"/></svg><span>勋章柜</span></button>
+    <button class="nav-replay" id="replay-intro" type="button" aria-label="重播开场" title="重播开场">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><use href="assets/icons.svg#i-moon"/></svg>
+    </button>
+    <button class="tb-wallet" id="tb-wallet" type="button" aria-label="旅币与每日任务">
+      <span class="tb-wallet-icon" aria-hidden="true">✦</span>
+      <b id="tb-coins">120</b>
+      <small>旅币</small>
+    </button>
+    <button class="tb-account" id="tb-account" type="button" aria-haspopup="dialog" aria-label="登录或账号">
+      <span class="tb-account-face" id="tb-account-face">登</span>
+      <span class="tb-account-label" id="tb-account-label">登录</span>
+    </button>
+  </nav>
+</header>
+
+<main class="stage-root">
+
+  <!-- ============ 场景一：海浪 + 地球 ============ -->
+  <section class="scene scene-hero is-active" id="scene-hero">
+    <div class="hero-sky"></div>
+    <canvas class="weather-fx" id="hero-weather" aria-hidden="true"></canvas>
+    <div class="china-beam" id="hero-beam" aria-hidden="true"><i></i><b></b></div>
+    <div class="hero-media" id="hero-media">
+      <!-- <video src="assets/hero-loop.mp4" autoplay muted loop playsinline></video> -->
+    </div>
+
+    <div class="sky-birds" aria-hidden="true">
+      <svg class="sky-bird b1" viewBox="0 0 34 12"><path d="M1 9c5-6 9-6 15 0M17 9c5-6 9-6 15 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg class="sky-bird b2" viewBox="0 0 34 12"><path d="M1 9c5-6 9-6 15 0M17 9c5-6 9-6 15 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg class="sky-bird b3" viewBox="0 0 34 12"><path d="M1 9c5-6 9-6 15 0M17 9c5-6 9-6 15 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </div>
+
+    <div class="hero-title">
+      <span class="hero-eyebrow">GO FURTHER · 去往更多地方</span>
+      <h1>Travel Bird</h1>
+      <p class="hero-sub">只要出发，世界在我们羽下！</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" id="btn-start" type="button">选一只飞鸟 · 开始漫游</button>
+        <button class="hero-link" id="btn-hero-map" type="button">直接进入探索地图 →</button>
+        <span class="hero-cta-note">24 城 · 24 段故事 · 24 个漂流瓶</span>
+      </div>
+    </div>
+
+    <div id="globe-mount" class="globe-mount"></div>
+    <div class="globe-tip" id="globe-tip"></div>
+    <div class="globe-hint">
+      <span class="hint-dot"></span>
+      拖动旋转 · 点击地球，落向中国
+    </div>
+
+    <div class="waves" aria-hidden="true">
+      <div class="wave-layer w-back">
+        <svg viewBox="0 0 2880 500" preserveAspectRatio="none">
+          <path d="M0,250 C240,170 480,330 720,250 C960,170 1200,330 1440,250 C1680,170 1920,330 2160,250 C2400,170 2640,330 2880,250 L2880,500 L0,500 Z" fill="#dceffc"/>
+        </svg>
+      </div>
+      <div class="wave-layer w-mid">
+        <svg viewBox="0 0 2880 500" preserveAspectRatio="none">
+          <path d="M0,290 C240,210 480,370 720,290 C960,210 1200,370 1440,290 C1680,210 1920,370 2160,290 C2400,210 2640,370 2880,290 L2880,500 L0,500 Z" fill="#a9d9f6"/>
+        </svg>
+      </div>
+      <div class="wave-layer w-front">
+        <svg viewBox="0 0 2880 500" preserveAspectRatio="none">
+          <path d="M0,330 C240,250 480,410 720,330 C960,250 1200,410 1440,330 C1680,250 1920,410 2160,330 C2400,250 2640,410 2880,330 L2880,500 L0,500 Z" fill="#5fb0e9" stroke="#ffffff" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 场景二：探索地图（应用主界面） ============ -->
+  <section class="scene scene-china hub" id="scene-china">
+    <div class="hub-texture" aria-hidden="true"></div>
+    <div class="china-glow" aria-hidden="true"></div>
+    <canvas class="weather-fx" id="hub-weather" aria-hidden="true"></canvas>
+    <div class="china-beam" id="hub-beam" aria-hidden="true"><i></i><b></b></div>
+    <div id="hub-globe" class="hub-globe" aria-label="三维地球"></div>
+
+    <div class="hub-shell">
+      <header class="hub-head">
+        <div class="hub-heading">
+          <span class="eyebrow">EXPLORE · 探索地图</span>
+          <h1>下一站，去哪里？</h1>
+          <div class="hub-tip">长摁地球上的小鸟，它会带你飞往未知的地方</div>
+          <span class="v12-demo-chip">MVP 演示 · 模拟好友与权限</span>
+        </div>
+        <div class="hub-tools">
+          <div class="hub-tools-row">
+            <button class="v12-record-btn cloud-chip" id="hub-record" type="button">记录旅行</button>
+            <button class="hub-panel-toggle cloud-chip" id="hub-panel-toggle" type="button" aria-label="展开或收起侧栏">面板</button>
+          </div>
+          <label class="hub-search" for="hub-search-input">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="hub-search-input" type="search" placeholder="搜索城市、地标或名人足迹" autocomplete="off">
+            <button class="hub-search-clear" id="hub-search-clear" type="button" aria-label="清空搜索" hidden>×</button>
+          </label>
+          <div class="hub-filters" id="hub-filters" role="group" aria-label="地图筛选">
+            <button class="hub-filter is-active" data-filter="all" type="button">全部</button>
+            <button class="hub-filter" data-filter="friend" type="button">有好友</button>
+            <button class="hub-filter" data-filter="celebrity" type="button">名人足迹</button>
+            <button class="hub-filter" data-filter="badge" type="button">已点亮</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="hub-body">
+        <section class="hub-map-panel" aria-label="中国地图">
+          <div class="hub-map-meta">
+            <span id="hub-map-caption">全部 24 座城市</span>
+            <span class="hub-legend"><i class="lg-real"></i>真实足迹 <i class="lg-plan"></i>未来计划 <i class="lg-friend"></i>好友足迹 <i class="lg-virtual"></i>虚拟探索 <i class="lg-celeb">★</i>名人线索</span>
+          </div>
+          <div class="china-map-wrap" id="china-map-wrap">
+            <svg id="china-map" viewBox="24 39 752 562" role="img" aria-label="中国地图"></svg>
+            <svg id="flight-map" class="flight-map" viewBox="24 39 752 562" aria-hidden="true">
+              <polyline id="flight-trail" class="flight-trail" points=""></polyline>
+              <circle id="flight-start" class="flight-start" cx="0" cy="0" r="4" opacity="0"></circle>
+              <circle id="flight-land" class="flight-land" cx="0" cy="0" r="0" opacity="0"></circle>
+              <g id="flight-bird" class="flight-bird" transform="translate(400,320) rotate(-8) scale(0.74)" role="button" tabindex="0" aria-label="按住小飞鸟起飞">
+                <circle class="fb-hit" r="46" fill="transparent"></circle>
+                <circle class="fb-halo" r="15" fill="currentColor" opacity="0.16"></circle>
+                <circle class="fb-charge" r="18" fill="none" stroke="#e2603f" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0 114" transform="rotate(-90)"></circle>
+                <g class="fb-body">
+                  <path d="M-16 4 C-8 2 -4 -6 4 -6 C10 -6 13 -1 18 -3 C14 4 8 9 -2 9 C-9 9 -13 7 -16 4 Z" fill="currentColor" stroke="#fffdf7" stroke-width="1.6" stroke-linejoin="round" paint-order="stroke"/>
+                  <path d="M4 -6 C6 -11 11 -14 17 -14 C14 -9 10 -6 4 -6 Z" fill="currentColor" stroke="#fffdf7" stroke-width="1.4" stroke-linejoin="round" paint-order="stroke"/>
+                  <circle cx="14" cy="-3" r="1.4" fill="#fffdf7"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="hub-map-foot">
+            <div class="hub-bird">
+              <span class="hub-bird-orb" id="hub-bird-orb" aria-hidden="true">
+                <svg viewBox="0 0 40 26"><path d="M2 18c7-2 10-9 18-9 6 0 9 4 16 2-4 6-10 10-19 10-7 0-12-1-15-3z" fill="currentColor"/><path d="M20 9c2-4 7-7 12-7-2 4-6 7-12 7z" fill="currentColor"/></svg>
+              </span>
+              <div class="hub-bird-copy">
+                <strong id="hub-bird-name">还没有飞鸟</strong>
+                <small>小鸟落在 · <span id="hub-depart">北京</span></small>
+              </div>
+            </div>
+            <p class="hub-flight-hint" id="hub-flight-hint">
+              <b>按住地图上的小飞鸟</b>
+              <small>盘旋越久飞得越远 · 滚轮或双指可缩放看轨迹</small>
+            </p>
+            <div class="hub-zoom" role="group" aria-label="地图缩放">
+              <button id="map-zoom-out" type="button" aria-label="缩小地图">−</button>
+              <span id="map-zoom-level">1.0×</span>
+              <button id="map-zoom-in" type="button" aria-label="放大地图">＋</button>
+              <button id="map-zoom-reset" type="button" aria-label="重置地图缩放">⟲</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="hub-side">
+          <section class="side-block">
+            <div class="side-head">
+              <h2>好友动态</h2>
+              <button class="side-link" id="hub-go-travel" type="button">全部动态 →</button>
+            </div>
+            <p class="side-sub">（这里有你好友的动态哦）</p>
+            <div class="hub-feed" id="hub-feed"></div>
+          </section>
+
+          <section class="side-block">
+            <div class="side-head">
+              <h2>名人足迹</h2>
+              <span class="side-note">文化线索</span>
+            </div>
+            <div class="hub-celebs" id="hub-celeb-list"></div>
+          </section>
+          <p class="side-disclaimer" id="hub-disclaimer"></p>
+        </aside>
+      </div>
+
+      <section class="hub-strip" aria-label="城市花名册">
+        <div class="strip-head">
+          <div class="strip-title">
+            <span class="strip-eyebrow">CITY INDEX</span>
+            <h2>挑一挑</h2>
+          </div>
+          <p>挑一挑，指定你想要探索的城市</p>
+          <button class="hub-strip-toggle" id="hub-strip-toggle" type="button">展开城市</button>
+        </div>
+        <div class="city-album-track" id="city-album-track"></div>
+      </section>
+    </div>
+
+    <div class="globe-flight-hud" id="globe-flight-hud" hidden>
+      <div class="gfh-bar"><i id="gfh-fill"></i></div>
+      <p id="gfh-text">按住小飞鸟，盘旋越久飞得越远</p>
+    </div>
+
+    <div class="tb-arrival" id="tb-arrival" hidden aria-live="polite">
+      <span class="tb-arrival-kicker">LANDED · 随机降落</span>
+      <strong id="tb-arrival-city">厦门</strong>
+      <small id="tb-arrival-meta">从上海出发 · 约 860 km</small>
+    </div>
+
+    <!-- 城市详情抽屉 -->
+    <aside class="city-drawer" id="city-drawer" hidden aria-label="城市详情">
+      <button class="drawer-scrim" id="drawer-scrim" type="button" aria-label="关闭城市详情"></button>
+      <div class="city-drawer-inner" id="city-drawer-inner"></div>
+    </aside>
+
+    <!-- 飞行途中 · 好友偶遇 -->
+    <div class="encounter" id="flight-encounter" hidden>
+      <div class="encounter-card" role="dialog" aria-labelledby="encounter-title">
+        <div class="encounter-media" id="encounter-media"></div>
+        <div class="encounter-body">
+          <span class="encounter-eyebrow" id="encounter-eyebrow">FLYING BY · 途中偶遇</span>
+          <div class="encounter-user">
+            <span class="avatar" id="encounter-avatar">禾</span>
+            <div>
+              <strong id="encounter-title">沈禾</strong>
+              <small id="encounter-meta">杭州 · 2026.10.18 · 还有 3 位好友来过</small>
+            </div>
+          </div>
+          <p id="encounter-caption"></p>
+          <div class="encounter-actions">
+            <button class="btn btn-warm" id="encounter-stop" type="button">停下来看看</button>
+            <button class="btn btn-ghost" id="encounter-save" type="button">收藏城市</button>
+            <button class="link-btn" id="encounter-continue" type="button">继续飞行（<span id="encounter-left">3</span>）</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 场景三：旅行圈 ============ -->
+  <section class="scene scene-travel" id="scene-travel">
+    <div class="page-shell">
+      <header class="page-head">
+        <div>
+          <span class="eyebrow">TRAVEL CIRCLE · 旅行圈</span>
+          <h1>好朋鸟的动态</h1>
+          <p>你可以在这里发布真实的照片心得与计划，也能同样看到你的好朋鸟的行动轨迹哦</p>
+        </div>
+        <div class="page-head-actions">
+          <button class="invite-entry" id="travel-invite" type="button">
+            <span class="invite-entry-ico" aria-hidden="true">✉</span>
+            <span class="invite-entry-copy"><b>邀请你的朋友</b><small>送出一枚城市徽章</small></span>
+            <em aria-hidden="true">→</em>
+          </button>
+          <button class="btn btn-primary" id="travel-compose" type="button">发布记录</button>
+        </div>
+      </header>
+
+      <section class="friend-hub" id="friend-hub"></section>
+      <section class="bird-playdate" id="bird-playdate" hidden></section>
+      <section class="invite-circle" id="travel-invites" hidden></section>
+      <section class="friend-birds-week" id="friend-birds-week"></section>
+
+      <div class="page-toolbar">
+        <div class="seg" id="travel-filters" role="group" aria-label="动态筛选">
+          <button class="seg-btn is-active" data-filter="all" type="button">全部</button>
+          <button class="seg-btn" data-filter="travel" type="button">好友动态</button>
+          <button class="seg-btn" data-filter="plan" type="button">同行计划</button>
+          <button class="seg-btn" data-filter="mine" type="button">我的发布</button>
+        </div>
+        <span class="toolbar-note" id="travel-note"></span>
+      </div>
+
+      <div class="feed-grid" id="travel-feed"></div>
+    </div>
+  </section>
+
+  <!-- ============ 场景四：我的旅程 ============ -->
+  <section class="scene scene-trips" id="scene-trips">
+    <div class="page-shell">
+      <header class="page-head">
+        <div>
+          <span class="eyebrow">MY TRIPS · 我的旅程</span>
+          <h1 class="trips-headline">这里记录了你飞行过的城市以及你想要飞行的城市！下一次出发是什么时候呢？</h1>
+        </div>
+        <div class="page-head-actions">
+          <button class="btn btn-ghost" id="trips-invite" type="button">邀请你的朋友</button>
+          <button class="btn btn-ghost" id="trips-checkin" type="button">＋ 记录旅行</button>
+          <button class="btn btn-primary" id="trips-new-plan" type="button">创建旅行计划</button>
+        </div>
+      </header>
+
+      <div class="trip-stats" id="trip-stats"></div>
+
+      <!-- V1.2 个人地图与轨迹回放 -->
+      <section class="v12-replay" id="trip-replay" aria-label="个人轨迹回放">
+        <div class="v12-replay-head">
+          <div>
+            <span class="eyebrow">TRACK REPLAY · 轨迹回放</span>
+            <h2>我的个人地图</h2>
+          </div>
+          <div class="v12-replay-tools">
+            <select id="trip-year" aria-label="按年份筛选"></select>
+            <button class="v12-mini-btn" id="trip-play" type="button">▶ 播放</button>
+            <button class="v12-mini-btn" id="trip-reset" type="button">⟲ 重播</button>
+          </div>
+        </div>
+        <div class="v12-replay-body">
+          <div class="v12-trip-map-wrap">
+            <svg id="trip-map" viewBox="24 39 752 562" role="img" aria-label="个人旅行轨迹地图"></svg>
+            <div id="trip-globe" class="trip-globe" aria-label="三维地球轨迹回放"></div>
+          </div>
+          <div class="v12-timeline">
+            <div class="v12-now" id="trip-now"></div>
+            <input id="trip-slider" type="range" min="0" max="0" value="0" step="1" aria-label="轨迹时间轴">
+            <div class="v12-replay-legend"><i class="v12-line-solid"></i>真实到访 <i class="v12-line-dash"></i>未来计划 <em>虚拟探索不计入</em></div>
+            <p class="v12-replay-note" id="trip-replay-note"></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="page-toolbar">
+        <div class="seg" id="trips-tabs" role="group" aria-label="旅程分类">
+          <button class="seg-btn is-active" data-tab="wishlist" type="button">想去的地方</button>
+          <button class="seg-btn" data-tab="plans" type="button">我的计划</button>
+          <button class="seg-btn" data-tab="checkins" type="button">旅行打卡</button>
+          <button class="seg-btn" data-tab="buddies" type="button">找搭子</button>
+        </div>
+      </div>
+
+      <div class="trips-panel" id="trips-panel"></div>
+    </div>
+  </section>
+
+  <!-- ============ 场景五：勋章柜 ============ -->
+  <section class="scene scene-cabinet" id="scene-cabinet">
+    <div class="page-shell">
+      <header class="page-head">
+        <div>
+          <span class="eyebrow">MY CABINET · 收集机柜</span>
+          <h1>城市勋章柜</h1>
+          <p>探索勋章来自漫游，到访勋章来自真实打卡，赠予勋章来自朋友的漂流瓶。</p>
+        </div>
+        <div class="cabinet-total" id="cabinet-total"></div>
+      </header>
+
+      <div class="page-toolbar">
+        <div class="seg" id="cabinet-tabs" role="group" aria-label="勋章类型">
+          <button class="seg-btn is-active" data-kind="explore" type="button">探索勋章</button>
+          <button class="seg-btn" data-kind="visit" type="button">到访勋章</button>
+          <button class="seg-btn" data-kind="gift" type="button">赠予勋章</button>
+        </div>
+        <span class="toolbar-note" id="cabinet-note"></span>
+      </div>
+
+      <div class="cabinet-grid" id="cabinet-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ 场景六：我的鸟巢 ============ -->
+  <section class="scene scene-home" id="scene-home">
+    <div class="page-shell">
+      <header class="page-head">
+        <div>
+          <span class="eyebrow">MY NEST · 我的鸟巢</span>
+          <h1 class="merge-headline">这是你的安心小巢，可以多与小鸟互动哦</h1>
+        </div>
+        <div class="page-head-actions">
+          <button class="btn btn-ghost" id="home-switch-bird" type="button">换一只飞鸟</button>
+          <button class="btn btn-primary" id="home-to-cabinet" type="button">打开勋章柜</button>
+        </div>
+      </header>
+
+      <div class="home-grid">
+        <section class="home-card home-bird" id="home-bird"></section>
+        <section class="home-card nest-game" id="nest-game"></section>
+        <section class="home-card home-stats" id="home-stats"></section>
+        <section class="home-card home-recent" id="home-recent"></section>
+        <section class="home-card home-bottles" id="home-bottles"></section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 场景七：统一漫游 · 天空 / 地面 / 漂流瓶 ============ -->
+  <section class="scene scene-explore" id="scene-explore">
+    <div class="explore-sky" aria-hidden="true"></div>
+    <div class="explore-sun" aria-hidden="true"></div>
+    <div id="explore-mount" class="explore-mount"></div>
+    <div class="explore-labels" id="explore-labels" aria-hidden="true"></div>
+
+    <div class="explore-hud">
+      <div class="explore-heading">
+        <span class="explore-eyebrow">ROAMING · <span id="explore-en">BEIJING</span></span>
+        <p class="world-greeting" id="world-greeting">您好呐，北京。</p>
+        <h2 id="explore-title">北京</h2>
+        <p id="explore-tagline">千年城脊，胡同烟火</p>
+      </div>
+
+      <p class="explore-intro" id="explore-intro"></p>
+
+      <div class="explore-flower-line">
+        <span class="explore-flower-mark" id="explore-flower-mark" aria-hidden="true"></span>
+        <span class="explore-meta-label">城市地标 <b id="explore-flower-name">故宫</b></span>
+        <span class="explore-food-line">地方味道 <b id="explore-foods"></b></span>
+      </div>
+
+      <div class="explore-keywords" id="explore-keywords"></div>
+
+      <div class="explore-progress">
+        <span>已解锁 <b id="explore-count">1</b> / <span id="explore-total">6</span> 片关键词</span>
+        <i class="explore-bar"><em id="explore-bar-fill"></em></i>
+      </div>
+      <p class="explore-hint" id="explore-hint">点一下发光的格子跳过去 · 拖动可以看看四周</p>
+    </div>
+
+    <button class="dest-marker" id="dest-marker" type="button" aria-label="前往漂流瓶">
+      <span class="dest-marker-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 96">
+          <path d="M26 8h12v8h-12z" fill="#b98a5a"/>
+          <path d="M28 16h8v10c0 3 6 6 6 14v38c0 4-3 7-10 7s-10-3-10-7V40c0-8 6-11 6-14z" fill="rgba(255,255,255,0.42)" stroke="#26303b" stroke-width="2.2"/>
+          <path d="M29 46h6v26h-6z" fill="#fff4d8"/>
+          <path d="M28 40c0-3 8-3 8 0" stroke="#e0713f" stroke-width="2.4" fill="none"/>
+        </svg>
+      </span>
+      <span class="dest-marker-text"><b>漂流瓶</b><small>目的地 · 点我抵达</small></span>
+    </button>
+
+    <div class="explore-actions">
+      <button class="btn btn-warm" id="btn-world-next" type="button">跳向下一格</button>
+      <button class="btn btn-ghost" id="btn-explore-map" type="button">回到地图</button>
+      <button class="btn btn-ghost" id="btn-explore-travel" type="button">换一座城</button>
+    </div>
+
+    <div class="landmark-card" id="landmark-card" hidden>
+      <button class="landmark-close" id="landmark-close" type="button" aria-label="关闭">×</button>
+      <span class="landmark-era" id="landmark-era"></span>
+      <h3 id="landmark-name"></h3>
+      <p id="landmark-desc"></p>
+    </div>
+  </section>
+
+  <!-- ============ 场景八：飞鸟巢（好友的 3D 小屋） ============ -->
+  <section class="scene scene-nest" id="scene-nest">
+    <div class="nest-sky" aria-hidden="true"></div>
+    <div id="nest-mount" class="nest-mount"></div>
+    <div class="nest-card" id="nest-card">
+      <span class="nest-eyebrow">MY NEST · <span id="nest-region">杭州</span></span>
+      <p class="nest-blessing" id="nest-blessing"></p>
+      <p class="nest-from">—— <span id="nest-friend">沈禾</span> 的飞鸟巢</p>
+      <div class="nest-actions">
+        <button class="btn btn-warm" id="btn-nest-ground" type="button">回到这片地面</button>
+        <button class="btn btn-ghost" id="btn-nest-map" type="button">去别处看看</button>
+      </div>
+    </div>
+    <p class="nest-hint">木质小屋 · 橙黄灯光 · 属于朋友的故乡</p>
+  </section>
+
+  <!-- ============ 场景九：挑选飞鸟（内联选择，不使用弹窗） ============ -->
+  <section class="scene scene-bird" id="scene-bird">
+    <div class="stage-sky"></div>
+    <div class="stage-sun" aria-hidden="true"></div>
+    <div class="stage-cloud c1" aria-hidden="true"></div>
+    <div class="stage-cloud c2" aria-hidden="true"></div>
+    <div id="stage-mount" class="stage-mount"></div>
+    <img id="stage-expression" class="stage-expression" alt="" loading="lazy" decoding="async" hidden>
+    <div class="stage-bird-ui" id="stage-bird-ui">
+      <button id="pet-bird" class="pet-bird" type="button">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="assets/icons.svg#i-heart"/></svg>
+        <span>请摸一摸小鸟</span>
+      </button>
+      <small class="stage-bird-note" id="stage-bird-note">轻点小鸟，也会换一个表情</small>
+    </div>
+
+    <div class="stage-waves" aria-hidden="true">
+      <div class="wave-layer w-back">
+        <svg viewBox="0 0 2880 500" preserveAspectRatio="none">
+          <path d="M0,270 C240,190 480,350 720,270 C960,190 1200,350 1440,270 C1680,190 1920,350 2160,270 C2400,190 2640,350 2880,270 L2880,500 L0,500 Z" fill="#dceffc"/>
+        </svg>
+      </div>
+      <div class="wave-layer w-mid">
+        <svg viewBox="0 0 2880 500" preserveAspectRatio="none">
+          <path d="M0,320 C240,240 480,400 720,320 C960,240 1200,400 1440,320 C1680,240 1920,400 2160,320 C2400,240 2640,400 2880,320 L2880,500 L0,500 Z" fill="#b7dff7" opacity="0.7"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="bird-chooser" id="bird-chooser">
+      <div class="bird-chooser-head">
+        <span class="eyebrow">STEP 01 · 选择同行者</span>
+        <h1>挑一只飞鸟</h1>
+        <p>它会载着你，去往想去的地方。先选一只，再给它取个名字。</p>
+      </div>
+
+      <div class="bird-options" id="bird-options"></div>
+
+      <label class="name-field">
+        <span>给飞鸟取个名字</span>
+        <input id="bird-name-input" type="text" maxlength="12" placeholder="例如：小旅" autocomplete="off">
+      </label>
+
+      <div class="picker-entry" id="picker-start" aria-live="polite">
+        <div class="picker-entry-copy">
+          <strong>我选好了，要开始随机旅行</strong>
+          <small>飞鸟会载着你，随机落向一座城市</small>
+        </div>
+        <button class="btn btn-primary" id="confirm-bird" type="button">开始随机旅行</button>
+      </div>
+
+      <div class="bird-chooser-foot">
+        <p class="picker-tip">启程点：<span id="picker-location">北京</span></p>
+        <button class="link-btn" id="bird-back-map" type="button">先随便看看地图 →</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ 漂流瓶 · 城市赠予勋章 ============ -->
+<div class="bottle-modal" id="bottle-modal" hidden>
+  <div class="bottle-card" role="dialog" aria-modal="true" aria-labelledby="bottle-city">
+    <div class="bottle-hero" aria-hidden="true">
+      <span class="bottle-flower" id="bottle-flower"></span>
+      <span class="bottle-glow"></span>
+      <span class="bottle-burst" id="bottle-burst"></span>
+      <svg class="bottle-svg bottle-art" viewBox="0 0 300 440" role="img" aria-label="漂流瓶">
+        <defs>
+          <linearGradient id="bottleGlass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity=".94"/>
+            <stop offset="34%" stop-color="#eef9f5" stop-opacity=".66"/>
+            <stop offset="72%" stop-color="#cfe9e2" stop-opacity=".46"/>
+            <stop offset="100%" stop-color="#b9ddd6" stop-opacity=".58"/>
+          </linearGradient>
+          <linearGradient id="bottleWater" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d8f0ea" stop-opacity=".58"/>
+            <stop offset="100%" stop-color="#a9d6cd" stop-opacity=".5"/>
+          </linearGradient>
+          <linearGradient id="bottleCork" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f1dfc2"/>
+            <stop offset="55%" stop-color="#e6cfa9"/>
+            <stop offset="100%" stop-color="#d9be93"/>
+          </linearGradient>
+          <linearGradient id="bottlePaper" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#f0e2c8"/>
+            <stop offset="38%" stop-color="#fffdf4"/>
+            <stop offset="72%" stop-color="#f8efdd"/>
+            <stop offset="100%" stop-color="#e8d6b6"/>
+          </linearGradient>
+          <clipPath id="bottleClipPath">
+            <path d="M124 100v52c-28 18-58 54-64 116-8 80 32 144 90 146 58-2 98-66 90-146-6-62-36-98-64-116v-52Z"/>
+          </clipPath>
+        </defs>
+        <ellipse cx="150" cy="424" rx="104" ry="16" fill="#47685d" opacity=".18"/>
+        <g class="bottle-art-body">
+          <path d="M124 100v52c-28 18-58 54-64 116-8 80 32 144 90 146 58-2 98-66 90-146-6-62-36-98-64-116v-52Z" fill="url(#bottleGlass)"/>
+          <g clip-path="url(#bottleClipPath)">
+            <path d="M52 300c30-10 54 8 84 2 30-6 60 8 92 0 22-6 40-4 58 2v130H52Z" fill="url(#bottleWater)"/>
+            <path d="M52 300c30-10 54 8 84 2 30-6 60 8 92 0 22-6 40-4 58 2" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>
+            <g class="bottle-roll">
+              <g transform="translate(150 318) rotate(7)">
+                <rect x="-20" y="-64" width="40" height="128" rx="20" fill="url(#bottlePaper)"/>
+                <ellipse cx="0" cy="-64" rx="20" ry="7" fill="#f7edd9"/>
+                <ellipse cx="0" cy="-64" rx="20" ry="7" fill="none" stroke="#d8c39e" stroke-opacity=".55" stroke-width="1"/>
+                <path d="M-20 -24h40M-20 22h40" stroke="#d97a5f" stroke-opacity=".36" stroke-width="3"/>
+              </g>
+            </g>
+            <g fill="#ffffff" opacity=".55">
+              <circle cx="120" cy="352" r="3.4"><animate attributeName="cy" values="384;336;384" dur="7.2s" repeatCount="indefinite"/></circle>
+              <circle cx="172" cy="374" r="2.4"><animate attributeName="cy" values="398;344;398" dur="9s" begin="1.2s" repeatCount="indefinite"/></circle>
+              <circle cx="140" cy="388" r="2"><animate attributeName="cy" values="402;352;402" dur="8.4s" begin="2.4s" repeatCount="indefinite"/></circle>
+            </g>
+          </g>
+          <path d="M124 100v52c-28 18-58 54-64 116-8 80 32 144 90 146 58-2 98-66 90-146-6-62-36-98-64-116v-52Z" fill="none" stroke="#588c83" stroke-opacity=".62" stroke-width="2.8"/>
+          <path d="M112 164c-24 20-42 52-47 96-5 50 8 92 30 118" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="8" stroke-linecap="round"/>
+          <path d="M194 180c16 20 26 44 30 76 4 42-4 80-20 106" fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/>
+          <g class="bottle-art-label">
+            <rect x="114" y="300" width="72" height="50" rx="4" fill="#fffdf4" opacity=".9"/>
+            <rect x="114" y="300" width="72" height="50" rx="4" fill="none" stroke="#cfc0a4" stroke-opacity=".45"/>
+            <circle cx="132" cy="318" r="4.6" fill="#d97a5f" opacity=".62"/>
+            <path d="M143 318c9-4 16 4 25 0" stroke="#8fbcb2" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M127 332c9-3 14 3 22 0 8-3 13 3 21 0" stroke="#b9d8cf" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <text x="150" y="344" text-anchor="middle" font-family="Georgia,serif" font-size="5.6" letter-spacing="1.4" fill="#9aa59f">TRAVEL BIRD</text>
+          </g>
+          <g class="bottle-cork">
+            <rect x="128" y="42" width="44" height="64" rx="12" fill="url(#bottleCork)" stroke="#b8915f" stroke-opacity=".5" stroke-width="1.6"/>
+            <path d="M132 58c11-4 25-4 36 0M132 73c11-4 25-4 36 0" stroke="#bd9a69" stroke-opacity=".6" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <ellipse cx="150" cy="44" rx="22" ry="8" fill="#f8ead2"/>
+            <ellipse cx="150" cy="44" rx="22" ry="8" fill="none" stroke="#c9a977" stroke-opacity=".65" stroke-width="1.4"/>
+            <path d="M144 44c2-5 10-5 12 0" stroke="#a98352" stroke-opacity=".45" stroke-width="1.4" fill="none"/>
+          </g>
+          <rect x="111" y="88" width="78" height="26" rx="13" fill="url(#bottleGlass)" stroke="#588c83" stroke-opacity=".58" stroke-width="2.4"/>
+          <ellipse cx="150" cy="96" rx="27" ry="8" fill="#8fc7bc" opacity=".68"/>
+          <ellipse cx="150" cy="93" rx="27" ry="8" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="1.4"/>
+        </g>
+      </svg>
+    </div>
+    <span class="bottle-tag" id="bottle-tag">来自一位朋友的漂流瓶</span>
+    <p class="bottle-blessing" id="bottle-blessing"></p>
+    <h2 id="bottle-city">杭州</h2>
+    <p class="bottle-from" id="bottle-from"></p>
+    <p class="bottle-msg" id="bottle-msg"></p>
+
+    <div class="badge-card">
+      <span class="badge-medal" id="badge-medal">杭</span>
+      <div class="badge-info">
+        <strong id="badge-title">获得「杭州」赠予勋章</strong>
+        <p id="badge-exchange"></p>
+      </div>
+    </div>
+
+    <label class="bottle-reply">
+      <input id="bottle-reply" type="text" maxlength="40" placeholder="写一句祝福，回给这位朋友…" autocomplete="off">
+      <button class="btn btn-ghost" id="bottle-reply-btn" type="button">寄回</button>
+    </label>
+
+    <div class="bottle-actions">
+      <button class="btn btn-ghost" id="bottle-nest" type="button">去好友的飞鸟巢</button>
+      <button class="btn btn-warm" id="bottle-stay" type="button">继续漫游</button>
+      <button class="btn btn-ghost" id="bottle-map" type="button">换一座城</button>
+    </div>
+    <button class="link-btn" id="bottle-close" type="button">先收好</button>
+  </div>
+</div>
+
+<!-- ============ 发布记录 ============ -->
+<div class="modal-shell" id="post-modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="post-title">
+    <button class="modal-close" data-close="post-modal" type="button" aria-label="关闭">×</button>
+    <span class="eyebrow">NEW POST · 发布记录</span>
+    <h2 id="post-title">把这一站，写进旅行圈</h2>
+    <p class="modal-sub">选择一座城市、写下心得，它会以手绘明信片的形式出现。</p>
+    <div class="form-grid">
+      <label class="field">
+        <span>城市</span>
+        <select id="post-city"></select>
+      </label>
+      <label class="field">
+        <span>记录类型</span>
+        <select id="post-type">
+          <option value="travel">旅行记录</option>
+          <option value="plan">同行计划</option>
+        </select>
+      </label>
+      <label class="field field-wide">
+        <span>具体地点</span>
+        <input id="post-place" type="text" maxlength="24" placeholder="例如：苏堤">
+      </label>
+      <label class="field field-wide">
+        <span>心得 / 计划说明</span>
+        <textarea id="post-caption" rows="4" maxlength="160" placeholder="写下此刻想说的话…"></textarea>
+      </label>
+      <label class="field field-wide">
+        <span>照片（可选 · JPG / PNG / WebP，≤5MB）</span>
+        <input id="post-image" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+      </label>
+      <div class="post-upload" id="post-upload" hidden>
+        <div class="post-upload-bar"><i id="post-upload-fill"></i></div>
+        <small id="post-upload-label">准备上传…</small>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="link-btn" data-close="post-modal" type="button">取消</button>
+      <button class="btn btn-primary" id="post-submit" type="button">发布到旅行圈</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 创建计划 ============ -->
+<div class="modal-shell" id="plan-modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="plan-title">
+    <button class="modal-close" data-close="plan-modal" type="button" aria-label="关闭">×</button>
+    <span class="eyebrow">NEW PLAN · 旅行计划</span>
+    <h2 id="plan-title">为下一站，定一个日子</h2>
+    <p class="modal-sub">计划会出现在城市详情与旅行圈，朋友可以表达同行意向。</p>
+    <div class="form-grid">
+      <label class="field">
+        <span>城市</span>
+        <select id="plan-city"></select>
+      </label>
+      <label class="field">
+        <span>出发日期</span>
+        <input id="plan-date" type="date">
+      </label>
+      <label class="field">
+        <span>停留天数</span>
+        <input id="plan-days" type="number" min="1" max="30" value="3">
+      </label>
+      <label class="field">
+        <span>接受同行</span>
+        <select id="plan-accept">
+          <option value="yes">欢迎朋友同行</option>
+          <option value="no">这次想一个人走</option>
+        </select>
+      </label>
+      <label class="field field-wide">
+        <span>计划备注</span>
+        <input id="plan-note" type="text" maxlength="60" placeholder="例如：看展、散步、吃面">
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button class="link-btn" data-close="plan-modal" type="button">取消</button>
+      <button class="btn btn-primary" id="plan-submit" type="button">保存计划</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 真实打卡 ============ -->
+<div class="modal-shell" id="checkin-modal" hidden>
+  <div class="modal-card modal-card-wide" role="dialog" aria-modal="true" aria-labelledby="checkin-title">
+    <button class="modal-close" data-close="checkin-modal" type="button" aria-label="关闭">×</button>
+    <span class="eyebrow">RECORD TRIP · 记录旅行</span>
+    <h2 id="checkin-title">记录一次真正的到达</h2>
+    <p class="modal-sub">记录会点亮到访勋章、更新个人轨迹，并计入小鸟成长。默认仅本人可见。</p>
+    <div class="form-grid v12-record-grid">
+      <label class="field">
+        <span>城市</span>
+        <select id="checkin-city"></select>
+      </label>
+      <label class="field">
+        <span>到访日期</span>
+        <input id="checkin-date" type="date">
+      </label>
+      <label class="field">
+        <span>具体地点</span>
+        <input id="checkin-place" type="text" maxlength="24" placeholder="例如：苏堤">
+      </label>
+      <label class="field">
+        <span>可见范围</span>
+        <select id="checkin-privacy">
+          <option value="private">仅本人可见</option>
+          <option value="friends">已确认好友可见</option>
+        </select>
+      </label>
+      <label class="field field-wide">
+        <span>这一站的一句话</span>
+        <textarea id="checkin-note" rows="3" maxlength="160" placeholder="例如：清晨六点的苏堤，只有扫落叶的人。"></textarea>
+      </label>
+      <label class="field field-wide">
+        <span>标签（用空格分隔，可选）</span>
+        <input id="checkin-tags" type="text" maxlength="48" placeholder="西湖 早起 桂花">
+      </label>
+      <label class="v12-check field-wide">
+        <input id="checkin-share" type="checkbox">
+        <span>同时生成一条旅行圈动态（仅好友可见时有效）</span>
+      </label>
+    </div>
+    <div class="v12-cover-preview" id="checkin-preview"></div>
+    <p class="v12-permission-note">权限与好友关系为 MVP 演示；记录不上传精确位置，自述与核验状态会分开标注。</p>
+    <div class="modal-actions">
+      <button class="link-btn" data-close="checkin-modal" type="button">取消</button>
+      <button class="btn btn-primary" id="checkin-submit" type="button">保存旅行记录</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 好友主页（演示关系） ============ -->
+<div class="modal-shell" id="friend-modal" hidden>
+  <div class="modal-card friend-modal-card" role="dialog" aria-modal="true" aria-labelledby="friend-modal-title">
+    <button class="modal-close" data-close="friend-modal" type="button" aria-label="关闭">×</button>
+    <div id="friend-modal-inner"></div>
+  </div>
+</div>
+
+
+<!-- ============ 派小鸟去打猎 ============ -->
+<div class="modal-shell" id="hunt-modal" hidden>
+  <div class="modal-card hunt-card" role="dialog" aria-modal="true" aria-labelledby="hunt-title">
+    <button class="modal-close" data-close="hunt-modal" type="button" aria-label="关闭">×</button>
+    <span class="eyebrow">A LITTLE EXPEDITION · 小鸟打猎</span>
+    <h2 id="hunt-title">派小鸟去打猎</h2>
+    <p class="modal-sub" id="hunt-sub">它会在城市里转一圈，带回旅币、城市碎片和一段可以用的攻略。</p>
+    <div id="hunt-content"></div>
+  </div>
+</div>
+
+<!-- 悬浮提示 -->
+<div class="toast" id="toast" hidden></div>
+
+<!-- ============ 背景氛围切换（低调，不抢地球） ============ -->
+<div class="wx-dock" id="wx-dock">
+  <button class="wx-toggle" id="wx-toggle" type="button" aria-expanded="false" aria-controls="wx-panel" aria-label="切换背景氛围" title="切换背景氛围">
+    <svg class="wx-ico wx-ico-rain" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.2 8.2 0 0 1 9.4 3.5 8.4 8.4 0 1 0 20.5 14.6z"/></svg>
+    <svg class="wx-ico wx-ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+  </button>
+  <div class="wx-panel" id="wx-panel" role="group" aria-label="背景氛围">
+    <span class="wx-title">BACKGROUND · 背景氛围</span>
+    <button class="wx-option" data-wx="meteor" type="button"><i class="wx-glyph" style="--a:-58deg"></i><span><b>斜落流星雨</b><small>夜航 · 仪式感</small></span></button>
+    <button class="wx-option" data-wx="drift" type="button"><i class="wx-glyph" style="--a:-78deg"></i><span><b>缓落微光雨</b><small>安静 · 耐看</small></span></button>
+    <button class="wx-option" data-wx="wind" type="button"><i class="wx-glyph" style="--a:-48deg"></i><span><b>带风斜切</b><small>有风感 · 转场</small></span></button>
+    <button class="wx-option" data-wx="sparse" type="button"><i class="wx-glyph" style="--a:-64deg"></i><span><b>稀疏大颗</b><small>电影特写</small></span></button>
+    <button class="wx-option" data-wx="clear" type="button"><i class="wx-glyph wx-glyph-sun"></i><span><b>晴天云海</b><small>开阔 · 明亮</small></span></button>
+  </div>
+</div>
+
+<!-- ============ 首页开场演示 ============ -->
+<div class="intro-cinema" id="intro-cinema" hidden>
+  <iframe id="intro-frame" title="Travel Bird 开场演示" allow="autoplay" scrolling="no"></iframe>
+  <button class="intro-skip" id="intro-skip" type="button">跳过开场</button>
+  <div class="intro-veil" aria-hidden="true"></div>
+</div>
+
+<!-- ============ 邀请好友 / 明信片分享 ============ -->
+<div class="modal-shell invite-shell" id="invite-modal" hidden>
+  <div class="modal-card invite-modal" role="dialog" aria-modal="true" aria-labelledby="invite-title">
+    <button class="modal-close" data-close="invite-modal" type="button" aria-label="关闭">×</button>
+    <span class="eyebrow" id="invite-eyebrow">INVITE · 邀请你的朋友</span>
+    <h2 id="invite-title">挑一枚徽章，送给朋友</h2>
+    <p class="modal-sub" id="invite-sub">朋友打开链接就能收到你的城市徽章，并把它留在好朋鸟圈子里。</p>
+    <div id="invite-body"></div>
+  </div>
+</div>
+
+<!-- 邀请朋友成为好朋鸟 -->
+<div class="modal-shell friend-invite-shell" id="friend-invite-modal" hidden>
+  <div class="modal-card friend-invite-modal" role="dialog" aria-modal="true" aria-labelledby="friend-invite-title">
+    <button class="modal-close" data-close="friend-invite-modal" type="button" aria-label="关闭">×</button>
+    <span class="eyebrow">GOOD FRIEND · 好朋鸟邀请</span>
+    <h2 id="friend-invite-title">邀请朋友成为好朋鸟</h2>
+    <p class="modal-sub">朋友点开链接会先看到你的小鸟，申请通过后就能互相看到动态。</p>
+    <div id="friend-invite-body"></div>
+  </div>
+</div>
+
+<!-- 已通过好朋鸟的详情 -->
+<div class="modal-shell" id="buddy-detail-modal" hidden>
+  <div class="modal-card buddy-detail-card" role="dialog" aria-modal="true" aria-labelledby="buddy-detail-title">
+    <button class="modal-close" data-close="buddy-detail-modal" type="button" aria-label="关闭">×</button>
+    <div id="buddy-detail-inner"></div>
+  </div>
+</div>
+
+<!-- ============ 账号 · 登录 / 注册 / 资料 ============ -->
+<div class="modal-shell" id="account-modal" hidden>
+  <div class="modal-card account-card" role="dialog" aria-modal="true" aria-labelledby="account-title">
+    <button class="modal-close" data-close="account-modal" type="button" aria-label="关闭">×</button>
+    <span class="eyebrow" id="account-eyebrow">ACCOUNT · 账号</span>
+    <h2 id="account-title">登录 Travel Bird</h2>
+    <p class="modal-sub" id="account-sub">登录后会把你的小鸟、好朋鸟和明信片保存到云端；不登录也可以先随便逛逛。</p>
+    <div id="account-body"></div>
+  </div>
+</div>
+
+<!-- 徽章放大详情 -->
+<div class="badge-modal" id="badge-modal" hidden>
+  <div class="badge-detail" role="dialog" aria-modal="true" aria-labelledby="badge-detail-name">
+    <button class="badge-detail-close" id="badge-detail-close" type="button" aria-label="关闭">×</button>
+    <div class="badge-detail-art" id="badge-detail-art"></div>
+    <span class="badge-detail-category" id="badge-detail-category"></span>
+    <h2 id="badge-detail-name"></h2>
+    <p class="badge-detail-desc" id="badge-detail-desc"></p>
+    <div class="badge-detail-state" id="badge-detail-state"></div>
+  </div>
+</div>
+
+<!-- 城市勋章放大查看 -->
+<div class="medal-modal" id="medal-modal" hidden>
+  <button class="medal-detail-close" id="medal-detail-close" type="button" aria-label="关闭">×</button>
+  <div class="medal-detail" id="medal-detail" role="dialog" aria-modal="true" aria-labelledby="medal-detail-name">
+    <div class="medal-detail-figure" id="medal-detail-figure"></div>
+    <div class="medal-detail-meta">
+      <h2 id="medal-detail-name"></h2>
+      <span id="medal-detail-kind"></span>
+      <small id="medal-detail-state"></small>
+    </div>
+  </div>
+</div>
+
+<!-- 朋友打开分享链接时的落地页 -->
+<div class="share-landing" id="share-landing" hidden>
+  <div class="share-landing-scroll">
+    <div class="share-landing-card" id="share-landing-card"></div>
+  </div>
+</div>
+
+<!-- 初始化遮罩 -->
+<div class="loader" id="loader">
+  <div class="loader-brand">Travel Bird</div>
+  <div class="loader-line"><i></i></div>
+  <div class="loader-sub">正在展开三维地球…</div>
+</div>
+
+<script src="vendor/globe.gl.min.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/GLTFLoader.js"></script>
+<script src="data/world.js"></script>
+<script src="data/regions.js"></script>
+<script src="data/social.js?v=2"></script>
+<script src="js/assets-config.js?v=7"></script>
+<script src="js/birds.js"></script>
+<script src="js/globe-stage.js?v=8"></script>
+<script src="js/explore.js"></script>
+<script src="js/supabase-config.js?v=1"></script>
+<script src="js/supabase-service.js?v=8"></script>
+<script src="js/app.js?v=19"></script>
+<script src="js/weather-fx.js"></script>
+<script src="js/integration.js?v=12"></script>
+<script src="js/supabase-sync.js?v=10"></script>
+</body>
+</html>
