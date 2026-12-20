@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="css/invite.css?v=1">
 <link rel="stylesheet" href="css/friend-hub.css?v=2">
 <link rel="stylesheet" href="css/account.css?v=5">
+<link rel="stylesheet" href="css/ui-spec.css?v=8">
+<link rel="stylesheet" href="css/accent.css?v=2">
 </head>
 <body data-scene="hero" data-hub-ui="c">
 
@@ -30,6 +32,7 @@
     <button class="nav-link" id="nav-trips" data-tab="trips" type="button"><svg class="nav-ico" viewBox="0 0 48 48" aria-hidden="true"><use href="assets/icons.svg#i-ticket"/></svg><span>我的旅程</span></button>
     <button class="nav-link" id="nav-bird" data-tab="home" type="button"><svg class="nav-ico" viewBox="0 0 48 48" aria-hidden="true"><use href="assets/icons.svg#i-nest"/></svg><span>我的鸟巢</span></button>
     <button class="nav-link" id="nav-cabinet" data-tab="cabinet" type="button"><svg class="nav-ico" viewBox="0 0 48 48" aria-hidden="true"><use href="assets/icons.svg#i-medal"/></svg><span>勋章柜</span></button>
+    <a class="nav-link nav-preview" href="preview.html" title="打开界面演示预览"><svg class="nav-ico" viewBox="0 0 48 48" aria-hidden="true"><use href="assets/icons.svg#i-sparkle"/></svg><span>界面预览</span></a>
     <button class="nav-replay" id="replay-intro" type="button" aria-label="重播开场" title="重播开场">
       <svg viewBox="0 0 48 48" aria-hidden="true"><use href="assets/icons.svg#i-moon"/></svg>
     </button>
@@ -100,7 +103,7 @@
   </section>
 
   <!-- ============ 场景二：探索地图（应用主界面） ============ -->
-  <section class="scene scene-china hub" id="scene-china">
+  <section class="scene scene-china hub is-strip-open" id="scene-china">
     <div class="hub-texture" aria-hidden="true"></div>
     <div class="china-glow" aria-hidden="true"></div>
     <canvas class="weather-fx" id="hub-weather" aria-hidden="true"></canvas>
@@ -203,14 +206,14 @@
         </aside>
       </div>
 
-      <section class="hub-strip" aria-label="城市花名册">
+      <section class="hub-strip is-strip-open" aria-label="城市花名册">
         <div class="strip-head">
           <div class="strip-title">
             <span class="strip-eyebrow">CITY INDEX</span>
             <h2>挑一挑</h2>
           </div>
           <p>挑一挑，指定你想要探索的城市</p>
-          <button class="hub-strip-toggle" id="hub-strip-toggle" type="button">展开城市</button>
+          <button class="hub-strip-toggle" id="hub-strip-toggle" type="button">收起城市</button>
         </div>
         <div class="city-album-track" id="city-album-track"></div>
       </section>

@@ -1,0 +1,2384 @@
+/* =========================================================
+   Travel Bird · UI 规范落地（完整应用）
+   依据 UI-规范.md：宝蓝→天蓝→淡粉渐变、玻璃卡片、四色文字、
+   1px 细线、16px 圆角、毛玻璃；延续参考图三色点缀（accent.css 最后加载）
+   ========================================================= */
+
+:root {
+  --spec-blue-top: #213F95;
+  --spec-sky: #2D7ECD;
+  --spec-sky-mid: #4E9AD8;
+  --spec-sky-light: #7FB2DC;
+  --spec-blush: #F6E3E5;
+  --spec-blush-soft: #F2E4E5;
+  --spec-cream-btn: #F6E8C8;
+  --spec-cream: #F5EEDC;
+  --spec-text-cream: #F3E3B8;
+  --spec-warm: #F2CB6B;
+  --spec-coral: #F5B0A0;
+  --spec-ink: #263746;
+  --spec-ink-strong: #1A1A1A;
+  --spec-ink-mute: #8C8A99;
+  --spec-line: #E3EAF1;
+  --spec-edge: rgba(34, 48, 60, .18);
+  --spec-edge-strong: rgba(34, 48, 60, .32);
+  --spec-glass: linear-gradient(180deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .72) 55%, rgba(246, 227, 229, .55));
+  --spec-glass-edge: rgba(255, 255, 255, .78);
+  --spec-shadow-card: 0 12px 30px -26px rgba(20, 50, 100, .30);
+  --spec-shadow-btn: 0 10px 22px -22px rgba(20, 60, 100, .25);
+  --spec-title-grad: linear-gradient(90deg, #D9F2C5 0%, #FFECB6 48%, #FFC9A5 100%);
+  --spec-trio: linear-gradient(100deg, #D9F2C5 0%, #FFECB6 50%, #FFC9A5 100%);
+  --spec-mint-deep: #4F7A45;
+  --spec-butter-deep: #8A6A1F;
+  --spec-peach-deep: #A2592F;
+  --spec-mint-line: rgba(122, 168, 106, .55);
+  --spec-butter-line: rgba(206, 170, 92, .6);
+  --spec-peach-line: rgba(214, 150, 112, .55);
+}
+
+/* =========================================================
+   1. 内页场景：文字 token 与蓝→天蓝→淡粉渐变底
+   ========================================================= */
+#scene-travel,
+#scene-trips,
+#scene-cabinet,
+#scene-home {
+  --ink: #263746;
+  --ink-soft: #263746;
+  --ink-mute: #8C8A99;
+  --line: rgba(34, 48, 60, .18);
+  --line-strong: rgba(120, 168, 210, .48);
+  --tb-hair: rgba(34, 48, 60, .18);
+  --tb-ink: #263746;
+  --tb-ink-soft: #263746;
+  --tb-ocean: #2D7ECD;
+  --tb-coral-deep: #A2592F;
+  color: #263746;
+  background:
+    radial-gradient(420px 300px at 14% 12%, rgba(217, 242, 197, .24), rgba(217, 242, 197, 0) 85%),
+    radial-gradient(380px 280px at 86% 8%, rgba(255, 236, 182, .20), rgba(255, 236, 182, 0) 86%),
+    radial-gradient(440px 320px at 6% 86%, rgba(255, 201, 165, .26), rgba(255, 201, 165, 0) 86%),
+    radial-gradient(420px 280px at 22% 10%, rgba(246, 227, 229, .16), rgba(246, 227, 229, 0) 85%),
+    radial-gradient(380px 260px at 82% 6%, rgba(245, 238, 220, .12), rgba(245, 238, 220, 0) 86%),
+    radial-gradient(360px 260px at 0% 48%, rgba(120, 190, 255, .12), rgba(120, 190, 255, 0) 84%),
+    radial-gradient(320px 240px at 100% 44%, rgba(242, 203, 107, .08), rgba(242, 203, 107, 0) 84%),
+    radial-gradient(760px 520px at 52% 104%, rgba(246, 227, 229, .50), rgba(246, 227, 229, 0) 82%),
+    linear-gradient(180deg, #213F95 0%, #2D7ECD 10%, #2D7ECD 28%, #4E9AD8 48%, #7FB2DC 66%, #F6E3E5 84%, #F6E3E5 100%) !important;
+}
+#scene-travel .page-shell,
+#scene-trips .page-shell,
+#scene-cabinet .page-shell,
+#scene-home .page-shell {
+  color: #263746;
+}
+#scene-travel .page-shell::-webkit-scrollbar-thumb,
+#scene-trips .page-shell::-webkit-scrollbar-thumb,
+#scene-cabinet .page-shell::-webkit-scrollbar-thumb,
+#scene-home .page-shell::-webkit-scrollbar-thumb {
+  background: rgba(38, 55, 70, .28);
+}
+#scene-travel .page-shell small,
+#scene-trips .page-shell small,
+#scene-cabinet .page-shell small,
+#scene-home .page-shell small {
+  color: #8C8A99;
+}
+
+/* =========================================================
+   2. 顶栏：64px 玻璃应用栏（仅浅色内页）
+   ========================================================= */
+body:is([data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .site-header {
+  padding: 12px clamp(18px, 3vw, 40px);
+  background: linear-gradient(180deg, rgba(247, 250, 253, .72), rgba(247, 250, 253, .50)) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  border-bottom: 1px solid rgba(38, 55, 70, .16);
+  box-shadow: 0 12px 28px -32px rgba(20, 60, 100, .30);
+}
+body:is([data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .brand {
+  padding: 7px 13px;
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, .72) !important;
+  box-shadow: 0 8px 18px -18px rgba(20, 60, 100, .30) !important;
+  color: #263746 !important;
+  letter-spacing: .02em;
+}
+body:is([data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .brand-bird {
+  color: #2D7ECD !important;
+}
+body:is([data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .brand-name {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: #263746;
+}
+body:is([data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .site-nav {
+  gap: 4px;
+}
+body:is([data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .nav-link {
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: 999px !important;
+  color: #263746 !important;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+body:is([data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .nav-link::before,
+body:is([data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .nav-link::after {
+  display: none !important;
+  content: none !important;
+}
+body:is([data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .nav-link:hover {
+  background: rgba(255, 255, 255, .62) !important;
+  border-color: var(--spec-edge);
+  color: #263746 !important;
+  transform: translateY(-1px);
+}
+body:is([data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .nav-ico {
+  color: currentColor;
+  opacity: .82;
+}
+body:is([data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .nav-replay {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, .72) !important;
+  color: #263746;
+  box-shadow: 0 8px 18px -18px rgba(20, 60, 100, .30);
+}
+body:is([data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .nav-replay:hover {
+  color: #2D7ECD;
+  border-color: var(--spec-edge-strong) !important;
+}
+body:is([data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .tb-wallet {
+  border-radius: 999px !important;
+  border-color: var(--spec-butter-line) !important;
+  color: #263746 !important;
+  box-shadow: 0 8px 18px -18px rgba(140, 110, 30, .40) !important;
+}
+body:is([data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .tb-wallet b {
+  color: #1A1A1A !important;
+}
+body:is([data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .tb-wallet small {
+  color: rgba(38, 55, 70, .72) !important;
+}
+body:is([data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .tb-wallet-icon {
+  color: #8A6A1F !important;
+}
+body:is([data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .tb-account {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .74) !important;
+  color: #263746 !important;
+  box-shadow: 0 8px 18px -18px rgba(20, 60, 100, .30) !important;
+  font-weight: 600;
+}
+body:is([data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .tb-account-face {
+  background: linear-gradient(180deg, #D9F2C5, #BFE2B0) !important;
+  color: #263746 !important;
+}
+
+/* =========================================================
+   3. 页头：页面标题渐变字 + 1px 页头线
+   ========================================================= */
+#scene-travel .page-head,
+#scene-trips .page-head,
+#scene-cabinet .page-head,
+#scene-home .page-head {
+  align-items: flex-end;
+  gap: 24px;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(243, 227, 184, .35) !important;
+}
+#scene-travel .page-head .eyebrow,
+#scene-trips .page-head .eyebrow,
+#scene-cabinet .page-head .eyebrow,
+#scene-home .page-head .eyebrow {
+  padding-bottom: 0;
+  color: rgba(243, 227, 184, .88) !important;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  opacity: 1 !important;
+}
+#scene-travel .page-head .eyebrow::after,
+#scene-trips .page-head .eyebrow::after,
+#scene-cabinet .page-head .eyebrow::after,
+#scene-home .page-head .eyebrow::after {
+  display: none !important;
+  content: none !important;
+}
+#scene-travel .page-head h1,
+#scene-trips .page-head h1,
+#scene-cabinet .page-head h1,
+#scene-home .page-head h1 {
+  margin: 8px 0 6px;
+  font-size: clamp(24px, 2.6vw, 34px) !important;
+  line-height: 1.35 !important;
+  font-weight: 650 !important;
+  letter-spacing: .02em !important;
+  background: var(--spec-title-grad) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  display: inline-block;
+  filter: drop-shadow(0 2px 10px rgba(10, 30, 60, .35));
+}
+#scene-travel .page-head p,
+#scene-trips .page-head p,
+#scene-cabinet .page-head p,
+#scene-home .page-head p {
+  max-width: 640px;
+  color: rgba(243, 227, 184, .80) !important;
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+  letter-spacing: .01em;
+}
+#scene-travel .toolbar-note,
+#scene-trips .toolbar-note,
+#scene-cabinet .toolbar-note,
+#scene-home .toolbar-note {
+  color: rgba(243, 227, 184, .78) !important;
+  font-size: 12px;
+  letter-spacing: .01em;
+}
+
+/* =========================================================
+   4. 按钮：主按钮 奶油黄→蜜桃橙 / 次按钮 白玻璃
+   ========================================================= */
+.btn {
+  border-radius: 14px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: .01em !important;
+  gap: 6px;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease, color .18s ease;
+}
+.btn-primary,
+.btn-warm {
+  background: linear-gradient(180deg, #FFECB6 0%, #FFC9A5 100%) !important;
+  color: #263746 !important;
+  border: 1px solid var(--spec-peach-line) !important;
+  box-shadow: 0 10px 22px -20px rgba(150, 90, 40, .35) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.btn-primary:hover,
+.btn-warm:hover {
+  background: linear-gradient(180deg, #FFE6A6 0%, #FFBC94 100%) !important;
+  color: #1A1A1A !important;
+  border-color: rgba(196, 126, 82, .70) !important;
+}
+.btn-primary:disabled,
+.btn-warm:disabled {
+  opacity: .45;
+  box-shadow: none !important;
+  cursor: not-allowed;
+}
+.btn-ghost {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .90), rgba(255, 255, 255, .64)) !important;
+  border: 1px solid rgba(255, 255, 255, .80) !important;
+  color: #263746 !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 18px -20px rgba(10, 40, 70, .22) !important;
+}
+.btn-ghost:hover {
+  background: rgba(120, 168, 210, .14) !important;
+  border-color: rgba(120, 168, 210, .62) !important;
+  color: #1A1A1A !important;
+}
+.link-btn {
+  color: #263746 !important;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+.link-btn:hover { color: #2D7ECD !important; }
+
+/* 小屏时按钮字号不再膨胀 */
+@media (max-width: 640px) {
+  .btn { font-size: 13px !important; }
+}
+
+/* =========================================================
+   5. 分段筛选：胶囊容器 + 奶油黄选中
+   ========================================================= */
+.seg {
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .58) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: 0 10px 24px -24px rgba(20, 60, 100, .35) !important;
+}
+.seg-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 15px;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: #263746 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: .01em !important;
+  box-shadow: none !important;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.seg-btn:hover {
+  background: rgba(255, 255, 255, .68) !important;
+  color: #1A1A1A !important;
+}
+.seg-btn.is-active {
+  background: linear-gradient(180deg, #FFECB6, #FBE2A0) !important;
+  border-color: var(--spec-butter-line) !important;
+  color: #263746 !important;
+  box-shadow: inset 0 -2px 0 rgba(217, 174, 78, .55) !important;
+}
+
+/* =========================================================
+   6. 玻璃卡片（大卡 blur20 / 小卡 blur14，同一填充与边框）
+   ========================================================= */
+#scene-travel :is(.friend-hub, .friend-birds-week, .invite-circle, .bird-playdate, .feed-empty),
+#scene-trips :is(.v12-replay, .fare-compass, .trips-empty),
+#scene-home :is(.home-card) {
+  background: var(--spec-glass) !important;
+  border: 1px solid var(--spec-glass-edge) !important;
+  border-radius: 16px !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: var(--spec-shadow-card) !important;
+  color: #263746;
+}
+#scene-travel :is(.feed-card, .friend-bird-card, .friend-req-card, .friend-invite-card, .friend-hub-empty),
+#scene-trips :is(.trip-stat, .wish-card, .plan-card, .checkin-row, .v12-buddy-card, .v12-culture-card, .v12-person, .fare-metric, .fare-option, .plan-row),
+#scene-cabinet :is(.cabinet-badge),
+#scene-home :is(.home-stat, .nest-task) {
+  background: var(--spec-glass) !important;
+  border: 1px solid var(--spec-glass-edge) !important;
+  border-radius: 16px !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: var(--spec-shadow-card) !important;
+  color: #263746;
+}
+/* 旅行圈卡片恢复为完整玻璃卡（去掉旧版左侧竖线装饰） */
+#scene-travel .feed-card,
+#scene-travel .friend-bird-card {
+  padding: 14px !important;
+  overflow: hidden;
+}
+#scene-travel .feed-card::before,
+#scene-travel .feed-card::after,
+#scene-travel .friend-bird-card::before,
+#scene-travel .friend-bird-card::after {
+  display: none !important;
+  content: none !important;
+}
+#scene-travel .feed-card:hover,
+#scene-trips .wish-card:hover,
+#scene-trips .v12-buddy-card:hover {
+  box-shadow: 0 16px 34px -26px rgba(20, 50, 100, .42) !important;
+  transform: translateY(-1px);
+}
+#scene-cabinet .cabinet-badge:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px -26px rgba(20, 50, 100, .42) !important;
+}
+#scene-travel .friend-req-card:hover { transform: translateY(-2px); }
+#scene-travel :is(.friend-bird-card, .feed-card) *,
+#scene-trips :is(.trip-stat, .wish-card, .plan-card, .checkin-row, .v12-buddy-card, .v12-culture-card, .v12-person, .fare-compass, .fare-metric, .fare-option, .plan-row, .v12-replay) *,
+#scene-cabinet .cabinet-badge *,
+#scene-home :is(.home-card, .home-stat, .nest-task) * {
+  border-color: var(--spec-edge);
+}
+
+/* 卡片标题与正文层级 */
+#scene-travel .page-shell h2,
+#scene-trips .page-shell h2,
+#scene-cabinet .page-shell h2,
+#scene-home .page-shell h2,
+#scene-travel .page-shell h3,
+#scene-trips .page-shell h3,
+#scene-cabinet .page-shell h3,
+#scene-home .page-shell h3 {
+  color: #263746 !important;
+  font-weight: 650;
+  letter-spacing: .02em;
+}
+#scene-travel .friend-hub-title h2,
+#scene-travel .invite-circle-head h2,
+#scene-trips .v12-replay-head h2,
+#scene-trips .fare-head h3,
+#scene-home .home-card h2,
+#scene-home .nest-game-head h2 {
+  font-size: 21px !important;
+  line-height: 1.42 !important;
+  font-weight: 650 !important;
+}
+#scene-travel .friend-hub-title .eyebrow,
+#scene-travel .invite-circle-head .eyebrow,
+#scene-trips .v12-replay-head .eyebrow,
+#scene-trips .fare-head .eyebrow,
+#scene-home .home-card .eyebrow {
+  color: #8C8A99 !important;
+  padding-bottom: 0;
+  font-size: 11px;
+  letter-spacing: .18em;
+  opacity: 1 !important;
+}
+#scene-travel .friend-hub-title .eyebrow::after,
+#scene-travel .invite-circle-head .eyebrow::after,
+#scene-trips .v12-replay-head .eyebrow::after,
+#scene-trips .fare-head .eyebrow::after,
+#scene-home .home-card .eyebrow::after {
+  display: none !important;
+  content: none !important;
+}
+#scene-travel .page-shell p,
+#scene-trips .page-shell p,
+#scene-cabinet .page-shell p,
+#scene-home .page-shell p {
+  color: #263746;
+}
+#scene-travel .friend-hub-title p,
+#scene-travel .friend-birds-empty p,
+#scene-trips .fare-head p,
+#scene-trips .v12-replay-note,
+#scene-home .home-empty,
+#scene-home .home-meta,
+#scene-home .home-lines {
+  color: #8C8A99 !important;
+}
+
+/* =========================================================
+   7. 旅行圈
+   ========================================================= */
+#scene-travel .friend-hub {
+  padding: 16px 18px;
+}
+#scene-travel .friend-request-entry {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .72) !important;
+  color: #263746 !important;
+  font-weight: 600;
+  box-shadow: 0 8px 18px -20px rgba(10, 40, 70, .22);
+}
+#scene-travel .friend-request-entry:hover {
+  background: rgba(255, 255, 255, .94) !important;
+  border-color: var(--spec-edge-strong) !important;
+}
+#scene-travel .friend-request-entry em {
+  background: linear-gradient(180deg, #FEE0C5, #FFC9A5) !important;
+  color: #263746 !important;
+  font-weight: 650;
+}
+#scene-travel .friend-hub-tabs {
+  background: rgba(255, 255, 255, .50) !important;
+  border: 1px solid var(--spec-edge) !important;
+  padding: 4px;
+  border-radius: 999px !important;
+}
+#scene-travel .friend-hub-tabs button {
+  border-radius: 999px !important;
+  color: #263746 !important;
+  font-weight: 600;
+  font-size: 12.5px;
+}
+#scene-travel .friend-hub-tabs button.is-active {
+  background: linear-gradient(180deg, #FFECB6, #FBE2A0) !important;
+  color: #263746 !important;
+  box-shadow: inset 0 -2px 0 rgba(217, 174, 78, .5) !important;
+}
+#scene-travel .friend-invite-card {
+  border: 1px dashed rgba(45, 126, 205, .42) !important;
+  background: rgba(255, 255, 255, .42) !important;
+  color: #263746 !important;
+  border-radius: 16px !important;
+}
+#scene-travel .friend-invite-card:hover {
+  background: rgba(255, 255, 255, .74) !important;
+  border-color: rgba(45, 126, 205, .62) !important;
+}
+#scene-travel .friend-invite-card .fic-plus {
+  border: 1px solid var(--spec-edge) !important;
+  background: linear-gradient(180deg, #D9F2C5, #BFE2B0) !important;
+  color: #263746 !important;
+}
+#scene-travel .friend-invite-card b,
+#scene-travel .friend-req-name b {
+  color: #263746 !important;
+  font-weight: 650;
+}
+#scene-travel .friend-invite-card small,
+#scene-travel .friend-req-meta {
+  color: #8C8A99 !important;
+}
+#scene-travel .friend-invite-card .fic-state {
+  border: 1px solid var(--spec-peach-line) !important;
+  background: linear-gradient(180deg, #FEE0C5, #FFC9A5) !important;
+  color: #263746 !important;
+  font-weight: 650;
+}
+#scene-travel .friend-req-msg {
+  border: 1px dashed var(--spec-edge) !important;
+  background: rgba(255, 255, 255, .55) !important;
+  color: #263746 !important;
+  border-radius: 10px !important;
+}
+#scene-travel .friend-req-actions button {
+  border: 1px solid var(--spec-edge) !important;
+  background: rgba(255, 255, 255, .78) !important;
+  color: #263746 !important;
+  border-radius: 999px !important;
+  font-weight: 600;
+}
+#scene-travel .friend-req-actions button.is-approve {
+  background: linear-gradient(180deg, #D9F2C5, #BFE2B0) !important;
+  border-color: var(--spec-mint-line) !important;
+  color: #263746 !important;
+}
+#scene-travel .friend-req-actions button.is-approve:hover {
+  background: linear-gradient(180deg, #CDEBB9, #B3DB9F) !important;
+}
+#scene-travel .friend-req-actions .fra-link {
+  color: #2D7ECD !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+#scene-travel .friend-req-avatar {
+  border: 1px solid var(--spec-edge) !important;
+  background: rgba(255, 255, 255, .6) !important;
+}
+#scene-travel .friend-req-avatar .fra-check {
+  background: linear-gradient(180deg, #D9F2C5, #BFE2B0) !important;
+  color: #263746 !important;
+  border: 2px solid #fff !important;
+}
+#scene-travel .friend-outgoing {
+  border-top: 1px dashed var(--spec-edge) !important;
+}
+#scene-travel .fo-item {
+  border: 1px solid var(--spec-edge) !important;
+  background: rgba(255, 255, 255, .66) !important;
+  color: #263746 !important;
+}
+#scene-travel .friend-birds-week {
+  padding: 16px 18px;
+}
+#scene-travel .feed-type {
+  border: 1px solid var(--spec-edge) !important;
+  background: rgba(255, 255, 255, .86) !important;
+  color: #263746 !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: .02em !important;
+}
+#scene-travel .feed-type.is-plan {
+  background: linear-gradient(180deg, #FEE0C5, #FFC9A5) !important;
+  border-color: var(--spec-peach-line) !important;
+  color: #263746 !important;
+}
+#scene-travel .feed-mine {
+  color: var(--spec-peach-deep) !important;
+  border: 1px solid var(--spec-peach-line) !important;
+  border-radius: 999px !important;
+  background: rgba(254, 224, 197, .45) !important;
+  font-weight: 600;
+}
+#scene-travel .feed-plan-meta span {
+  color: var(--spec-peach-deep) !important;
+  border: 1px dashed var(--spec-peach-line) !important;
+  border-radius: 999px !important;
+  background: rgba(254, 224, 197, .32) !important;
+}
+#scene-travel .feed-caption {
+  color: #263746 !important;
+  font-size: 15px !important;
+  line-height: 1.68 !important;
+  letter-spacing: .01em;
+}
+#scene-travel .feed-user-copy b { color: #263746; font-weight: 650; }
+#scene-travel .feed-user-copy small { color: #8C8A99 !important; }
+#scene-travel .feed-foot {
+  border-top: 1px solid var(--spec-line) !important;
+}
+#scene-travel .feed-like,
+#scene-travel .feed-comment,
+#scene-travel .feed-open {
+  color: #8C8A99;
+  border-radius: 999px;
+  font-size: 12px;
+}
+#scene-travel .feed-like:hover,
+#scene-travel .feed-comment:hover,
+#scene-travel .feed-open:hover {
+  background: rgba(45, 126, 205, .08);
+  color: #263746;
+}
+#scene-travel .feed-like.is-liked,
+#scene-travel .feed-like.is-liked b {
+  color: var(--spec-peach-deep) !important;
+}
+#scene-travel .feed-open { color: #2D7ECD !important; }
+#scene-travel .feed-compose input {
+  border: 1px solid rgba(45, 126, 205, .22) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .86) !important;
+  color: #263746 !important;
+  padding: 7px 12px !important;
+  font-size: 13px !important;
+}
+#scene-travel .feed-compose button {
+  background: linear-gradient(180deg, #FFECB6, #FBE2A0) !important;
+  border: 1px solid var(--spec-butter-line) !important;
+  color: #263746 !important;
+  border-radius: 999px !important;
+  font-weight: 600;
+}
+#scene-travel .feed-empty,
+#scene-trips .trips-empty {
+  border: 1px dashed rgba(45, 126, 205, .32) !important;
+  background: rgba(255, 255, 255, .58) !important;
+  border-radius: 16px !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+#scene-travel .feed-empty h3,
+#scene-trips .trips-empty h3 {
+  color: #263746;
+  font-size: 18px;
+  font-weight: 650;
+}
+#scene-travel .feed-empty p,
+#scene-trips .trips-empty p { color: #8C8A99 !important; }
+#scene-travel .invite-entry {
+  border: 1px solid rgba(255, 255, 255, .78) !important;
+  border-radius: 14px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .90), rgba(255, 255, 255, .64)) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 18px -20px rgba(10, 40, 70, .22) !important;
+  color: #263746 !important;
+}
+#scene-travel .invite-entry-copy b { color: #263746 !important; font-weight: 650; }
+#scene-travel .invite-entry-copy small { color: #8C8A99 !important; }
+#scene-travel .invite-entry-ico {
+  background: linear-gradient(180deg, #FEE0C5, #FFC9A5) !important;
+  color: #263746 !important;
+}
+
+/* =========================================================
+   8. 我的旅程
+   ========================================================= */
+#scene-trips .trip-stats {
+  gap: 12px;
+  margin-bottom: 18px;
+}
+#scene-trips .trip-stat {
+  padding: 13px 15px;
+}
+#scene-trips .trip-stat:nth-child(5n+1) {
+  background: linear-gradient(180deg, rgba(228, 247, 213, .94), rgba(202, 233, 187, .86)) !important;
+  border-color: var(--spec-mint-line) !important;
+}
+#scene-trips .trip-stat:nth-child(5n+2) {
+  background: linear-gradient(180deg, rgba(255, 242, 198, .95), rgba(255, 232, 172, .88)) !important;
+  border-color: var(--spec-butter-line) !important;
+}
+#scene-trips .trip-stat:nth-child(5n+3) {
+  background: linear-gradient(180deg, rgba(255, 231, 207, .95), rgba(254, 213, 181, .88)) !important;
+  border-color: var(--spec-peach-line) !important;
+}
+#scene-trips .trip-stat:nth-child(5n+4) {
+  background: linear-gradient(180deg, rgba(228, 247, 213, .94), rgba(202, 233, 187, .86)) !important;
+  border-color: var(--spec-mint-line) !important;
+}
+#scene-trips .trip-stat:nth-child(5n) {
+  background: linear-gradient(180deg, rgba(255, 242, 198, .95), rgba(255, 232, 172, .88)) !important;
+  border-color: var(--spec-butter-line) !important;
+}
+#scene-trips .trip-stat span {
+  color: rgba(38, 55, 70, .72) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: .02em !important;
+}
+#scene-trips .trip-stat b {
+  font-size: 34px !important;
+  font-weight: 650 !important;
+  letter-spacing: .03em !important;
+  line-height: 1.1 !important;
+  color: #1A1A1A;
+}
+#scene-trips .trip-stat:nth-child(5n+1) b,
+#scene-trips .trip-stat:nth-child(5n+4) b { color: var(--spec-mint-deep) !important; }
+#scene-trips .trip-stat:nth-child(5n+2) b,
+#scene-trips .trip-stat:nth-child(5n) b { color: var(--spec-butter-deep) !important; }
+#scene-trips .trip-stat:nth-child(5n+3) b { color: var(--spec-peach-deep) !important; }
+#scene-trips .trip-stat small {
+  color: rgba(38, 55, 70, .68) !important;
+  font-size: 11px !important;
+}
+#scene-trips .v12-replay {
+  padding: 18px 20px;
+}
+#scene-trips .v12-replay-tools select,
+#scene-trips .fare-controls select,
+#scene-trips .fare-controls input,
+#scene-trips .v12-buddy-filter select {
+  height: 36px;
+  border: 1px solid rgba(45, 126, 205, .22) !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, .86) !important;
+  color: #263746 !important;
+  font-size: 13px !important;
+  padding: 0 10px !important;
+  box-shadow: none !important;
+}
+#scene-trips .v12-mini-btn {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .72) !important;
+  color: #263746 !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  padding: 7px 14px !important;
+  box-shadow: none !important;
+}
+#scene-trips .v12-mini-btn:hover {
+  background: rgba(255, 255, 255, .94) !important;
+  border-color: var(--spec-edge-strong) !important;
+}
+#scene-trips .v12-mini-btn.is-on {
+  background: linear-gradient(180deg, #FFECB6, #FBE2A0) !important;
+  border-color: var(--spec-butter-line) !important;
+  color: #263746 !important;
+}
+#scene-trips .v12-trip-map-wrap {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 14px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .78), rgba(246, 227, 229, .40)) !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+#scene-trips .v12-replay-legend {
+  border-top: 1px solid var(--spec-line) !important;
+  color: #8C8A99 !important;
+  font-size: 12px;
+}
+#scene-trips .v12-replay-legend i { border-top-color: #F2CB6B !important; }
+#scene-trips .v12-replay-legend i.v12-line-dash { border-top-color: #78A8D2 !important; }
+#scene-trips .v12-now b { color: #263746; font-weight: 650; }
+#scene-trips .v12-now span { color: #8C8A99 !important; }
+#scene-trips .v12-sub-title {
+  color: #8C8A99 !important;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+#scene-trips .v12-sec-badge,
+#scene-trips .v12-chip,
+#scene-trips .fare-badge {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .66) !important;
+  color: #263746 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 3px 10px !important;
+}
+#scene-trips .fare-compass {
+  padding: 16px 18px;
+}
+#scene-trips .fare-metric {
+  padding: 10px 12px;
+  border-radius: 14px !important;
+}
+#scene-trips .fare-metric span { color: #8C8A99 !important; font-size: 12px !important; }
+#scene-trips .fare-metric b { color: #1A1A1A !important; font-weight: 650; letter-spacing: .03em; }
+#scene-trips .fare-option {
+  border-radius: 12px !important;
+  color: #263746 !important;
+  font-size: 12px !important;
+  background: rgba(255, 255, 255, .58) !important;
+}
+#scene-trips .fare-option.is-best {
+  border-color: var(--spec-mint-line) !important;
+  background: linear-gradient(180deg, rgba(228, 247, 213, .92), rgba(202, 233, 187, .82)) !important;
+  color: #263746 !important;
+}
+#scene-trips .fare-option b { color: #1A1A1A !important; }
+#scene-trips .fare-controls label { color: #8C8A99 !important; font-size: 12px !important; }
+#scene-trips .wish-card {
+  overflow: hidden;
+}
+#scene-trips .wish-card:hover { transform: translateY(-2px); }
+#scene-trips .wish-body b,
+#scene-trips .plan-row b { color: #263746; font-weight: 650; }
+#scene-trips .plan-row {
+  padding: 12px 15px;
+  border-radius: 16px !important;
+}
+#scene-trips .plan-join,
+#scene-trips .v12-join-btn {
+  border: 1px solid var(--spec-mint-line) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, #D9F2C5, #BFE2B0) !important;
+  color: #263746 !important;
+  font-weight: 600;
+  font-size: 12.5px;
+  padding: 6px 14px;
+}
+#scene-trips .v12-growth-bar {
+  background: rgba(38, 55, 70, .10) !important;
+  border-radius: 999px;
+  overflow: hidden;
+}
+#scene-trips .v12-growth-bar i,
+#scene-home .v12-growth-bar i {
+  background: linear-gradient(90deg, #A9D699 0%, #F6D98C 52%, #F8B88F 100%) !important;
+}
+#scene-trips .v12-buddy-tags span {
+  background: rgba(255, 255, 255, .64) !important;
+  border: 1px solid var(--spec-edge) !important;
+  color: #263746 !important;
+  font-size: 11.5px !important;
+  border-radius: 999px !important;
+  padding: 3px 9px !important;
+}
+#scene-trips .v12-buddy-card > p,
+#scene-trips .v12-person-quote {
+  color: #263746 !important;
+}
+#scene-trips .v12-buddy-head small,
+#scene-trips .v12-person-head small {
+  color: #8C8A99 !important;
+}
+#scene-trips .checkin-row {
+  padding: 12px 15px;
+  border-radius: 16px !important;
+}
+#scene-trips .checkin-actions button {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .74) !important;
+  color: #263746 !important;
+  font-weight: 600;
+}
+#scene-trips .checkin-main small { color: #8C8A99 !important; }
+#scene-trips .v12-modal-card,
+#scene-trips .v12-record-panel {
+  border: 1px solid var(--spec-glass-edge) !important;
+  border-radius: 16px !important;
+  background: var(--spec-glass) !important;
+  box-shadow: var(--spec-shadow-card) !important;
+  color: #263746;
+}
+
+/* =========================================================
+   9. 勋章柜
+   ========================================================= */
+#scene-cabinet .cabinet-total {
+  color: #F3E3B8;
+}
+#scene-cabinet .cabinet-count b {
+  font-size: 44px !important;
+  font-weight: 650 !important;
+  letter-spacing: .03em !important;
+  line-height: 1.05 !important;
+  color: #F3E3B8 !important;
+  text-shadow: 0 2px 16px rgba(10, 30, 60, .35);
+}
+#scene-cabinet .cabinet-count span {
+  color: rgba(243, 227, 184, .76) !important;
+  font-size: 13px !important;
+}
+#scene-cabinet .cabinet-mini {
+  color: rgba(243, 227, 184, .76) !important;
+  font-size: 12px !important;
+}
+#scene-cabinet .cabinet-mini b {
+  color: #F3E3B8 !important;
+  font-weight: 650;
+  letter-spacing: .03em;
+}
+#scene-cabinet .cabinet-grid {
+  gap: 12px;
+}
+#scene-cabinet .cabinet-badge {
+  padding: 12px 8px 10px;
+}
+#scene-cabinet .cabinet-badge.is-earned {
+  border-color: var(--spec-butter-line) !important;
+  background: linear-gradient(180deg, rgba(255, 242, 198, .94), rgba(255, 232, 172, .84)) !important;
+}
+#scene-cabinet .cabinet-city b {
+  font-size: 15px !important;
+  font-weight: 650 !important;
+  color: #263746 !important;
+  letter-spacing: .01em;
+}
+#scene-cabinet .cabinet-city small {
+  color: #8C8A99 !important;
+  font-size: 10.5px !important;
+  letter-spacing: .08em !important;
+}
+#scene-cabinet .cabinet-state {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .52) !important;
+  color: #8C8A99 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 2px 9px !important;
+}
+#scene-cabinet .cabinet-badge.is-earned .cabinet-state {
+  background: linear-gradient(180deg, #FFECB6, #FBE2A0) !important;
+  border-color: var(--spec-butter-line) !important;
+  color: #263746 !important;
+}
+#scene-cabinet .cabinet-badge.is-locked {
+  opacity: .58;
+}
+#scene-cabinet .cabinet-medal b {
+  color: inherit;
+}
+#scene-cabinet .kind-visit .cabinet-medal,
+#scene-cabinet .kind-gift .cabinet-medal {
+  border-width: 1px !important;
+}
+
+/* =========================================================
+   10. 我的鸟巢
+   ========================================================= */
+#scene-home .home-grid {
+  gap: 14px;
+}
+#scene-home .home-card {
+  padding: 18px 20px;
+}
+#scene-home .home-bird {
+  gap: 22px;
+}
+#scene-home .bird-copy h2 {
+  font-size: 21px !important;
+  font-weight: 650 !important;
+  letter-spacing: .02em;
+  color: #263746 !important;
+}
+#scene-home .bird-copy p {
+  color: #8C8A99 !important;
+  font-size: 13px !important;
+  line-height: 1.6;
+}
+#scene-home .home-meta {
+  font-size: 13px !important;
+}
+#scene-home .bird-visual {
+  border: 1px solid var(--spec-glass-edge) !important;
+  box-shadow: 0 12px 30px -26px rgba(20, 50, 100, .35) !important;
+}
+#scene-home .home-stat-grid {
+  gap: 10px;
+}
+#scene-home .home-stat {
+  padding: 12px 13px;
+  border-radius: 16px !important;
+}
+#scene-home .home-stat:nth-child(1) {
+  background: linear-gradient(180deg, rgba(228, 247, 213, .92), rgba(202, 233, 187, .82)) !important;
+  border-color: var(--spec-mint-line) !important;
+}
+#scene-home .home-stat:nth-child(2) {
+  background: linear-gradient(180deg, rgba(255, 242, 198, .94), rgba(255, 232, 172, .84)) !important;
+  border-color: var(--spec-butter-line) !important;
+}
+#scene-home .home-stat:nth-child(3) {
+  background: linear-gradient(180deg, rgba(255, 231, 207, .94), rgba(254, 213, 181, .84)) !important;
+  border-color: var(--spec-peach-line) !important;
+}
+#scene-home .home-stat b {
+  font-size: 34px !important;
+  font-weight: 650 !important;
+  letter-spacing: .03em;
+  color: #1A1A1A !important;
+}
+#scene-home .home-stat:nth-child(1) b { color: var(--spec-mint-deep) !important; }
+#scene-home .home-stat:nth-child(2) b { color: var(--spec-butter-deep) !important; }
+#scene-home .home-stat:nth-child(3) b { color: var(--spec-peach-deep) !important; }
+#scene-home .home-stat span {
+  color: rgba(38, 55, 70, .78) !important;
+  font-size: 12.5px !important;
+  font-weight: 600;
+}
+#scene-home .home-stat small {
+  color: rgba(38, 55, 70, .62) !important;
+  font-size: 11px !important;
+}
+#scene-home .home-lines {
+  color: #8C8A99 !important;
+  font-size: 12.5px !important;
+}
+#scene-home .home-lines b { color: #1A1A1A !important; }
+#scene-home .recent-item,
+#scene-home .bottle-note {
+  border-bottom: 1px solid var(--spec-line) !important;
+  border-radius: 10px;
+  padding: 9px 6px;
+}
+#scene-home .recent-item:hover,
+#scene-home .bottle-note:hover {
+  background: rgba(45, 126, 205, .07) !important;
+}
+#scene-home .recent-item b,
+#scene-home .bottle-note b {
+  color: #263746;
+  font-weight: 650;
+}
+#scene-home .recent-item small,
+#scene-home .bottle-note small,
+#scene-home .recent-item em {
+  color: #8C8A99 !important;
+}
+#scene-home .nest-game-head p { color: #8C8A99 !important; }
+#scene-home .nest-wallet-big {
+  border: 1px solid var(--spec-butter-line) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, #FFECB6, #FBE2A0) !important;
+  color: #263746 !important;
+  box-shadow: 0 8px 18px -18px rgba(140, 110, 30, .40) !important;
+}
+#scene-home .nest-wallet-big span { color: rgba(38, 55, 70, .74) !important; }
+#scene-home .nest-wallet-big b { color: #1A1A1A !important; font-weight: 650; }
+#scene-home .nest-task {
+  padding: 12px 14px;
+  border-radius: 16px !important;
+}
+#scene-home .nest-task.is-done {
+  border-color: var(--spec-mint-line) !important;
+  background: linear-gradient(180deg, rgba(228, 247, 213, .92), rgba(202, 233, 187, .82)) !important;
+}
+#scene-home .nest-task-top b { color: #263746; font-weight: 650; }
+#scene-home .nest-task-top em {
+  color: var(--spec-butter-deep) !important;
+  font-weight: 650;
+}
+#scene-home .nest-task p { color: #8C8A99 !important; }
+#scene-home .nest-task-bar {
+  background: rgba(38, 55, 70, .10) !important;
+}
+#scene-home .nest-task-bar i {
+  background: linear-gradient(90deg, #A9D699 0%, #F6D98C 52%, #F8B88F 100%) !important;
+}
+#scene-home .nest-task-claim {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, .74) !important;
+  color: #263746 !important;
+  font-weight: 600 !important;
+}
+#scene-home .nest-task-claim:hover:not(:disabled) {
+  background: linear-gradient(180deg, #FFECB6, #FBE2A0) !important;
+  border-color: var(--spec-butter-line) !important;
+  color: #1A1A1A !important;
+}
+#scene-home .nest-outfit {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, .62) !important;
+  color: #263746 !important;
+}
+#scene-home .nest-outfit.is-on {
+  border-color: var(--spec-peach-line) !important;
+  background: linear-gradient(180deg, #FEE0C5, #FFC9A5) !important;
+  color: #263746 !important;
+  box-shadow: none !important;
+}
+#scene-home .bottle-note-seal {
+  border: 1px solid var(--spec-glass-edge) !important;
+  border-radius: 10px !important;
+  color: #263746 !important;
+}
+#scene-home .v12-growth-bar {
+  background: rgba(38, 55, 70, .10) !important;
+}
+
+/* =========================================================
+   11. 弹窗、抽屉、Toast
+   ========================================================= */
+.modal-shell {
+  background: rgba(15, 35, 60, .38) !important;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.modal-shell .modal-card {
+  padding: 22px !important;
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 16px !important;
+  background:
+    linear-gradient(rgba(243, 227, 184, .08), rgba(243, 227, 184, .08)),
+    linear-gradient(180deg, rgba(247, 250, 253, .90) 0%, rgba(242, 228, 229, .62) 58%, rgba(200, 199, 208, .24) 100%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  backdrop-filter: blur(30px) saturate(160%);
+  box-shadow: 0 18px 40px -32px rgba(20, 60, 100, .35) !important;
+  color: #263746 !important;
+}
+.modal-shell .modal-card .eyebrow {
+  padding-bottom: 0;
+  color: #8C8A99 !important;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  opacity: 1;
+}
+.modal-shell .modal-card .eyebrow::after {
+  display: none !important;
+  content: none !important;
+}
+.modal-shell .modal-card h2 {
+  margin: 6px 0 6px;
+  font-size: 21px !important;
+  font-weight: 650 !important;
+  line-height: 1.42 !important;
+  letter-spacing: .02em !important;
+  color: #263746 !important;
+}
+.modal-shell .modal-card .modal-sub {
+  margin: 0 0 14px;
+  color: #8C8A99 !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+}
+.modal-shell .modal-card h3 { color: #263746; font-weight: 650; }
+.modal-shell .modal-close {
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, .72) !important;
+  color: #263746 !important;
+  font-size: 17px;
+  line-height: 1;
+  box-shadow: 0 8px 18px -20px rgba(10, 40, 70, .22) !important;
+}
+.modal-shell .modal-close:hover {
+  background: rgba(255, 255, 255, .95) !important;
+  border-color: var(--spec-edge-strong) !important;
+}
+.modal-shell .modal-actions {
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--spec-line);
+}
+.modal-shell .modal-actions .btn {
+  padding: 10px 18px;
+  font-size: 14px !important;
+}
+.modal-shell .field { gap: 6px; }
+.modal-shell .field > span {
+  color: #263746 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: .01em !important;
+}
+.modal-shell .field input,
+.modal-shell .field select,
+.modal-shell .field textarea {
+  width: 100%;
+  border: 1px solid rgba(45, 126, 205, .22) !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, .86) !important;
+  color: #263746 !important;
+  font-size: 14px !important;
+  padding: 10px 12px !important;
+  box-shadow: none !important;
+}
+.modal-shell .field input::placeholder,
+.modal-shell .field textarea::placeholder {
+  color: #8C8A99 !important;
+}
+.modal-shell .field input:focus,
+.modal-shell .field select:focus,
+.modal-shell .field textarea:focus {
+  outline: none !important;
+  border-color: var(--spec-edge-strong) !important;
+  box-shadow: 0 0 0 3px rgba(45, 126, 205, .14) !important;
+}
+.modal-shell .form-grid { gap: 12px; }
+.modal-shell .v12-check span { color: #263746; font-size: 13px; }
+.modal-shell .v12-permission-note { color: #8C8A99 !important; }
+
+/* 漂流瓶 */
+.bottle-modal .bottle-card {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 16px !important;
+  background:
+    linear-gradient(rgba(243, 227, 184, .08), rgba(243, 227, 184, .08)),
+    linear-gradient(180deg, rgba(247, 250, 253, .92) 0%, rgba(242, 228, 229, .68) 58%, rgba(200, 199, 208, .30) 100%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  backdrop-filter: blur(30px) saturate(160%);
+  box-shadow: 0 18px 40px -32px rgba(20, 60, 100, .35) !important;
+  color: #263746 !important;
+}
+.bottle-card .bottle-tag {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .66) !important;
+  color: #8C8A99 !important;
+  font-size: 12px !important;
+  font-weight: 600;
+}
+.bottle-card .bottle-blessing {
+  color: #263746 !important;
+  text-shadow: none !important;
+  font-weight: 600;
+}
+.bottle-card h2 { color: #263746 !important; font-weight: 650; letter-spacing: .02em; }
+.bottle-card .bottle-from,
+.bottle-card .bottle-msg { color: #263746 !important; }
+.bottle-card .bottle-from { color: #8C8A99 !important; }
+.bottle-card .badge-card {
+  border: 1px solid var(--spec-butter-line) !important;
+  border-radius: 16px !important;
+  background: linear-gradient(180deg, rgba(255, 242, 198, .92), rgba(254, 224, 197, .82)) !important;
+  color: #263746 !important;
+  box-shadow: none !important;
+}
+.bottle-card .badge-card strong { color: #263746 !important; font-weight: 650; }
+.bottle-card .badge-card p { color: rgba(38, 55, 70, .74) !important; }
+.bottle-card .badge-medal {
+  border: 1px solid var(--spec-peach-line) !important;
+  background: linear-gradient(180deg, #FEE0C5, #FFC9A5) !important;
+  color: #263746 !important;
+}
+.bottle-card .bottle-reply input {
+  border: 1px solid rgba(45, 126, 205, .22) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .86) !important;
+  color: #263746 !important;
+  padding: 9px 14px !important;
+  font-size: 13px !important;
+}
+
+/* 城市详情抽屉：整层容器必须保持透明，只让右侧面板上玻璃，避免中间地图被盖住变空白 */
+.city-drawer {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+.city-drawer .drawer-scrim {
+  background: rgba(8, 20, 36, .32) !important;
+  -webkit-backdrop-filter: blur(2px) !important;
+  backdrop-filter: blur(2px) !important;
+}
+.city-drawer .city-drawer-inner {
+  border-left: 1px solid var(--spec-edge) !important;
+  background:
+    linear-gradient(rgba(243, 227, 184, .08), rgba(243, 227, 184, .08)),
+    linear-gradient(180deg, rgba(247, 250, 253, .94) 0%, rgba(242, 228, 229, .74) 58%, rgba(214, 213, 221, .52) 100%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(155%);
+  backdrop-filter: blur(30px) saturate(155%);
+  box-shadow: -24px 0 60px -34px rgba(12, 45, 80, .35) !important;
+  color: #263746 !important;
+}
+.city-drawer .drawer-close {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, .74) !important;
+  color: #263746 !important;
+}
+.city-drawer .drawer-hero-copy h2 { color: #263746; font-weight: 650; letter-spacing: .02em; }
+.city-drawer .drawer-section { border-top: 1px solid var(--spec-line) !important; }
+.city-drawer .drawer-section h3 { color: #8C8A99 !important; font-weight: 600; letter-spacing: .12em; }
+.city-drawer .drawer-section > p { color: #263746 !important; }
+.city-drawer .drawer-meta { color: #8C8A99 !important; }
+.city-drawer .drawer-meta b { color: #263746 !important; }
+.city-drawer .drawer-landed { color: var(--spec-peach-deep) !important; }
+.city-drawer .drawer-empty {
+  border: 1px dashed var(--spec-edge) !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, .50) !important;
+}
+.city-drawer .drawer-empty p { color: #8C8A99 !important; }
+.city-drawer .drawer-post-media { border: 1px solid var(--spec-line) !important; border-radius: 10px !important; }
+.city-drawer .drawer-post-body p { color: #263746 !important; }
+.city-drawer .drawer-post-user small,
+.city-drawer .drawer-post-tags span { color: #8C8A99 !important; }
+.city-drawer .drawer-actions .btn.is-on {
+  background: linear-gradient(180deg, #FFECB6, #FFC9A5) !important;
+  border-color: var(--spec-peach-line) !important;
+  color: #263746 !important;
+}
+
+/* Toast：淡米黄 */
+.toast {
+  background: rgba(246, 232, 200, .96) !important;
+  color: #263746 !important;
+  border: 1px solid rgba(198, 170, 120, .60) !important;
+  border-radius: 12px !important;
+  padding: 10px 18px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.7 !important;
+  letter-spacing: .01em;
+  box-shadow: 0 12px 28px -24px rgba(20, 60, 100, .30) !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* 账号 / 邀请 / 好友弹窗内部控件统一 */
+.modal-shell .account-tabs {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .50) !important;
+  padding: 4px !important;
+}
+.modal-shell .account-tabs button {
+  border-radius: 999px !important;
+  color: #263746 !important;
+  font-weight: 600 !important;
+}
+.modal-shell .account-tabs button.is-active {
+  background: linear-gradient(180deg, #FFECB6, #FBE2A0) !important;
+  color: #263746 !important;
+  box-shadow: inset 0 -2px 0 rgba(217, 174, 78, .5) !important;
+}
+.modal-shell .account-form label { color: #263746 !important; font-size: 13px !important; font-weight: 600 !important; letter-spacing: .01em !important; }
+.modal-shell .account-form input,
+.modal-shell .account-form select {
+  border: 1px solid rgba(45, 126, 205, .22) !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, .86) !important;
+  color: #263746 !important;
+  font-size: 14px !important;
+  padding: 10px 12px !important;
+}
+.modal-shell .account-note {
+  border: 1px dashed var(--spec-edge) !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, .46) !important;
+  color: #8C8A99 !important;
+  font-size: 12.5px !important;
+}
+.modal-shell .account-badge {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, .66) !important;
+  color: #263746 !important;
+}
+.modal-shell .account-badge small,
+.modal-shell .account-profile-head small,
+.modal-shell .account-status,
+.modal-shell .account-mode-chip { color: #8C8A99 !important; }
+.modal-shell .account-signout,
+.modal-shell .account-retry {
+  border: 1px solid var(--spec-edge) !important;
+  background: rgba(255, 255, 255, .70) !important;
+  color: #263746 !important;
+  font-weight: 600 !important;
+}
+.modal-shell .invite-tabs,
+.modal-shell .invite-section-label { color: #8C8A99 !important; }
+.modal-shell .invite-form input,
+.modal-shell .invite-form select,
+.modal-shell .invite-form textarea,
+.modal-shell .friend-invite-form input,
+.modal-shell .friend-invite-form select,
+.modal-shell .friend-invite-form textarea {
+  border: 1px solid rgba(45, 126, 205, .22) !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, .86) !important;
+  color: #263746 !important;
+}
+.modal-shell .invite-link-row,
+.modal-shell .friend-invite-link {
+  border: 1px dashed var(--spec-edge) !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, .50) !important;
+  color: #263746 !important;
+}
+
+/* =========================================================
+   12. 其他场景里的界面面板（不改 3D 世界质感）
+   ========================================================= */
+/* 选鸟页 */
+.scene-bird .bird-chooser {
+  border: 1px solid var(--spec-glass-edge) !important;
+  border-radius: 16px !important;
+  background: var(--spec-glass) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: var(--spec-shadow-card) !important;
+  color: #263746;
+}
+.scene-bird .bird-chooser .eyebrow { color: #8C8A99; padding-bottom: 0; }
+.scene-bird .bird-chooser .eyebrow::after { display: none; }
+.scene-bird .bird-chooser-head h1 {
+  font-size: 34px !important;
+  font-weight: 650 !important;
+  letter-spacing: .02em;
+  color: #263746 !important;
+}
+.scene-bird .bird-chooser-head p { color: #8C8A99 !important; font-size: 13px !important; }
+.scene-bird .bird-option {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, .62) !important;
+  color: #263746 !important;
+  box-shadow: none !important;
+}
+.scene-bird .bird-option.is-active {
+  border-color: var(--spec-butter-line) !important;
+  background: linear-gradient(180deg, rgba(255, 242, 198, .94), rgba(254, 224, 197, .86)) !important;
+  box-shadow: inset 0 -2px 0 rgba(217, 174, 78, .45) !important;
+}
+.scene-bird .name-field span { color: #263746 !important; font-size: 13px !important; font-weight: 600; letter-spacing: .01em; }
+.scene-bird .name-field input {
+  border: 1px solid rgba(45, 126, 205, .22) !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, .86) !important;
+  color: #263746 !important;
+  font-size: 14px !important;
+}
+.scene-bird .picker-entry {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, .62) !important;
+  box-shadow: none !important;
+  color: #263746;
+}
+.scene-bird .picker-entry strong { color: #263746; font-weight: 650; }
+.scene-bird .picker-tip { color: #8C8A99 !important; }
+.scene-bird .pet-bird {
+  border: 1px solid var(--spec-glass-edge) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .86) !important;
+  color: #263746 !important;
+  font-weight: 600;
+  box-shadow: 0 8px 18px -20px rgba(10, 40, 70, .22) !important;
+}
+.scene-bird .pet-bird svg { color: #A2592F; }
+
+/* 城市漫游 HUD */
+.scene-explore .explore-hud {
+  border: 1px solid var(--spec-glass-edge) !important;
+  border-left: 1px solid var(--spec-glass-edge) !important;
+  border-radius: 16px !important;
+  background: var(--spec-glass) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: var(--spec-shadow-card) !important;
+  color: #263746;
+}
+.scene-explore .explore-hud::before { display: none !important; }
+.scene-explore .explore-eyebrow { color: #8C8A99 !important; font-weight: 600; letter-spacing: .16em; }
+.scene-explore .world-greeting { color: #263746 !important; font-weight: 650; }
+.scene-explore .explore-heading h2 { color: #263746 !important; font-weight: 650; letter-spacing: .02em; }
+.scene-explore #explore-tagline { color: #8C8A99 !important; }
+.scene-explore .explore-intro { color: #263746 !important; }
+.scene-explore .explore-flower-line { border-top: 1px solid var(--spec-line) !important; border-bottom: 1px solid var(--spec-line) !important; }
+.scene-explore .explore-meta-label { color: #8C8A99 !important; }
+.scene-explore .explore-meta-label b { color: #263746 !important; font-weight: 650; }
+.scene-explore .explore-food-line { color: #8C8A99 !important; }
+.scene-explore .explore-food-line b { color: #263746 !important; }
+.scene-explore .explore-progress { color: #8C8A99 !important; }
+.scene-explore .explore-progress b { color: #1A1A1A !important; font-weight: 650; }
+.scene-explore .explore-bar { background: rgba(38, 55, 70, .10) !important; border-radius: 999px; }
+.scene-explore .explore-bar em { background: linear-gradient(90deg, #A9D699 0%, #F6D98C 52%, #F8B88F 100%) !important; }
+.scene-explore .kw-chip,
+.scene-explore .kw-pill {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .62) !important;
+  color: #263746 !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+}
+.scene-explore .kw-chip.is-key,
+.scene-explore .kw-pill.is-key {
+  background: linear-gradient(180deg, #FFECB6, #FBE2A0) !important;
+  border-color: var(--spec-butter-line) !important;
+  color: #263746 !important;
+}
+.scene-explore .dest-marker {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, .78) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: #263746 !important;
+  box-shadow: var(--spec-shadow-card) !important;
+}
+.scene-explore .dest-marker-text b { color: #263746 !important; font-weight: 650; }
+.scene-explore .dest-marker-text small { color: #8C8A99 !important; }
+.scene-explore .dest-marker.is-near {
+  background: linear-gradient(180deg, #FFECB6, #FFC9A5) !important;
+  border-color: var(--spec-peach-line) !important;
+}
+.scene-explore .landmark-card {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 16px !important;
+  background:
+    linear-gradient(rgba(243, 227, 184, .08), rgba(243, 227, 184, .08)),
+    linear-gradient(180deg, rgba(247, 250, 253, .90), rgba(242, 228, 229, .66)) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  backdrop-filter: blur(24px) saturate(155%);
+  box-shadow: 0 18px 40px -32px rgba(20, 60, 100, .35) !important;
+  color: #263746;
+}
+.scene-explore .landmark-era { color: #8C8A99 !important; font-weight: 600; letter-spacing: .12em; }
+.scene-explore .landmark-card h3 { color: #263746 !important; font-weight: 650; }
+.scene-explore .landmark-card p { color: #263746 !important; }
+.scene-explore .landmark-close {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, .72) !important;
+  color: #263746 !important;
+}
+
+/* 好友 3D 小屋：深色玻璃卡保留，统一 16px 圆角与 1px 边 */
+.scene-nest .nest-card {
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+  border-radius: 16px !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+}
+.scene-nest .nest-card .btn-ghost {
+  color: #263746 !important;
+  border-color: rgba(255, 255, 255, .80) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .90), rgba(255, 255, 255, .64)) !important;
+}
+
+/* 探索地图（3D 地球页）上的界面控件统一圆角与玻璃 */
+.scene-china .hub-filter {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .66) !important;
+  color: #263746 !important;
+  font-weight: 600 !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.scene-china .hub-filter.is-active {
+  background: linear-gradient(180deg, #FFECB6, #FBE2A0) !important;
+  border-color: var(--spec-butter-line) !important;
+  color: #263746 !important;
+  box-shadow: inset 0 -2px 0 rgba(217, 174, 78, .5) !important;
+}
+.scene-china .hub-search {
+  border: 1px solid rgba(255, 255, 255, .80) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .90), rgba(255, 255, 255, .64)) !important;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  color: #263746;
+}
+.scene-china .hub-search input { color: #263746; font-size: 14px; }
+.scene-china .hub-search input::placeholder { color: #8C8A99; }
+.scene-china .hub-side .side-block {
+  border: 1px solid var(--spec-glass-edge) !important;
+  border-radius: 16px !important;
+  background: var(--spec-glass) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: var(--spec-shadow-card) !important;
+  color: #263746;
+}
+.scene-china .hub-side .side-head h2 { color: #263746 !important; font-weight: 650; letter-spacing: .02em; }
+.scene-china .hub-side .side-note,
+.scene-china .hub-side .side-sub,
+.scene-china .hub-side .side-disclaimer { color: #8C8A99 !important; }
+.scene-china .hub-side .side-link { color: #2D7ECD !important; font-weight: 600; }
+
+/* =========================================================
+   13. 小屏适配
+   ========================================================= */
+@media (max-width: 980px) {
+  body:is([data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .site-header {
+    padding: 10px 14px;
+  }
+  body:is([data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .nav-link {
+    padding: 7px 10px;
+    font-size: 12.5px;
+  }
+}
+@media (max-width: 640px) {
+  #scene-travel .page-head,
+  #scene-trips .page-head,
+  #scene-cabinet .page-head,
+  #scene-home .page-head {
+    gap: 14px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+  }
+  #scene-travel .page-head h1,
+  #scene-trips .page-head h1,
+  #scene-cabinet .page-head h1,
+  #scene-home .page-head h1 {
+    font-size: 24px !important;
+  }
+  #scene-cabinet .cabinet-count b { font-size: 34px !important; }
+}
+
+/* =========================================================
+   14. 对齐展示 UI：左侧彩色索引栏 + 悬浮玻璃应用栏
+   ========================================================= */
+.tb-side { display: none; }
+body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .tb-side {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 248px;
+  z-index: 75;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 14px 16px;
+  background:
+    radial-gradient(320px 240px at 20% 0%, rgba(120, 190, 255, .22), transparent 72%),
+    linear-gradient(180deg, #142B46 0%, #17324F 22%, #1E4C7A 46%, #4E8AC9 66%, #A9C9E4 82%, #F6E3E5 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  border-right: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: 12px 0 34px -30px rgba(8, 28, 52, .55);
+  color: #263746;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.tb-side::-webkit-scrollbar { width: 4px; }
+.tb-side::-webkit-scrollbar-thumb { background: rgba(38, 55, 70, .22); border-radius: 4px; }
+.tb-side-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid rgba(255, 255, 255, .78);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .88), rgba(255, 255, 255, .64));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 30px -26px rgba(20, 50, 100, .30);
+  text-decoration: none;
+  color: #263746;
+}
+.tb-side-mark {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: linear-gradient(140deg, #D9F2C5 0%, #FFECB6 50%, #FFC9A5 100%);
+  border: 1px solid rgba(255, 255, 255, .85);
+  color: #263746;
+}
+.tb-side-mark svg { width: 22px; height: 22px; }
+.tb-side-brand-copy { display: flex; flex-direction: column; min-width: 0; }
+.tb-side-brand-copy b { font-size: 15px; font-weight: 700; letter-spacing: .02em; color: #263746; }
+.tb-side-brand-copy small { font-size: 10px; color: #8C8A99; letter-spacing: .02em; margin-top: 1px; }
+.tb-side-label {
+  margin: 6px 8px 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  color: rgba(243, 227, 184, .76);
+}
+.tb-side-nav { display: flex; flex-direction: column; gap: 9px; }
+.tb-side-item {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 14px;
+  text-align: left;
+  cursor: pointer;
+  color: #263746;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  box-shadow: 0 10px 22px -20px rgba(60, 90, 120, .55);
+}
+.tb-side-mint { background: linear-gradient(135deg, #E4F7D5 0%, #C9E9BA 55%, #B9DFA8 100%); border-color: var(--spec-mint-line); }
+.tb-side-butter { background: linear-gradient(135deg, #FFF2C6 0%, #FFE8AA 55%, #F9DE98 100%); border-color: var(--spec-butter-line); }
+.tb-side-peach { background: linear-gradient(135deg, #FFE7CF 0%, #FED4B3 55%, #FCC39C 100%); border-color: var(--spec-peach-line); }
+.tb-side-item:hover { transform: translateY(-1px); filter: saturate(1.08) brightness(1.02); }
+.tb-side-ico {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .72);
+  border: 1px solid rgba(255, 255, 255, .85);
+  color: #263746;
+}
+.tb-side-ico svg { width: 21px; height: 21px; }
+.tb-side-copy { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.tb-side-copy b { font-size: 13px; font-weight: 650; letter-spacing: .01em; color: #263746; }
+.tb-side-copy small { font-size: 10px; color: rgba(38, 55, 70, .68); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-side-item em { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .04em; color: rgba(38, 55, 70, .6); }
+.tb-side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+.tb-side-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .85);
+  background: linear-gradient(100deg, #D9F2C5 0%, #FFECB6 50%, #FFC9A5 100%);
+  color: #263746;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: .01em;
+  text-decoration: none;
+  box-shadow: 0 10px 22px -20px rgba(20, 60, 100, .4);
+}
+.tb-side-preview em { font-style: normal; }
+.tb-side-preview:hover { filter: saturate(1.08) brightness(1.02); transform: translateY(-1px); }
+body[data-scene="china"] .tb-side-item[data-go="china"],
+body[data-scene="travel"] .tb-side-item[data-go="travel"],
+body[data-scene="trips"] .tb-side-item[data-go="trips"],
+body[data-scene="cabinet"] .tb-side-item[data-go="cabinet"],
+body[data-scene="home"] .tb-side-item[data-go="home"] {
+  box-shadow: 0 12px 24px -20px rgba(20, 60, 100, .45), inset 0 -3px 0 rgba(38, 55, 70, .16);
+  transform: translateX(3px);
+  filter: saturate(1.06);
+}
+
+/* 四个内页：场景让出侧栏宽度 */
+body:is([data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .scene {
+  left: 248px;
+}
+
+/* 五个页面统一悬浮玻璃应用栏 */
+body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .site-header {
+  left: 260px;
+  right: 12px;
+  top: 12px;
+  height: 60px;
+  padding: 0 16px !important;
+  border: 1px solid rgba(255, 255, 255, .78) !important;
+  border-radius: 16px !important;
+  background: linear-gradient(180deg, rgba(247, 250, 253, .80), rgba(247, 250, 253, .58)) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  box-shadow: 0 12px 28px -32px rgba(20, 60, 100, .30);
+}
+body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .brand {
+  padding: 6px 12px !important;
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .74) !important;
+  box-shadow: none !important;
+  color: #263746 !important;
+}
+body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .brand-bird { color: #2D7ECD !important; }
+body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .brand-name {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: .02em !important;
+  color: #263746 !important;
+}
+body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .site-nav {
+  gap: 2px !important;
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .nav-link {
+  padding: 7px 11px !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  color: #263746 !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: .01em !important;
+  text-shadow: none !important;
+  background: transparent;
+}
+body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .nav-link::before,
+body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .nav-link::after {
+  display: none !important;
+  content: none !important;
+}
+body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .nav-link:hover {
+  background: rgba(255, 255, 255, .66) !important;
+  border-color: var(--spec-edge) !important;
+  color: #263746 !important;
+}
+body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .nav-ico { color: currentColor !important; opacity: .82; }
+body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .nav-replay {
+  width: 34px !important;
+  height: 34px !important;
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, .74) !important;
+  color: #263746 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .tb-wallet {
+  border-radius: 999px !important;
+  border-color: var(--spec-butter-line) !important;
+  color: #263746 !important;
+  text-shadow: none !important;
+  box-shadow: 0 8px 18px -18px rgba(140, 110, 30, .40) !important;
+}
+body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .tb-wallet b { color: #1A1A1A !important; }
+body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .tb-wallet small { color: rgba(38, 55, 70, .72) !important; }
+body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .tb-wallet-icon { color: #8A6A1F !important; }
+body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .tb-account {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .74) !important;
+  color: #263746 !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+}
+body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .tb-account-face {
+  background: linear-gradient(180deg, #D9F2C5, #BFE2B0) !important;
+  color: #263746 !important;
+}
+
+/* =========================================================
+   15. 探索地图（首页）对齐展示 UI：蓝底渐变 + 玻璃控件
+   ========================================================= */
+#scene-china {
+  background:
+    radial-gradient(700px 500px at 72% 28%, rgba(255, 255, 255, .20), transparent 66%),
+    radial-gradient(620px 440px at 50% 82%, rgba(255, 255, 255, .55), rgba(255, 255, 255, .20) 52%, transparent 74%),
+    radial-gradient(720px 520px at 96% 0%, rgba(120, 190, 255, .22), transparent 68%),
+    radial-gradient(620px 460px at 6% 6%, rgba(217, 242, 197, .16), transparent 70%),
+    radial-gradient(560px 420px at 97% 56%, rgba(255, 236, 182, .14), transparent 70%),
+    linear-gradient(180deg, #142B46 0%, #17324F 16%, #1E4C7A 36%, #2D7ECD 56%, #6FA4D4 76%, #C9D9EA 88%, #F6E3E5 100%) !important;
+}
+#scene-china .hub-texture { opacity: .22; }
+#scene-china .weather-fx { opacity: .32; }
+#scene-china .hub-shell {
+  padding-left: calc(248px + clamp(16px, 3vw, 40px));
+}
+#scene-china .hub-heading .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 0;
+  color: rgba(243, 227, 184, .86) !important;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-shadow: none;
+}
+#scene-china .hub-heading .eyebrow::after { display: none !important; content: none !important; }
+#scene-china .hub-heading h1 {
+  color: #F3E3B8 !important;
+  font-size: clamp(26px, 2.7vw, 36px) !important;
+  font-weight: 650 !important;
+  line-height: 1.25 !important;
+  letter-spacing: .02em !important;
+  text-shadow: 0 2px 18px rgba(8, 26, 52, .40);
+}
+#scene-china .hub-tip {
+  color: rgba(243, 227, 184, .76) !important;
+  text-shadow: none !important;
+  font-size: 13px !important;
+  letter-spacing: .01em !important;
+}
+body[data-hub-ui="c"] .scene-china .hub-filter {
+  border: 1px solid rgba(255, 255, 255, .82) !important;
+  border-radius: 999px !important;
+  padding: 6px 14px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .90), rgba(255, 255, 255, .64)) !important;
+  color: #263746 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: .01em !important;
+  box-shadow: 0 8px 18px -20px rgba(10, 40, 70, .25) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+body[data-hub-ui="c"] .scene-china .hub-filter:hover {
+  background: rgba(255, 255, 255, .96) !important;
+  color: #1A1A1A !important;
+}
+body[data-hub-ui="c"] .scene-china .hub-filter.is-active {
+  background: linear-gradient(180deg, #FFECB6, #FBE2A0) !important;
+  border-color: var(--spec-butter-line) !important;
+  color: #263746 !important;
+  box-shadow: inset 0 -2px 0 rgba(217, 174, 78, .5) !important;
+}
+body[data-hub-ui="c"] .scene-china .hub-tools-row {
+  flex-direction: row !important;
+  align-items: center !important;
+  top: calc(100% + 10px) !important;
+  gap: 8px !important;
+}
+body[data-hub-ui="c"] .scene-china .cloud-chip {
+  padding: 8px 16px !important;
+  border: 1px solid rgba(255, 255, 255, .82) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .90), rgba(255, 255, 255, .64)) !important;
+  color: #263746 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: .01em !important;
+  box-shadow: 0 8px 18px -20px rgba(10, 40, 70, .25) !important;
+  animation: none !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+body[data-hub-ui="c"] .scene-china .cloud-chip::before,
+body[data-hub-ui="c"] .scene-china .cloud-chip::after { display: none !important; content: none !important; }
+body[data-hub-ui="c"] .scene-china .cloud-chip:hover {
+  background: rgba(255, 255, 255, .97) !important;
+  color: #1A1A1A !important;
+  transform: translateY(-1px);
+}
+
+/* 首页底部：图例条 / 飞鸟胶囊 / 城市索引条 */
+body.has-globe .scene-china .hub-map-foot {
+  left: calc(248px + clamp(16px, 3vw, 40px)) !important;
+  padding: 10px 14px !important;
+  border: 1px solid rgba(255, 255, 255, .80) !important;
+  border-radius: 16px !important;
+  background: var(--spec-glass) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: var(--spec-shadow-card) !important;
+  color: #263746 !important;
+}
+body.has-globe .scene-china .hub-map-foot .hub-bird-orb {
+  background: linear-gradient(140deg, #D9F2C5 0%, #FFECB6 50%, #FFC9A5 100%) !important;
+  color: #263746 !important;
+  border: 1px solid rgba(255, 255, 255, .85) !important;
+  box-shadow: none !important;
+}
+body.has-globe .scene-china .hub-bird-copy strong { color: #263746 !important; font-weight: 650; }
+body.has-globe .scene-china .hub-bird-copy small { color: #8C8A99 !important; }
+body.has-globe .scene-china .hub-zoom button {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, .74) !important;
+  color: #263746 !important;
+}
+body.has-globe .scene-china .hub-zoom button:hover {
+  background: #fff !important;
+  border-color: var(--spec-edge-strong) !important;
+}
+body.has-globe .scene-china .hub-zoom span { color: #8C8A99 !important; }
+
+body.has-globe .scene-china .hub-strip {
+  border: 1px solid rgba(255, 255, 255, .80) !important;
+  border-radius: 16px !important;
+  background: var(--spec-glass) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: var(--spec-shadow-card) !important;
+  color: #263746 !important;
+}
+body.has-globe .scene-china .hub-strip .strip-title h2 {
+  font-size: 21px !important;
+  font-weight: 650 !important;
+  letter-spacing: .02em !important;
+  color: #263746 !important;
+}
+body.has-globe .scene-china .hub-strip .strip-eyebrow {
+  color: #8C8A99 !important;
+  letter-spacing: .18em !important;
+  font-weight: 700;
+}
+body.has-globe .scene-china .hub-strip .strip-head p { color: #8C8A99 !important; }
+body.has-globe .scene-china .hub-strip-toggle {
+  border: 1px solid var(--spec-edge) !important;
+  background: rgba(255, 255, 255, .74) !important;
+  color: #263746 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
+}
+body.has-globe .scene-china .hub-strip-toggle:hover {
+  background: linear-gradient(180deg, #FFECB6, #FBE2A0) !important;
+  border-color: var(--spec-butter-line) !important;
+  color: #263746 !important;
+}
+body.has-globe .scene-china .hub-strip .city-chip {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, .58) !important;
+  color: #263746 !important;
+}
+body.has-globe .scene-china .hub-strip .city-chip:hover {
+  background: rgba(255, 255, 255, .92) !important;
+  border-color: var(--spec-edge-strong) !important;
+}
+body.has-globe .scene-china .hub-strip .city-chip.is-badged {
+  background: linear-gradient(180deg, rgba(255, 242, 198, .92), rgba(254, 224, 197, .84)) !important;
+  border-color: var(--spec-peach-line) !important;
+}
+body.has-globe .scene-china .hub-strip .city-chip-text strong { color: #263746 !important; font-weight: 650; }
+body.has-globe .scene-china .hub-strip .city-chip-text small { color: #8C8A99 !important; }
+
+/* 首页右侧面板容器透明，卡片本身玻璃 */
+body.has-globe .scene-china .hub-side {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+body.has-globe .scene-china .hub-side .side-block {
+  border: 1px solid rgba(255, 255, 255, .80) !important;
+  border-radius: 16px !important;
+  background: var(--spec-glass) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: var(--spec-shadow-card) !important;
+  color: #263746 !important;
+}
+body.has-globe .scene-china .hub-side .side-head h2 { color: #263746 !important; font-weight: 650; letter-spacing: .02em; }
+body.has-globe .scene-china .hub-side .side-note,
+body.has-globe .scene-china .hub-side .side-sub,
+body.has-globe .scene-china .hub-side .side-disclaimer { color: #8C8A99 !important; }
+body.has-globe .scene-china .hub-side .side-link { color: #2D7ECD !important; font-weight: 600; }
+
+/* 小屏：收起侧栏，恢复全宽布局 */
+@media (max-width: 1100px) {
+  body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .tb-side { display: none !important; }
+  body:is([data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .scene { left: 0; }
+  body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .site-header {
+    left: 0;
+    right: 0;
+    top: 0;
+    height: auto;
+    padding: 12px 14px !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(38, 55, 70, .16) !important;
+    border-radius: 0 !important;
+  }
+  #scene-china .hub-shell { padding-left: clamp(16px, 3vw, 40px); }
+  body.has-globe .scene-china .hub-map-foot { left: clamp(16px, 3vw, 40px) !important; }
+}
+
+/* 首页底部条与图例整体右移，避开左侧索引栏 */
+body.has-globe .scene-china .hub-strip {
+  left: calc(248px + clamp(16px, 3vw, 40px)) !important;
+}
+body.has-globe .scene-china .hub-map-meta {
+  left: calc(248px + clamp(16px, 3vw, 40px)) !important;
+  border: 1px solid rgba(255, 255, 255, .80) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .90), rgba(255, 255, 255, .64)) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  backdrop-filter: blur(14px) !important;
+  box-shadow: var(--spec-shadow-card) !important;
+  color: #263746 !important;
+}
+body.has-globe .scene-china .hub-map-meta .hub-legend { color: #8C8A99 !important; }
+@media (max-width: 1100px) {
+  body.has-globe .scene-china .hub-strip { left: clamp(16px, 3vw, 40px) !important; }
+  body.has-globe .scene-china .hub-map-meta { left: clamp(16px, 3vw, 40px) !important; }
+}
+
+/* =========================================================
+   16. 首页对齐图 1：去掉侧栏、整体圆角画框、底部城市图片
+   ========================================================= */
+.tb-side { display: none !important; }
+
+body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) {
+  background:
+    radial-gradient(900px 620px at 74% 18%, rgba(120, 190, 255, .26), transparent 66%),
+    radial-gradient(620px 460px at 6% 6%, rgba(217, 242, 197, .18), transparent 70%),
+    linear-gradient(180deg, #142B46 0%, #17324F 24%, #1E4C7A 50%, #6FA4D4 78%, #F7FAFD 100%) !important;
+}
+body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .scene {
+  inset: 12px !important;
+  border-radius: 24px !important;
+  overflow: hidden !important;
+}
+body:is([data-scene="china"], [data-scene="travel"], [data-scene="trips"], [data-scene="cabinet"], [data-scene="home"]) .site-header {
+  left: 22px !important;
+  right: 22px !important;
+  top: 22px !important;
+  height: 60px !important;
+  border-radius: 16px !important;
+}
+
+/* 首页内容恢复全宽 */
+#scene-china .hub-shell { padding-left: clamp(16px, 3vw, 40px) !important; }
+body.has-globe .scene-china .hub-strip {
+  left: clamp(16px, 3vw, 40px) !important;
+  right: clamp(16px, 3vw, 40px) !important;
+  bottom: 14px !important;
+}
+body.has-globe .scene-china .hub-map-foot {
+  left: clamp(16px, 3vw, 40px) !important;
+  bottom: 82px !important;
+}
+body.has-globe .scene-china .hub-map-meta {
+  left: clamp(16px, 3vw, 40px) !important;
+  bottom: 152px !important;
+}
+body.has-globe .scene-china.is-strip-open .hub-map-foot { bottom: 206px !important; }
+body.has-globe .scene-china.is-strip-open .hub-map-meta { bottom: 276px !important; }
+
+/* 展开的城市条：圆形城市图片 + 城市名（对齐图 1） */
+body.has-globe .scene-china .hub-strip .city-album-track {
+  gap: 6px !important;
+  padding: 6px 4px 10px !important;
+}
+body.has-globe .scene-china .hub-strip .city-chip {
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  width: 74px !important;
+  min-width: 74px !important;
+  padding: 8px 4px 6px !important;
+  border: 1px solid transparent !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-align: center !important;
+}
+body.has-globe .scene-china .hub-strip .city-chip:hover {
+  background: rgba(255, 255, 255, .72) !important;
+  border-color: rgba(255, 255, 255, .9) !important;
+}
+body.has-globe .scene-china .hub-strip .city-chip .city-chip-flower {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  border-radius: 50% !important;
+  border: 2px solid rgba(255, 255, 255, .92) !important;
+  background-color: #cfe3f3;
+  background-size: cover !important;
+  background-position: center !important;
+  box-shadow: 0 8px 16px -12px rgba(10, 40, 70, .45);
+  overflow: hidden !important;
+  display: block !important;
+}
+body.has-globe .scene-china .hub-strip .city-chip .city-stamp-char { display: none !important; }
+body.has-globe .scene-china .hub-strip .city-chip .city-chip-text {
+  align-items: center !important;
+  text-align: center !important;
+  gap: 0 !important;
+}
+body.has-globe .scene-china .hub-strip .city-chip .city-chip-text strong {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #263746 !important;
+  letter-spacing: .01em;
+}
+body.has-globe .scene-china .hub-strip .city-chip .city-chip-text small,
+body.has-globe .scene-china .hub-strip .city-chip .city-chip-go { display: none !important; }
+body.has-globe .scene-china .hub-strip .city-chip.is-badged {
+  background: rgba(255, 242, 198, .55) !important;
+  border-color: var(--spec-butter-line) !important;
+}
+body.has-globe .scene-china .hub-strip .city-chip.is-badged .city-chip-flower {
+  border-color: #F9DE98 !important;
+}
+
+/* 城市图片（24 城） */body.has-globe .scene-china .hub-strip .city-chip[data-region="beijing"] .city-chip-flower { background-image: url("../assets/images/cities/beijing.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="tianjin"] .city-chip-flower { background-image: url("../assets/images/cities/tianjin.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="hebei"] .city-chip-flower { background-image: url("../assets/images/cities/hebei.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="shanxi"] .city-chip-flower { background-image: url("../assets/images/cities/shanxi.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="neimenggu"] .city-chip-flower { background-image: url("../assets/images/cities/neimenggu.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="liaoning"] .city-chip-flower { background-image: url("../assets/images/cities/liaoning.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="jilin"] .city-chip-flower { background-image: url("../assets/images/cities/jilin.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="heilongjiang"] .city-chip-flower { background-image: url("../assets/images/cities/heilongjiang.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="shandong"] .city-chip-flower { background-image: url("../assets/images/cities/shandong.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="henan"] .city-chip-flower { background-image: url("../assets/images/cities/henan.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="shanghai"] .city-chip-flower { background-image: url("../assets/images/cities/shanghai.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="jiangsu"] .city-chip-flower { background-image: url("../assets/images/cities/jiangsu.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="zhejiang"] .city-chip-flower { background-image: url("../assets/images/cities/zhejiang.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="fujian"] .city-chip-flower { background-image: url("../assets/images/cities/fujian.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="yunnan"] .city-chip-flower { background-image: url("../assets/images/cities/yunnan.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="guangdong"] .city-chip-flower { background-image: url("../assets/images/cities/guangdong.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="sichuan"] .city-chip-flower { background-image: url("../assets/images/cities/sichuan.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="shaanxi"] .city-chip-flower { background-image: url("../assets/images/cities/shaanxi.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="hubei"] .city-chip-flower { background-image: url("../assets/images/cities/hubei.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="hunan"] .city-chip-flower { background-image: url("../assets/images/cities/hunan.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="chongqing"] .city-chip-flower { background-image: url("../assets/images/cities/chongqing.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="guangxi"] .city-chip-flower { background-image: url("../assets/images/cities/guangxi.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="xinjiang"] .city-chip-flower { background-image: url("../assets/images/cities/xinjiang.webp"); }
+body.has-globe .scene-china .hub-strip .city-chip[data-region="taiwan"] .city-chip-flower { background-image: url("../assets/images/cities/taiwan.webp"); }
+
+
+/* 首页右下角氛围按钮上移，避免压住展开后的城市图片条 */
+body[data-scene="china"] .wx-toggle {
+  bottom: 196px !important;
+  right: 28px !important;
+}
+
+/* =========================================================
+   17. 首页去噪点 + 城市条毛玻璃
+   ========================================================= */
+#scene-china .weather-fx,
+#scene-china .hub-texture {
+  display: none !important;
+}
+body.has-globe .scene-china .hub-strip {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .46) 0%, rgba(255, 255, 255, .26) 52%, rgba(246, 227, 229, .22) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .62) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(170%) !important;
+  backdrop-filter: blur(26px) saturate(170%) !important;
+  box-shadow: 0 18px 44px -30px rgba(8, 34, 66, .45), inset 0 1px 0 rgba(255, 255, 255, .65) !important;
+}
+body.has-globe .scene-china .hub-strip .city-chip {
+  background: rgba(255, 255, 255, .34) !important;
+  border: 1px solid rgba(255, 255, 255, .52) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
+}
+body.has-globe .scene-china .hub-strip .city-chip:hover {
+  background: rgba(255, 255, 255, .72) !important;
+  border-color: rgba(255, 255, 255, .9) !important;
+}
+body.has-globe .scene-china .hub-strip .city-chip.is-badged {
+  background: rgba(255, 242, 198, .46) !important;
+  border-color: var(--spec-butter-line) !important;
+}
+
+/* =========================================================
+   18. 全场景统一：顶栏玻璃应用栏（含首屏 / 选鸟 / 漫游 / 好友小屋）
+   ========================================================= */
+body .site-header {
+  position: fixed !important;
+  left: 22px !important;
+  right: 22px !important;
+  top: 22px !important;
+  height: 60px !important;
+  padding: 0 16px !important;
+  border: 1px solid rgba(255, 255, 255, .78) !important;
+  border-radius: 16px !important;
+  background: linear-gradient(180deg, rgba(247, 250, 253, .80), rgba(247, 250, 253, .58)) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
+  backdrop-filter: blur(24px) saturate(150%) !important;
+  box-shadow: 0 12px 28px -32px rgba(20, 60, 100, .30) !important;
+}
+body .site-header .brand {
+  padding: 6px 12px !important;
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .74) !important;
+  box-shadow: none !important;
+  color: #263746 !important;
+}
+body .site-header .brand-bird { color: #2D7ECD !important; }
+body .site-header .brand-name {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: .02em !important;
+  color: #263746 !important;
+}
+body .site-header .site-nav {
+  gap: 2px !important;
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+body .site-header .nav-link {
+  padding: 7px 11px !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  color: #263746 !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: .01em !important;
+  text-shadow: none !important;
+  background: transparent;
+}
+body .site-header .nav-link::before,
+body .site-header .nav-link::after {
+  display: none !important;
+  content: none !important;
+}
+body .site-header .nav-link:hover {
+  background: rgba(255, 255, 255, .66) !important;
+  border-color: var(--spec-edge) !important;
+  color: #263746 !important;
+}
+body .site-header .nav-ico { color: currentColor !important; opacity: .82; }
+body .site-header .nav-replay {
+  width: 34px !important;
+  height: 34px !important;
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, .74) !important;
+  color: #263746 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+body .site-header .tb-wallet {
+  border-radius: 999px !important;
+  border-color: var(--spec-butter-line) !important;
+  color: #263746 !important;
+  text-shadow: none !important;
+  box-shadow: 0 8px 18px -18px rgba(140, 110, 30, .40) !important;
+}
+body .site-header .tb-wallet b { color: #1A1A1A !important; }
+body .site-header .tb-wallet small { color: rgba(38, 55, 70, .72) !important; }
+body .site-header .tb-wallet-icon { color: #8A6A1F !important; }
+body .site-header .tb-account {
+  border: 1px solid var(--spec-edge) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .74) !important;
+  color: #263746 !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+}
+body .site-header .tb-account-face {
+  background: linear-gradient(180deg, #D9F2C5, #BFE2B0) !important;
+  color: #263746 !important;
+}
+@media (max-width: 1100px) {
+  body .site-header {
+    left: 0 !important;
+    right: 0 !important;
+    top: 0 !important;
+    height: auto !important;
+    padding: 12px 14px !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(38, 55, 70, .16) !important;
+    border-radius: 0 !important;
+  }
+}
+
+/* 顶栏导航组：去掉残留的独立背景模糊（避免出现白色长方形底框） */
+body .site-header .site-nav {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body .site-header .site-nav::before,
+body .site-header .site-nav::after {
+  display: none !important;
+  content: none !important;
+}

@@ -1,0 +1,87 @@
+/* =========================================================
+   Travel Bird · 彩色点缀（取自参考图左侧三枚按钮）
+   鼠尾草绿 #D9F2C5 → #BFE2B0 ｜ 奶油黄 #FFECB6 → #FBE2A0 ｜ 蜜桃橙 #FEE0C5 → #FFC9A5
+   只做小面积强调：选中导航、主按钮、旅币、分段选中、界面预览入口
+   ========================================================= */
+:root {
+  --accent-mint-1: #D9F2C5;
+  --accent-mint-2: #BFE2B0;
+  --accent-butter-1: #FFECB6;
+  --accent-butter-2: #FBE2A0;
+  --accent-peach-1: #FEE0C5;
+  --accent-peach-2: #FFC9A5;
+  --accent-trio: linear-gradient(120deg, #D9F2C5 0%, #FFECB6 48%, #FFC9A5 100%);
+  --accent-butter: linear-gradient(180deg, #FFECB6, #FBE2A0);
+  --accent-mint: linear-gradient(180deg, #D9F2C5, #BFE2B0);
+  --accent-peach: linear-gradient(180deg, #FEE0C5, #FFC9A5);
+}
+
+/* 顶栏选中项：三色渐变胶囊 + 深色字 */
+.nav-link.is-active,
+body[data-scene="hero"] .nav-link.is-active,
+body.wx-night:is([data-scene="hero"], [data-scene="china"]) .nav-link.is-active {
+  background: var(--accent-trio) !important;
+  color: #263746 !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+}
+.nav-link.is-active .nav-ico,
+body[data-scene="hero"] .nav-link.is-active .nav-ico {
+  color: #263746 !important;
+}
+
+/* 界面预览入口：默认与普通导航一致，点击/悬停时才变彩色 */
+.nav-link.nav-preview {
+  background: transparent !important;
+  color: #263746 !important;
+  border-color: transparent !important;
+  font-weight: 600;
+}
+.nav-link.nav-preview .nav-ico {
+  color: currentColor !important;
+}
+.nav-link.nav-preview:hover,
+.nav-link.nav-preview:focus-visible,
+.nav-link.nav-preview:active {
+  background: var(--accent-trio) !important;
+  color: #263746 !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  font-weight: 700;
+  filter: brightness(1.03) saturate(1.05);
+  transform: translateY(-1px);
+}
+
+/* 首屏主按钮：三色渐变 */
+.scene-hero .hero-cta .btn-primary {
+  background: var(--accent-trio) !important;
+  color: #263746 !important;
+  border-color: rgba(255, 255, 255, 0.72) !important;
+  box-shadow: 0 18px 36px -20px rgba(255, 201, 165, 0.55), 4px 6px 0 rgba(2, 34, 76, 0.22) !important;
+}
+.scene-hero .hero-cta .btn-primary:hover {
+  background: linear-gradient(120deg, #CDEBB9 0%, #FFE6A6 48%, #FFBC94 100%) !important;
+  color: #1A1A1A !important;
+}
+
+/* 旅币：奶油黄 */
+.tb-wallet,
+body[data-scene="hero"] .tb-wallet,
+body.wx-night:is([data-scene="hero"], [data-scene="china"]) .tb-wallet {
+  background: var(--accent-butter) !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  color: #263746 !important;
+}
+.tb-wallet small,
+body[data-scene="hero"] .tb-wallet small {
+  color: rgba(38, 55, 70, 0.72) !important;
+}
+.tb-wallet-icon,
+body[data-scene="hero"] .tb-wallet-icon {
+  color: #8A6A1F !important;
+}
+
+/* 分段选中：奶油黄 + 深色字 */
+.seg-btn.is-active {
+  background: var(--accent-butter) !important;
+  color: #263746 !important;
+  border-color: rgba(206, 170, 92, 0.55) !important;
+}
